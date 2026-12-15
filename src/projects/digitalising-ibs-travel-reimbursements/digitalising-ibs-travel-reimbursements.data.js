@@ -10,6 +10,7 @@
 // claimed before it is measured.
 import card from './card';
 import thumbnailImg from './Project-4.png';
+import heroScreenshot from './hero-admin-overview.webp';
 import prototypeScreenshot from './Fahrtkostenerstattung-—-Prototyp-08-14-2026.jpg';
 import umlPreview from './UML-preview.png';
 import fiveW1HFrame from './5W1H.png';
@@ -28,6 +29,12 @@ const DOCS = '/projects/digitalising-ibs-travel-reimbursements';
 export const projectData = {
   ...card,
   heroBelowHeader: true,
+  // Real product first: the hero is the working app, not the illustration.
+  heroScreenshot,
+  heroScreenshotAlt: {
+    en: 'Admin overview of the IBS reimbursement demo with claims, missing documents, amounts and status, on fictional data',
+    de: 'Admin-Übersicht der IBS-Demo mit Abrechnungen, fehlenden Dokumenten, Beträgen und Status, mit fiktiven Daten',
+  },
 
   stage: {
     en: 'Working demo · pilot-ready',
@@ -249,8 +256,8 @@ export const projectData = {
     de: 'Eine rollenbasierte Anwendung verbindet Einreichung, Anwesenheit, Berechnung, Freigabe und Antragsstatus.',
   },
   solution: {
-    en: 'I replaced the fragmented workflow with one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment.',
-    de: 'Ich ersetzte den fragmentierten Ablauf durch eine rollenbasierte Anwendung für Anwesenheit, das Einreichen von Nachweisen, Erstattungsberechnung, Freigabe und Statusverfolgung. Teilnehmende können Dokumente hochladen und den Zustand ihres Antrags sehen; Mitarbeitende arbeiten mit denselben Anwesenheits- und Erstattungsdaten, statt Informationen zwischen Tabellen zu kopieren. Berechnungen werden aus gemeinsamen Regeln neu erzeugt und die Formel bleibt für Prüfende nachvollziehbar. Der Upload-Pfad für Teilnehmende ist für die Smartphone-Nutzung ausgelegt, und das System deckt den Ablauf bis zur Auszahlung ab.',
+    en: 'I rebuilt the fragmented workflow as one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment. It runs as a demo on fictional data; deployment for daily use is still pending.',
+    de: 'Ich habe den fragmentierten Ablauf als eine rollenbasierte Anwendung neu aufgebaut: für Anwesenheit, das Einreichen von Nachweisen, Erstattungsberechnung, Freigabe und Statusverfolgung. Teilnehmende können Dokumente hochladen und den Zustand ihres Antrags sehen; Mitarbeitende arbeiten mit denselben Anwesenheits- und Erstattungsdaten, statt Informationen zwischen Tabellen zu kopieren. Berechnungen werden aus gemeinsamen Regeln neu erzeugt und die Formel bleibt für Prüfende nachvollziehbar. Der Upload-Pfad für Teilnehmende ist für die Smartphone-Nutzung ausgelegt, und das System deckt den Ablauf bis zur Auszahlung ab. Es läuft als Demo mit fiktiven Daten; der Produktivbetrieb steht noch aus.',
   },
 
   design: {
@@ -298,8 +305,8 @@ export const projectData = {
   ],
 
   prototype: {
-    en: 'The Vercel demo runs in the browser on fictional data so it can be shared safely with the team and portfolio visitors. It exposes the working role views and the current claim-state logic rather than simulating a finished production system. The participant upload path supports phone-oriented use. Guided evaluation tasks, local pseudonymous event logging, and an end-of-session questionnaire are already integrated, ready for formal sessions once the application is used in daily work.',
-    de: 'Die Vercel-Demo läuft im Browser mit fiktiven Daten und kann deshalb sicher mit dem Team und Portfolio-Besuchenden geteilt werden. Sie zeigt die funktionierenden Rollenansichten und die aktuelle Statuslogik, statt ein fertiges Produktivsystem zu simulieren. Der Upload-Pfad für Teilnehmende unterstützt die Smartphone-orientierte Nutzung. Geführte Evaluationsaufgaben, lokale pseudonyme Ereignisprotokolle und ein Abschlussfragebogen sind bereits integriert und für formale Sitzungen vorbereitet, sobald die Anwendung im Arbeitsalltag eingesetzt wird.',
+    en: 'The demo interface is in German. No login is needed: pick a role button on the start page, for example Admin. The Vercel demo runs in the browser on fictional data so it can be shared safely with the team and portfolio visitors. It exposes the working role views and the current claim-state logic rather than simulating a finished production system. The participant upload path supports phone-oriented use. Guided evaluation tasks, local pseudonymous event logging, and an end-of-session questionnaire are already integrated, ready for formal sessions once the application is used in daily work.',
+    de: 'Eine Anmeldung ist nicht nötig: einfach auf der Startseite eine Rolle wählen, zum Beispiel Admin. Die Vercel-Demo läuft im Browser mit fiktiven Daten und kann deshalb sicher mit dem Team und Portfolio-Besuchenden geteilt werden. Sie zeigt die funktionierenden Rollenansichten und die aktuelle Statuslogik, statt ein fertiges Produktivsystem zu simulieren. Der Upload-Pfad für Teilnehmende unterstützt die Smartphone-orientierte Nutzung. Geführte Evaluationsaufgaben, lokale pseudonyme Ereignisprotokolle und ein Abschlussfragebogen sind bereits integriert und für formale Sitzungen vorbereitet, sobald die Anwendung im Arbeitsalltag eingesetzt wird.',
   },
   prototypeUrl: 'https://ibs-fktn.vercel.app/',
   prototypeUrlLabel: {

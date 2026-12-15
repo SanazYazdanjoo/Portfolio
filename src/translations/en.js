@@ -92,6 +92,7 @@ const en = {
 
   // CV
   "cv.heading": "Curriculum Vitae",
+  "common.present": "Present",
   "cv.experience": "Experience",
   "cv.education": "Education",
   "cv.skills": "Skills",

@@ -10,6 +10,7 @@ import { useLocalizedProfile } from "../hooks/useLocalizedProfile";
 import { useTranslation } from "../context/LanguageContext";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { HandArrow } from "../components/HandArrow";
+import { formatPeriod } from "../utils/formatPeriod";
 
 
 // Which CV PDFs shipped (vite.config.js); absent under tooling without the
@@ -262,19 +263,22 @@ export default function CV() {
                   {(education || []).map((edu, i) => (
                     <article key={i} className="border-t rule-t rule-soft pt-4">
                       <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gray-500 print:text-2xs">
-                        {edu.date}
+                        {formatPeriod(edu.year, t)}
                       </p>
                       <h3 className="mt-2 font-display text-base font-black leading-snug text-black">
                         {edu.degree}
                       </h3>
                       <p className="mt-1 text-sm font-bold text-primary">
-                        {edu.institution}
+                        {edu.school}
                       </p>
-                      {edu.details && (
-                        <p className="mt-2 text-sm leading-6 text-gray-600 print:text-xs print:leading-relaxed">
-                          {edu.details}
+                      {[edu.grade, ...(edu.awards || [])].filter(Boolean).map((line) => (
+                        <p
+                          key={line}
+                          className="mt-2 text-sm leading-6 text-gray-600 print:text-xs print:leading-relaxed"
+                        >
+                          {line}
                         </p>
-                      )}
+                      ))}
                     </article>
                   ))}
                 </div>
@@ -439,7 +443,7 @@ function ExperienceEntry({ job, t, first = false }) {
           )}
         </div>
         <p className="shrink-0 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gray-500 sm:pt-1 print:text-2xs">
-          {job.date}
+          {formatPeriod(job.date, t)}
         </p>
       </div>
 

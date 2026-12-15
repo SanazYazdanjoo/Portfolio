@@ -77,6 +77,8 @@ export const RENDERED_FIELDS = [
   // The hero illustration renders below the header block instead of above
   // it, so title, role and key metrics are the first viewport (IBS, 2026-11).
   "heroBelowHeader",
+  // A real product screenshot shown as the hero instead of the illustration.
+  "heroScreenshot", "heroScreenshotAlt",
   // Homepage card only (StackedProjectCard.jsx) — `year` and `context` are the
   // metadata row, `cardTags` the capped signal subset of `tags`, `cardOutcome`
   // the one-sentence result line.

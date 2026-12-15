@@ -89,6 +89,7 @@ const de = {
 
   // CV
   "cv.heading": "Lebenslauf",
+  "common.present": "heute",
   "cv.experience": "Berufserfahrung",
   "cv.education": "Ausbildung",
   "cv.skills": "Kompetenzen",

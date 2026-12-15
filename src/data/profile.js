@@ -8,6 +8,7 @@ const baseProfile = data.profile;
 export const professionalNarrative = {
   role: baseProfile.role,
   intro: baseProfile.heroIntro,
+  headline: baseProfile.heroHeadline,
   workflow: baseProfile.roleSub,
   statement: baseProfile.positioning,
   careerPathLabel: baseProfile.careerPathLabel,

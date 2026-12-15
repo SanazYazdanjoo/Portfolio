@@ -96,18 +96,18 @@ export function ProjectHero({ meta, scrollY, inline = false }) {
           />
           <div className="photo-frame rule-frame-in relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-transparent shadow-sm">
             <ProjectPicture
-              src={meta.thumbnail}
-              webpSrc={meta.thumbnailWebp}
-              alt=""
+              src={meta.heroScreenshot || meta.thumbnail}
+              webpSrc={meta.heroScreenshot ? undefined : meta.thumbnailWebp}
+              alt={meta.heroScreenshot ? meta.heroScreenshotAlt || "" : ""}
               eager
-              className="w-full h-full object-cover"
+              className={`w-full h-full object-cover ${meta.heroScreenshot ? "object-top" : ""}`}
             />
           </div>
         </div>
         {/* Only when the hero is an AI illustration — a real photograph must
             not inherit the generation credit, and a generated image must not
             stand unlabelled as documentation of a physical artefact. */}
-        {meta.heroIsGenerated && (
+        {meta.heroIsGenerated && !meta.heroScreenshot && (
           <p className="mt-3 text-right text-2xs font-mono font-bold uppercase text-text-meta">
             {t("project.media.heroCredit")}
           </p>
@@ -116,7 +116,7 @@ export function ProjectHero({ meta, scrollY, inline = false }) {
             (redactions, anonymisation). Same register and place as the
             generation credit: a provenance line, read once, at the top. */}
         {meta.assetDisclosure && (
-          <p className={`${meta.heroIsGenerated ? "mt-1" : "mt-3"} text-right text-2xs font-mono uppercase text-text-meta`}>
+          <p className={`${meta.heroIsGenerated && !meta.heroScreenshot ? "mt-1" : "mt-3"} text-right text-2xs font-mono uppercase text-text-meta`}>
             {meta.assetDisclosure}
           </p>
         )}
