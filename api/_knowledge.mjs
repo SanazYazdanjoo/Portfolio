@@ -27,6 +27,7 @@ export default {
   "experience": [
    {
     "company": "Institut für Berufsbildung und Sozialmanagement (IBS)",
+    "location": "Erfurt, Germany",
     "role": "UX Engineer & Project Assistant",
     "date": "12/2024 – Present",
     "impactMetrics": [
@@ -35,19 +36,17 @@ export default {
      "25 problems documented, each evidence-graded"
     ],
     "tasks": [
-     "Mapped the as-is reimbursement process across 9 actor roles — 13 steps with 4 return loops — using UML swimlane activity diagrams, 5W1H problem framing and stakeholder mapping. Evidence base: more than a year administering the process as project assistant (collecting receipts, consolidating Excel sheets, calculating participants’ reimbursements), 2 expert interviews (project management, accounting), a working meeting with the administration team, and an open participant survey (n=6, self-selected).",
-     "Clustered the findings into a problem register of 25 documented problems, each carrying an evidence grade — confirmed, indicative, hypothesis, untested — and derived numbered FR/NFR requirements, a role-based sitemap and seven provenance-labelled personas from it. The survey was designed to falsify my own assumptions: it reversed one of my priorities and added 6 problems I had not seen from the inside.",
-     "Built the replacement application single-handedly (React, TypeScript, Vite, Node.js/Fastify, SQLite, Vitest): five roles with scoped navigation and route guards across four role home screens, a role-keyed status transition table enforced in the repository layer, and a reimbursement amount that is not persisted — every screen that shows it calls the same pure domain package, with the calculation trace on screen. The only stored amount is the figure imported from the old spreadsheet, kept solely to flag a discrepancy. 1,810 automated tests, root and server suites, both run in CI.",
-     "Wired requirement traceability into the build: a CI test fails when a requirement or problem id cited in source has no row in the requirements register, so a citation can never quietly lose its source. The guard checks citation to row, not row to implementation, and the register says so.",
-     "Extracted the design system before the high-fidelity screens: the 9 lane colours of the research activity diagram became the application's role palette unchanged, so an actor in the research reads as the same actor in the app. A CI test fails the build when a colour token in the CSS token file and the Tailwind config drift apart.",
-     "Secured the Fastify (Node.js) backend with session authentication (argon2id), CSRF tokens on every mutating route, global and per-route rate limits, and default-deny access control in the repository layer. Login hashes against a placeholder for unknown accounts so response time cannot leak whether an address exists, and every request re-checks the credential version, so a password change ends other sessions immediately.",
-     "Designed the data handling for privacy: participant data stays in the local SQLite database, event logging is pseudonymous, and cookies and authorization headers are redacted from server logs. A CI test scans the built bundle for any hostname outside an allowlist; another scans for real participant names. The one third-party request is an optional Google Maps embed for an address a staff member types.",
-     "Designed the summative usability evaluation and instrumented it into the application itself — guided tasks per role, a pseudonymous local event log, an end-of-session questionnaire. Dogfooding on development traffic caught three bugs in the measurement instruments themselves. Sessions with users are pending deployment for daily use. Project communication, interviews and the administration-team meeting all ran in German."
+     "Rebuilt a 13-step paper travel-reimbursement process as a web application, working alone from the process analysis through requirements, build and testing. Deployment for daily use is pending.",
+     "Mapped the as-is process across 9 actor roles, 13 steps and 4 return loops with UML swimlanes, 5W1H and stakeholder mapping, drawing on a year of running the process myself, 2 expert interviews, a session with the admin team and an open participant survey (n=6, self-selected). That produced 25 documented problems, each graded by strength of evidence and traced into numbered FR/NFR requirements. I wrote the survey to falsify my own assumptions; it reversed one of my priorities and surfaced 6 problems I had missed.",
+     "Built it in React, TypeScript, Node.js/Fastify and SQLite. Five roles have their own scoped navigation and route guards, four of them a separate home screen, and a role-keyed transition table in the repository layer decides which status changes each role may make. Every screen calculates the reimbursement amount through the same pure domain package. I wireframed the screens and pulled the design system out before the high-fidelity screens, so the 9 lane colours of the process diagram carry through as the role palette.",
+     "Wrote 1,810 automated tests across 128 files and run all of them in CI. The build fails if code cites a requirement id with no row in the register, or if the CSS colour tokens and the Tailwind config drift apart. Security is session auth with argon2id, a timing-safe login, CSRF protection, rate limits and default-deny access control in the repository layer, and participant data stays in a local SQLite database.",
+     "Designed the summative task-based evaluation and built it into the app, with guided tasks per role, a pseudonymous event log and an end-of-session questionnaire. Running it on myself first caught three bugs in the instruments. The sessions are not yet run. Prototype: ibs-fktn.vercel.app (demo data)."
     ],
     "arcNote": "The full chain in one project: research inside the process, evidence-graded problems, numbered requirements, a working application, and an instrumented evaluation."
    },
    {
     "company": "Bauhaus-Universität Weimar",
+    "location": "Weimar, Germany",
     "role": "UX Engineer / Researcher — Master's Thesis",
     "date": "10/2025 – 05/2026",
     "impactMetrics": [
@@ -56,15 +55,15 @@ export default {
      "Self-built TypeScript + Python gaze pipeline"
     ],
     "tasks": [
-     "Built the entire experimental platform independently — a TypeScript frontend with a Python backend on the Pupil Labs Neon eye tracker's real-time API — implementing MAGIC Pointing, a gaze-augmented Ninja Cursors variant, stimulus presentation and trial-level logging.",
-     "Ran a two-stage study: an exploratory pre-study (n=20 interviews, thematic analysis), then a controlled within-subjects experiment in a 3×2×6 design (n=30, Latin-square counterbalanced), comparing both gaze-assisted techniques against a mouse baseline on a physical dual-display workstation.",
-     "Analysed movement time, repeat rate and SUS in R (RM-ANOVA, Friedman). 60% of participants preferred the gaze-supported Ninja Cursors variant although the mouse scored highest on SUS (85.2).",
-     "Concluded with a conditional design recommendation: gaze assistance should trigger only for large cross-screen relocations, not for every pointing movement."
+     "Built the experimental platform myself: a TypeScript frontend with a Python backend on the Pupil Labs Neon's real-time API, implementing MAGIC Pointing, a gaze-augmented Ninja Cursors variant and trial-level logging.",
+     "Ran it in two stages: an exploratory pre-study of 20 interviews with thematic analysis, then a within-subjects 3×2×6 experiment (n=30, Latin-square counterbalanced) on a physical dual-display workstation. Analysed movement time, repeat rate and SUS in R with RM-ANOVA and Friedman tests.",
+     "60% of participants preferred the gaze-supported Ninja Cursors variant even though the mouse scored highest on SUS (85.2). I recommended triggering gaze assistance only for large cross-screen relocations. Thesis grade 1.5."
     ],
     "arcNote": "Research rigour plus the engineering to run it: I designed the experiment and built the platform it needed."
    },
    {
-    "company": "deskbird × Bauhaus-Universität Weimar",
+    "company": "deskbird Co. × Bauhaus-Universität Weimar",
+    "location": "Weimar, Germany",
     "role": "UX Researcher — University–Industry Research Project",
     "date": "10/2023 – 03/2024",
     "impactMetrics": [
@@ -73,13 +72,14 @@ export default {
      "n=57 survey · n=6 contextual inquiry"
     ],
     "tasks": [
-     "Ran end-to-end user research in a six-person team for a B2B SaaS product in the hybrid-work sector: online survey (n=57), six 90-minute remote contextual inquiries, and stakeholder interviews.",
-     "Synthesised the findings into three competing concepts; the deskbird team voted and chose mine, delivered as a high-fidelity prototype with implementation recommendations for their upcoming sprints."
+     "Ran user research end to end with a six-person team on a B2B SaaS product in the hybrid-work sector: an online survey (n=57), six 90-minute remote contextual inquiries and stakeholder interviews.",
+     "It produced three competing concepts. The deskbird team voted and picked mine, which I took from wireframes to a high-fidelity prototype and delivered with implementation recommendations."
     ],
     "arcNote": "Research turned into a product direction the client chose — in a team, with stakeholders."
    },
    {
     "company": "Bauhaus-Universität Weimar",
+    "location": "Weimar, Germany",
     "role": "Web Designer & Content Manager — Working Student",
     "date": "04/2023 – 09/2023",
     "impactMetrics": [
@@ -87,68 +87,55 @@ export default {
      "Corporate design compliance, TYPO3"
     ],
     "tasks": [
-     "Developed responsive frontend components (HTML/CSS) and maintained dynamic content on the university's TYPO3 pages.",
-     "Checked components against the corporate design system and web accessibility standards."
+     "Built responsive frontend components in HTML and CSS for the university's TYPO3 pages, checked against the corporate design system and accessibility standards."
     ],
     "arcNote": "Accessibility and design-system compliance checked on real components, not in theory."
    },
    {
     "company": "TDSoftware",
+    "location": "Jena, Germany",
     "role": "QA Engineer — Working Student",
     "date": "04/2022 – 06/2022",
     "impactMetrics": [
-     "Cross-functional defect triage pre-release",
+     "Acceptance tests with the frontend team",
      "Heuristic evaluation + REST validation"
     ],
     "tasks": [
-     "Acceptance testing and heuristic evaluations with the frontend development team, prioritising and resolving bugs prior to release.",
-     "Validated REST endpoints and backend interfaces with Postman."
+     "Ran acceptance tests and heuristic evaluations with the frontend team in their agile cycle, and validated REST endpoints and backend interfaces with Postman."
     ],
     "arcNote": "Validation before release: acceptance tests and heuristic evaluation alongside the frontend team."
    },
    {
     "company": "Part Software Group",
+    "location": "Mashhad, Iran",
     "role": "Software Testing & Support Specialist",
     "date": "07/2020 – 04/2021",
     "impactMetrics": [
-     "Co-established the company's first manual-testing group",
+     "Helped establish the first structured pre-release testing group",
      "Trained 4 QA members",
      "Heuristic evaluation across 5+ products"
     ],
     "tasks": [
-     "Helped set up the first structured pre-release testing group at the 500+ employee software group, trained its 4 QA members, and introduced TestLink for test-case management.",
-     "Ran acceptance testing and structured heuristic evaluations across 5+ web and mobile products — checking UI against standards and validating APIs with Postman, catching usability problems before release rather than after."
+     "Helped establish the first structured pre-release testing group, trained its 4 QA members and introduced TestLink. Ran heuristic evaluations and acceptance testing across 5+ web-apps and mobile products.",
+     "Maintained the documentation of the company's applications together with my team."
     ],
-    "arcNote": "Where usability and QA met: structured testing that caught usability problems before release."
+    "arcNote": "Where usability and QA met: structured testing before release."
    },
    {
     "company": "Mega-Tech (Mahd Ertebat Gohar Aria)",
+    "location": "Mashhad, Iran",
     "role": "UI Developer / R&D Developer (started as Intern)",
     "date": "08/2015 – 08/2019",
     "impactMetrics": [
      "10+ WordPress & WooCommerce sites shipped",
      "Agency's own site on Google page 1 for its target keywords",
-     "Cross-browser & cross-device QA"
+     "Cross-browser & cross-device work"
     ],
     "tasks": [
-     "Delivered 10+ WordPress and WooCommerce websites (corporate, e-commerce, portfolio), including cross-browser and cross-device optimisation.",
-     "Cross-browser, cross-device and SEO work was part of every delivery brief. The agency's own site ranked on page 1 of Google for its target keywords.",
-     "Moved from WordPress UI development into R&D work — nopCommerce e-commerce builds and Unity projects, clarifying requirements directly with clients."
+     "Delivered 10+ WordPress and WooCommerce sites, including the cross-browser, cross-device and SEO work every delivery brief called for. The agency's own site ranked on page 1 of Google for its target keywords.",
+     "Later moved into R&D, building in nopCommerce and Unity and clarifying requirements directly with clients."
     ],
     "arcNote": "Four years shipping production frontends — the feasibility instinct behind every recommendation I make now."
-   },
-   {
-    "company": "Black Citrus",
-    "role": "QA Engineer — Internship via Mega-Tech (remote)",
-    "date": "06/2015 – 09/2015",
-    "impactMetrics": [
-     "First industry role, straight after the B.E.",
-     "Remote QA for an Australian team"
-    ],
-    "tasks": [
-     "Manually tested the web application projects of Black Citrus, an Australian company, working remotely — placed there as an intern through Mega-Tech directly after finishing the bachelor thesis."
-    ],
-    "arcNote": "First industry role: learning how software fails by testing it."
    }
   ],
   "education": [
@@ -156,16 +143,19 @@ export default {
     "school": "Bauhaus-Universität Weimar",
     "degree": "M.Sc. Human-Computer Interaction",
     "year": "10/2021 – 05/2026",
-    "grade": "Final grade: 1.7 · Thesis: 1.5 · 120 ECTS",
+    "grade": "Final Grade: 1.7",
     "note": "Continuously enrolled at Bauhaus-Universität Weimar since 10/2021; the first semester ran in the M.Sc. Computer Science for Digital Media before I transferred to Human-Computer Interaction, and its coursework counts toward the HCI degree.",
     "awards": [
-     "Thesis: Gaze-Assisted Input in Dual-Display Environments — A Comparative Evaluation of MAGIC Pointing, Ninja Cursors, and a Mouse Baseline"
-    ]
+     "Master's Thesis: Gaze-Assisted Input in Dual-Display Environments (1.5)",
+     "Studied alongside continuous employment and German qualification to DSH-2."
+    ],
+    "location": "Weimar, Germany"
    },
    {
     "school": "Khayyam Higher Education Centre",
     "degree": "B.E. Computer Engineering (Software)",
-    "year": "10/2010 – 09/2015"
+    "year": "10/2010 – 09/2015",
+    "location": "Mashhad, Iran"
    }
   ],
   "skills": {
@@ -179,61 +169,61 @@ export default {
     "Information Architecture",
     "Web Accessibility (WCAG 2.1 AA)"
    ],
-   "Research & Evaluation": [
-    "Stakeholder & Expert Interviews",
-    "Contextual Inquiry",
-    "Survey Design",
+   "UX Research Methods": [
+    "Mixed-Methods Research",
     "Controlled Experiments",
     "Eye-Tracking (Pupil Labs Neon)",
+    "Contextual Inquiry",
+    "Stakeholder & Expert Interviews",
+    "Survey Design",
     "Thematic Analysis",
-    "Affinity Diagramming",
-    "Persona Development",
-    "Process Mapping (UML Swimlanes, 5W1H)",
-    "Heuristic Evaluation",
-    "Formative & Summative Usability Testing",
-    "Prototype & Hardware/Software Evaluation",
-    "Usability Metrics (SUS, task success, error rate, time on task)",
-    "Repeated-Measures ANOVA in R",
-    "B2B User Research"
+    "Personas",
+    "Inferential Statistics in R"
    ],
-   "Technical Implementation": [
-    "React",
-    "TypeScript",
+   "Usability Engineering & Evaluation": [
+    "Formative & Summative Usability Testing",
+    "Heuristic Evaluation",
+    "Prototype & Hardware Evaluation",
+    "Human-Centred Design (ISO 9241-210)",
+    "Usability Metrics (SUS, task success, error rate, time on task)",
+    "Requirements Engineering",
+    "Requirements Traceability (FR/NFR)",
+    "Web Accessibility (WCAG 2.1 AA)"
+   ],
+   "Frontend": [
     "JavaScript (ES6+)",
-    "HTML",
-    "CSS",
+    "TypeScript",
+    "React",
+    "HTML5",
+    "CSS3",
     "Tailwind CSS",
     "Vite",
+    "Responsive Design",
     "Design Systems",
+    "Wireframes",
     "Figma",
+    "WordPress",
+    "WooCommerce",
+    "nopCommerce"
+   ],
+   "Backend & Tools": [
     "Node.js (Fastify)",
-    "REST APIs",
-    "SQLite",
     "Python",
-    "Unit & Integration Testing (Vitest)",
-    "Requirements Traceability (FR/NFR)",
+    "SQLite",
+    "REST APIs",
+    "Real-Time Device APIs",
     "Authentication & Security (argon2id, CSRF)",
     "Git & GitHub",
     "Vercel",
+    "Unity",
     "AI-assisted development (Claude Code, GitHub Copilot)"
    ],
    "Quality Assurance": [
     "Acceptance Testing",
     "Test-Case Management (TestLink)",
+    "Unit & Integration Testing (Vitest)",
     "REST API Validation (Postman)",
-    "Cross-Browser & Cross-Device QA"
-   ],
-   "Additional Technical Experience": [
-    "WordPress",
-    "WooCommerce",
-    "nopCommerce",
-    "E-Commerce",
-    "TYPO3",
-    "Unity",
-    "Physical Prototyping (inflatables, Arduino, pneumatic actuators, capacitive sensors)",
-    "Real-Time Device APIs (Pupil Labs Neon)",
-    "OpenAI API",
-    "SEO & Performance Optimisation"
+    "Agile Collaboration"
    ]
   },
   "languages": [
@@ -277,7 +267,7 @@ export default {
     "date": "2026-02-16",
     "type": "language",
     "topic": "academic",
-    "featured": true,
+    "featured": false,
     "skills": [
      "German C1"
     ],
@@ -318,7 +308,7 @@ export default {
     "year": "2025",
     "type": "workshop",
     "topic": "design",
-    "featured": true,
+    "featured": false,
     "skills": [
      "Figma",
      "Auto Layout",

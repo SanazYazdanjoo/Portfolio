@@ -13,7 +13,7 @@ describe("CV education", () => {
     renderWithProviders(<CV />);
     const section = within(document.getElementById("education"));
     for (const edu of profileData.education) {
-      expect(section.getByText(edu.school)).toBeInTheDocument();
+      expect(section.getByText(edu.school, { exact: false })).toBeInTheDocument();
       expect(section.getByText(edu.year)).toBeInTheDocument();
     }
     expect(section.getByText(profileData.education[0].grade.en)).toBeInTheDocument();

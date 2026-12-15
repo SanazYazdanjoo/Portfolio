@@ -1,5 +1,5 @@
 // The positioning hierarchy, as a contract: the first skills category is
-// what she is hired for, the legacy tools sit in the last one, every CV
+// what she is hired for, the other groups mirror the master CV, every CV
 // role explains what it adds to the profile, and the IBS chain renders
 // with its unfinished link visibly marked pending.
 import { describe, it, expect } from "vitest";
@@ -9,7 +9,6 @@ import {
   profileData,
   coreExpertise,
   CORE_SKILLS_CATEGORY,
-  ADDITIONAL_SKILLS_CATEGORY,
   SKILL_CATEGORY_KEYS,
 } from "../data/profile";
 import { projects } from "../data/projects";
@@ -22,18 +21,23 @@ import CV from "../pages/CurriculumVitae";
 describe("skills hierarchy", () => {
   const categories = Object.keys(profileData.skills);
 
-  it("leads with Core Expertise and ends with the additional-experience line", () => {
+  it("leads with Core Expertise, then the master CV groups in order", () => {
     expect(categories[0]).toBe(CORE_SKILLS_CATEGORY);
-    expect(categories[categories.length - 1]).toBe(ADDITIONAL_SKILLS_CATEGORY);
+    expect(categories.slice(1)).toEqual([
+      "UX Research Methods",
+      "Usability Engineering & Evaluation",
+      "Frontend",
+      "Backend & Tools",
+      "Quality Assurance",
+    ]);
     expect(coreExpertise.length).toBeGreaterThanOrEqual(5);
   });
 
-  it("keeps legacy tools out of the core and implementation groups", () => {
-    const additional = profileData.skills[ADDITIONAL_SKILLS_CATEGORY];
+  it("keeps legacy tools out of the core row", () => {
     for (const legacy of ["WordPress", "nopCommerce", "Unity"]) {
-      expect(additional, `${legacy} belongs in the additional line`).toContain(legacy);
+      expect(coreExpertise).not.toContain(legacy);
     }
-    expect(profileData.skills["Technical Implementation"]).toContain("React");
+    expect(profileData.skills.Frontend).toContain("React");
   });
 
   it("has a translated heading for every category in both languages", () => {

@@ -115,11 +115,11 @@ const en = {
   // English category name in data.json (SKILL_CATEGORY_KEYS in
   // src/data/profile.js); an unknown category falls back to its raw name.
   "cv.skillCategory.core": "Core Expertise",
-  "cv.skillCategory.research": "Research & Evaluation",
-  "cv.skillCategory.technical": "Technical Implementation",
+  "cv.skillCategory.researchMethods": "UX Research Methods",
+  "cv.skillCategory.usability": "Usability Engineering & Evaluation",
+  "cv.skillCategory.frontend": "Frontend",
+  "cv.skillCategory.backend": "Backend & Tools",
   "cv.skillCategory.qa": "Quality Assurance",
-  "cv.skillCategory.additional": "Additional Technical Experience",
-  "cv.skillCategory.alsoWorkedWith": "Also worked with",
 
   // Skill-group headings on the CV. Keyed off the English category name in
   // data.json (see SKILL_CATEGORY_KEYS in CurriculumVitae.jsx); a category

@@ -112,11 +112,11 @@ const de = {
   // English category name in data.json (SKILL_CATEGORY_KEYS in
   // src/data/profile.js); an unknown category falls back to its raw name.
   "cv.skillCategory.core": "Kernkompetenzen",
-  "cv.skillCategory.research": "Research & Evaluation",
-  "cv.skillCategory.technical": "Technische Umsetzung",
+  "cv.skillCategory.researchMethods": "UX-Research-Methoden",
+  "cv.skillCategory.usability": "Usability Engineering & Evaluation",
+  "cv.skillCategory.frontend": "Frontend",
+  "cv.skillCategory.backend": "Backend & Tools",
   "cv.skillCategory.qa": "Qualitätssicherung",
-  "cv.skillCategory.additional": "Weitere technische Erfahrung",
-  "cv.skillCategory.alsoWorkedWith": "Außerdem gearbeitet mit",
 
   // Skill-group headings on the CV. "UX Research & Design" and "QA & Testing"
   // stay English — they are the established terms in German job ads, and

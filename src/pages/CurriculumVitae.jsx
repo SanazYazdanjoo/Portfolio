@@ -4,7 +4,6 @@ import {
   profileData as rawProfile,
   SKILL_CATEGORY_KEYS,
   CORE_SKILLS_CATEGORY,
-  ADDITIONAL_SKILLS_CATEGORY,
 } from "../data/profile";
 import { useLocalizedProfile } from "../hooks/useLocalizedProfile";
 import { useTranslation } from "../context/LanguageContext";
@@ -22,7 +21,7 @@ const cvPdfs = ["en", "de"]
 
 export default function CV() {
   const profileData = useLocalizedProfile(rawProfile);
-  const { t } = useTranslation();
+  const { t, lang } = useTranslation();
   const {
     name,
     contact,
@@ -30,6 +29,8 @@ export default function CV() {
     role,
     profileSummary,
     bio,
+    cvProfile,
+    skillTranslations,
     experience,
     skills,
     education,
@@ -239,13 +240,16 @@ export default function CV() {
               )}
               <section id="about" className="scroll-mt-28">
                 <SectionHeading>{t("nav.about")}</SectionHeading>
-                {bio && (
-                  <div className="border-l rule-edge-l pl-5 md:pl-7 [--rule-line-color:var(--primary-600)]">
-                    <p className="max-w-[70ch] text-[1.05rem] leading-8 text-gray-700 md:text-[1.14rem] md:leading-8 print:max-w-none print:text-sm print:leading-relaxed">
-                      {bio}
+                <div className="space-y-4 border-l rule-edge-l pl-5 md:pl-7 [--rule-line-color:var(--primary-600)]">
+                  {(cvProfile?.length ? cvProfile : [bio]).filter(Boolean).map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="max-w-[70ch] text-[1.05rem] leading-8 text-gray-700 md:text-[1.14rem] md:leading-8 print:max-w-none print:text-sm print:leading-relaxed"
+                    >
+                      {paragraph}
                     </p>
-                  </div>
-                )}
+                  ))}
+                </div>
               </section>
 
               <section id="experience" className="mt-14 scroll-mt-28 print:mt-8">
@@ -269,7 +273,7 @@ export default function CV() {
                         {edu.degree}
                       </h3>
                       <p className="mt-1 text-sm font-bold text-primary">
-                        {edu.school}
+                        {[edu.school, edu.location].filter(Boolean).join(" · ")}
                       </p>
                       {[edu.grade, ...(edu.awards || [])].filter(Boolean).map((line) => (
                         <p
@@ -286,57 +290,23 @@ export default function CV() {
 
               <section id="skills" className="mt-14 scroll-mt-28 print:mt-8">
                 <SectionHeading>{t("cv.skills")}</SectionHeading>
-                {/* The hierarchy is the category order in data.json. The core
-                    category runs full width in bold ink — what to hire her
-                    for — the supporting groups share the two-column grid,
-                    and the last category is the quiet breadth line: still
-                    listed, never competing with the core. */}
+                {/* The master CV's groups, in its order. Core Expertise is the
+                    homepage and About row, so it is not repeated here. */}
                 <div className="grid gap-x-10 gap-y-7 md:grid-cols-2 print:grid-cols-2 print:gap-x-6 print:gap-y-4">
-                  {Object.entries(skills || {}).map(([category, items]) => {
-                    const label = SKILL_CATEGORY_KEYS[category]
-                      ? t(SKILL_CATEGORY_KEYS[category])
-                      : category;
-                    const isCore = category === CORE_SKILLS_CATEGORY;
-                    const isAdditional = category === ADDITIONAL_SKILLS_CATEGORY;
-                    return (
-                      <div
-                        key={category}
-                        className={`border-t rule-t rule-soft pt-4 ${
-                          isCore || isAdditional ? "md:col-span-2 print:col-span-2" : ""
-                        }`}
-                      >
-                        <h3
-                          className={`text-xs font-black uppercase tracking-caps print:text-2xs ${
-                            isAdditional ? "text-gray-500" : "text-primary"
-                          }`}
-                        >
-                          {label}
+                  {Object.entries(skills || {})
+                    .filter(([category]) => category !== CORE_SKILLS_CATEGORY)
+                    .map(([category, items]) => (
+                      <div key={category} className="border-t rule-t rule-soft pt-4">
+                        <h3 className="text-xs font-black uppercase tracking-caps text-primary print:text-2xs">
+                          {SKILL_CATEGORY_KEYS[category] ? t(SKILL_CATEGORY_KEYS[category]) : category}
                         </h3>
-                        {isCore ? (
-                          <ul className="mt-3 flex flex-wrap gap-2 print:mt-2 print:gap-1.5">
-                            {items.map((item) => (
-                              <li
-                                key={item}
-                                className="border rule-frame px-2.5 py-1 text-sm font-bold text-gray-900 print:px-1.5 print:py-0.5 print:text-xs"
-                              >
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        ) : (
-                          <p
-                            className={`mt-2 leading-6 print:leading-relaxed ${
-                              isAdditional
-                                ? "text-sm text-gray-500 print:text-2xs"
-                                : "text-[0.94rem] text-gray-600 print:text-xs"
-                            }`}
-                          >
-                            {items.join(" · ")}
-                          </p>
-                        )}
+                        <p className="mt-2 text-[0.94rem] leading-6 text-gray-600 print:text-xs print:leading-relaxed">
+                          {items
+                            .map((item) => (lang === "de" && skillTranslations?.[item]) || item)
+                            .join(" · ")}
+                        </p>
                       </div>
-                    );
-                  })}
+                    ))}
                 </div>
               </section>
 
@@ -432,6 +402,9 @@ function ExperienceEntry({ job, t, first = false }) {
           <p className="mt-1 text-sm font-bold text-primary md:text-base print:text-sm">
             {job.role}
           </p>
+          {job.location && (
+            <p className="mt-0.5 text-xs leading-5 text-gray-500 print:text-2xs">{job.location}</p>
+          )}
           {/* What this stage adds to the UX Engineering profile today — one
               line, from data.json, so a historical title stays accurate and
               the reader still sees why it belongs in the arc. */}

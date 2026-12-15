@@ -22,12 +22,9 @@ export const professionalNarrative = {
 
 export const careerPath = baseProfile.careerPath ?? [];
 
-// The skills hierarchy is the ORDER of the categories in data.json: the
-// first category is what she is hired for, the last is the quiet breadth
-// line. These two names are the only ones a renderer treats specially; the
-// categories between them render as equal supporting groups.
+// "Core Expertise" feeds the homepage and About rows. The groups after it
+// mirror the master CV one to one and are what the CV page shows.
 export const CORE_SKILLS_CATEGORY = "Core Expertise";
-export const ADDITIONAL_SKILLS_CATEGORY = "Additional Technical Experience";
 
 // Language-neutral labels, so the homepage and About can show the core row
 // without walking the whole skills object.
@@ -39,10 +36,11 @@ export const coreExpertise = baseProfile.skills?.[CORE_SKILLS_CATEGORY] ?? [];
 // to its raw English key wherever this map is consulted.
 export const SKILL_CATEGORY_KEYS = {
   [CORE_SKILLS_CATEGORY]: "cv.skillCategory.core",
-  "Research & Evaluation": "cv.skillCategory.research",
-  "Technical Implementation": "cv.skillCategory.technical",
+  "UX Research Methods": "cv.skillCategory.researchMethods",
+  "Usability Engineering & Evaluation": "cv.skillCategory.usability",
+  "Frontend": "cv.skillCategory.frontend",
+  "Backend & Tools": "cv.skillCategory.backend",
   "Quality Assurance": "cv.skillCategory.qa",
-  [ADDITIONAL_SKILLS_CATEGORY]: "cv.skillCategory.additional",
 };
 
 // CurriculumVitae.jsx still reads `language.language`, while the canonical
