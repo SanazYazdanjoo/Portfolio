@@ -12,15 +12,14 @@ import { EARLY_VIEWPORT, SETTLED, settleFrom } from "../../utils/reveal";
 // <button> nests inside the <h2> rather than the reverse: <h2> is not
 // permitted content inside <button>, and this matches the ARIA Authoring
 // Practices accordion example.
-export function CollapsibleSectionHead({ id, number, kicker, heading, isOpen, onToggle }) {
+export function CollapsibleSectionHead({ id, kicker, heading, isOpen, onToggle }) {
   // Most sections provide an unnumbered kicker and let the template prepend
   // the live section number. A project may also provide a deliberately
   // pre-numbered kicker when its editorial sequence needs custom wording.
   // Detect that case so the UI never renders "03 — 03 · Evidence".
-  const kickerText = String(kicker ?? "");
-  const displayKicker = /^\d{1,2}\s*[·—-]/.test(kickerText.trim())
-    ? kickerText
-    : `${number} — ${kickerText}`;
+  // Kickers carry no section number: the heading already says where the
+  // reader is, and the numbers added one more thing to read per section.
+  const displayKicker = String(kicker ?? "").replace(/^\s*\d{1,2}\s*[·—-]\s*/, "");
 
   return (
     <>
@@ -71,7 +70,8 @@ export function ContentSection({ id, number, kicker, heading, isOpen, onToggle, 
   // room. A phone has no pinned bar any more, so a tap on the section index
   // lands the heading just under the header rather than a bar's height
   // below it.
-  const className = "pt-10 mb-14 md:pt-16 md:mb-20 border-t rule-t scroll-mt-6 md:scroll-mt-32";
+  // White space, not hairlines, separates sections.
+  const className = "pt-6 mb-20 md:pt-10 md:mb-32 scroll-mt-6 md:scroll-mt-32";
 
   const body = (
     <>

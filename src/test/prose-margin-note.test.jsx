@@ -3,22 +3,20 @@ import { renderWithProviders } from "./renderWithProviders";
 import ProjectTemplate from "../projects/ProjectTemplate";
 import { projectData as gazeData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
 
-// With no explicit quote, Prose lifts a section's first sentence into the
-// margin rail. The gaze case study sets `quote: false` for Challenge,
-// Solution and Methodology, because that lifted sentence repeated the
-// paragraph beside it word for word.
+// Section prose opens on its key sentence (template/Calm.jsx). With no
+// explicit quote that is the paragraph's own first sentence, and it must
+// appear exactly once: the old right-rail pull-quote repeated it word for
+// word beside the paragraph.
 const firstSentence = (text) => text.match(/^.*?[.!?](?=\s|$)/)[0].trim();
 
-describe("Prose margin note", () => {
-  it("is off for gaze Challenge, Solution and Methodology", () => {
+describe("Prose lead sentence", () => {
+  it("is shown once, not repeated, for gaze Challenge, Solution and Methodology", () => {
     const { container } = renderWithProviders(<ProjectTemplate meta={gazeData} />);
     for (const id of ["challenge", "solution", "methodology"]) {
       const section = container.querySelector(`section#${id}`);
       const lead = firstSentence(gazeData[id].en);
-      const hits = [...section.querySelectorAll("*")].filter(
-        (el) => el.childElementCount === 0 && el.textContent.trim() === lead
-      );
-      expect(hits, `${id}: lead sentence repeated in the margin`).toHaveLength(0);
+      const occurrences = section.textContent.split(lead).length - 1;
+      expect(occurrences, `${id}: lead sentence repeated`).toBe(1);
     }
   });
 

@@ -2,6 +2,16 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { screen, fireEvent } from "@testing-library/react";
 import { renderWithProviders } from "./renderWithProviders";
 import ProjectTemplate from "../projects/ProjectTemplate";
+import { ClampedText } from "../projects/template/ClampedText";
+
+// Section prose now opens on a key sentence with a Disclosure (template/Calm);
+// ClampedText still clamps long lists, so its contract is tested on its own.
+const renderClamp = () =>
+  renderWithProviders(
+    <ClampedText>
+      <p>{project1.challenge.en}</p>
+    </ClampedText>
+  );
 import { projectData as project1 } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
 
 // jsdom has no layout engine: every box measures 0, so the clamp would never
@@ -39,7 +49,7 @@ describe("Read more / Read less clamp on body copy", () => {
   });
 
   it("starts collapsed and expands to the full paragraph on click", () => {
-    renderWithProviders(<ProjectTemplate meta={project1} />);
+    renderClamp();
     const toggle = screen.getAllByRole("button", { name: /read more/i })[0];
     const body = document.getElementById(toggle.getAttribute("aria-controls"));
 
@@ -55,7 +65,7 @@ describe("Read more / Read less clamp on body copy", () => {
   });
 
   it("collapses back to the clamped height on Read Less", () => {
-    renderWithProviders(<ProjectTemplate meta={project1} />);
+    renderClamp();
     const toggle = screen.getAllByRole("button", { name: /read more/i })[0];
     const body = document.getElementById(toggle.getAttribute("aria-controls"));
     const clamped = parseFloat(body.style.maxHeight);
@@ -68,7 +78,7 @@ describe("Read more / Read less clamp on body copy", () => {
   });
 
   it("clamps to 2.5 lines of the paragraph's own line-height", () => {
-    renderWithProviders(<ProjectTemplate meta={project1} />);
+    renderClamp();
     const toggle = screen.getAllByRole("button", { name: /read more/i })[0];
     const body = document.getElementById(toggle.getAttribute("aria-controls"));
 

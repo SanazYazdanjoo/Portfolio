@@ -8,12 +8,13 @@ import { renderWithProviders } from "./renderWithProviders";
 import ProjectTemplate from "../projects/ProjectTemplate";
 import { fullProjects as projects } from "./fullProjects";
 import { projectData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
+import { proseText } from "./proseText";
 
 describe("About section", () => {
   it("renders the About heading and the project's about copy", () => {
     renderWithProviders(<ProjectTemplate meta={projectData} />);
     expect(screen.getByText("About the Project")).toBeInTheDocument();
-    expect(screen.getByText(projectData.about.en)).toBeInTheDocument();
+    expect(screen.getByText(proseText(projectData.about.en))).toBeInTheDocument();
   });
 
   it("is present in every project's data, in both languages", () => {
