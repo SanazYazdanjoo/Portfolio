@@ -9,6 +9,7 @@ import App from './App';
 import ErrorPage from './components/ErrorPage';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import './index.css';
+import './styles/taste.css';
 import { LanguageProvider } from './context/LanguageContext';
 import { ThemeProvider } from './context/ThemeContext';
 

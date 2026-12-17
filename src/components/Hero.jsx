@@ -92,7 +92,9 @@ export function Hero({ data }) {
         className="enter-up group/photo md:col-start-9 md:col-span-4 mt-s48 md:mt-0"
         style={{ "--enter-delay": "0.18s" }}
       >
-        <div className="group w-full aspect-portrait photo-frame rule-frame-in">
+        <div className="group w-full aspect-portrait photo-frame rule-frame-in taste-photo">
+          <span className="taste-tape taste-tape-a" aria-hidden="true" />
+          <span className="taste-tape taste-tape-b" aria-hidden="true" />
           <div className="w-full h-full overflow-hidden">
             <img
               src={data.heroImage || data.aboutImage}
@@ -109,9 +111,13 @@ export function Hero({ data }) {
             tagline now behaves as a quiet caption instead of a competing UI
             object, while the portrait frame retains the hand-drawn signature. */}
         <figcaption
-          className="enter-up mt-s16 text-center text-hand font-hand text-text-meta"
+          className="enter-up taste-note mt-s16 text-center text-hand font-hand text-text-meta"
           style={{ "--enter-delay": "0.28s" }}
         >
+          <svg className="taste-note-arrow" viewBox="0 0 80 60" fill="none" aria-hidden="true">
+            <path d="M6 52c14-2 30-10 40-24 5-7 8-14 9-21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M47 12l8-6 4 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
           {data.tagline}
         </figcaption>
       </figure>
