@@ -89,7 +89,7 @@ function useScrollLinked(progressOn, parallaxOn, barRef, path) {
       const bar = barRef.current;
       if (bar) {
         const header = document.querySelector(".app-shell header");
-        bar.style.top = `${header ? header.getBoundingClientRect().bottom - 2 : 0}px`;
+        bar.style.top = `${header ? header.getBoundingClientRect().bottom + 1 : 0}px`;
         const max = sc.scrollHeight - sc.clientHeight;
         bar.style.transform = `scaleX(${max > 0 ? sc.scrollTop / max : 0})`;
       }
