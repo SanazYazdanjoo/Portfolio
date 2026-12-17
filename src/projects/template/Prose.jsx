@@ -1,4 +1,6 @@
 import { ClampedText } from "./ClampedText";
+import { useIsCalm } from "./layoutMode";
+import { CalmProse } from "./Calm";
 
 // Right-rail pull-quote. Hidden below xl — the rail is a wide-screen
 // enhancement, not new information.
@@ -15,6 +17,8 @@ function PullQuote({ text }) {
 // sections that get one — sets a lead-sentence pull-quote beside it in the
 // right rail once the viewport is wide enough to hold three tracks.
 export function Prose({ text, quote, rail: railProp, children }) {
+  const calm = useIsCalm();
+  if (calm) return <CalmProse text={text} quote={quote}>{children}</CalmProse>;
   // `quote: false` in the data turns the margin note off: the lifted lead
   // sentence below repeats the paragraph's own first line word for word,
   // which reads as clutter where the section has no distinct takeaway

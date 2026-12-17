@@ -6,6 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { Chevron } from "./Chevron";
 import { EASE } from "./constants";
+import { useIsCalm } from "./layoutMode";
 import { EARLY_VIEWPORT, SETTLED, settleFrom } from "../../utils/reveal";
 
 // Section head — the one heading pattern, used by every section. The
@@ -17,10 +18,13 @@ export function CollapsibleSectionHead({ id, number, kicker, heading, isOpen, on
   // the live section number. A project may also provide a deliberately
   // pre-numbered kicker when its editorial sequence needs custom wording.
   // Detect that case so the UI never renders "03 — 03 · Evidence".
+  const calm = useIsCalm();
   const kickerText = String(kicker ?? "");
-  const displayKicker = /^\d{1,2}\s*[·—-]/.test(kickerText.trim())
-    ? kickerText
-    : `${number} — ${kickerText}`;
+  const displayKicker = calm
+    ? kickerText.replace(/^\s*\d{1,2}\s*[·—-]\s*/, "")
+    : /^\d{1,2}\s*[·—-]/.test(kickerText.trim())
+      ? kickerText
+      : `${number} — ${kickerText}`;
 
   return (
     <>
@@ -71,7 +75,10 @@ export function ContentSection({ id, number, kicker, heading, isOpen, onToggle, 
   // room. A phone has no pinned bar any more, so a tap on the section index
   // lands the heading just under the header rather than a bar's height
   // below it.
-  const className = "pt-10 mb-14 md:pt-16 md:mb-20 border-t rule-t scroll-mt-6 md:scroll-mt-32";
+  const calm = useIsCalm();
+  const className = calm
+    ? "pt-6 mb-20 md:pt-10 md:mb-32 scroll-mt-6 md:scroll-mt-32"
+    : "pt-10 mb-14 md:pt-16 md:mb-20 border-t rule-t scroll-mt-6 md:scroll-mt-32";
 
   const body = (
     <>

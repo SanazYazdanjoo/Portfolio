@@ -7,6 +7,8 @@ import { NeedsInputMarker } from "../components/NeedsInputMarker";
 import { HandArrow } from "../components/HandArrow";
 import { HandClose } from "../components/HandIcons";
 import { isNeedsInput } from "../data/needsInput";
+import { useIsCalm } from "./template/layoutMode";
+import { Disclosure } from "./template/Calm";
 
 function EmbedMedia({ figure, prefersReducedMotion }) {
   const { t } = useTranslation();
@@ -221,7 +223,41 @@ function ZoomOverlay({ figure, onClose }) {
   );
 }
 
-export default function SectionMedia({ items }) {
+export default function SectionMedia({ items, flat = false }) {
+  const calm = useIsCalm();
+  const { t } = useTranslation();
+  // Lighter layout (demo): one figure carries the section; the rest wait
+  // behind a single "Show N more figures" so a section never opens onto a
+  // wall of diagrams. Interactive embeds count as the lead when they come
+  // first, since they are the most direct evidence.
+  if (calm && !flat && items && items.length > 1) {
+    const [lead, ...rest] = items;
+    return (
+      <>
+        <SectionMediaGrid items={[lead]} calm />
+        <Disclosure
+          className="mt-8"
+          label={t("project.calm.moreFigures").replace("{n}", String(rest.length))}
+          openLabel={t("project.calm.fewerFigures")}
+        >
+          <SectionMediaGrid items={rest} calm />
+        </Disclosure>
+      </>
+    );
+  }
+  return <SectionMediaGrid items={items} calm={calm} />;
+}
+
+// Lighter layout: tall posters are previewed, not printed in full. The crop
+// fades out at the bottom; clicking still opens the whole figure (zoom or
+// the full document), so nothing is lost, only deferred.
+const CALM_CROP = {
+  maxHeight: "min(560px, 70vh)",
+  WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
+  maskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
+};
+
+function SectionMediaGrid({ items, calm = false }) {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
   const [zoomed, setZoomed] = useState(null);
@@ -305,7 +341,7 @@ export default function SectionMedia({ items }) {
             >
               {(f.label || f.title || f.description) && (
                 <div className="mb-4">
-                  {f.label && (
+                  {f.label && !calm && (
                     <p className="m-0 mb-2 font-mono text-2xs uppercase text-primary-600">
                       {f.label}
                     </p>
@@ -324,6 +360,7 @@ export default function SectionMedia({ items }) {
               )}
 
               <div
+                style={calm && !isEmbed && !isVideo ? CALM_CROP : undefined}
                 className={`border rule-frame-in [--rule-fill-color:rgb(var(--muted-rgb)/0.3)] overflow-hidden ${
                   isLink
                     ? "transition-colors duration-200 hover:[--rule-line-color:var(--primary-600)]"

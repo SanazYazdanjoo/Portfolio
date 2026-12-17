@@ -1,8 +1,11 @@
 import { useTranslation } from "../../context/LanguageContext";
 import { MaybeText } from "./MaybeText";
+import { useIsCalm } from "./layoutMode";
+import { Disclosure } from "./Calm";
 
 export function ContributionRow({ contribution }) {
   const { t } = useTranslation();
+  const calm = useIsCalm();
   const groups = [
     { key: "owned", items: contribution.owned, labelKey: "project.contribution.owned", muted: false },
     { key: "shared", items: contribution.shared, labelKey: "project.contribution.shared", muted: false },
@@ -18,6 +21,26 @@ export function ContributionRow({ contribution }) {
         {t("project.meta.contribution")}
       </dt>
       <dd className="space-y-3 max-w-measure transition-[max-width] duration-300 ease-smooth">
+        {calm ? (
+          // Lighter layout: the first thing she owned, then the full
+          // owned / shared / not-mine breakdown on request.
+          <>
+            <p className="text-sm leading-relaxed text-text font-medium">
+              <MaybeText value={groups[0].items[0]} path={`myContribution.${groups[0].key}[0]`} as="span" />
+            </p>
+            <Disclosure label={t("project.calm.fullContribution")}>
+              <ContributionGroups groups={groups} t={t} />
+            </Disclosure>
+          </>
+        ) : <ContributionGroups groups={groups} t={t} />}
+      </dd>
+    </div>
+  );
+}
+
+function ContributionGroups({ groups, t }) {
+  return (
+      <div className="space-y-3">
         {groups.map((g) => (
           <div key={g.key}>
             <p className={`text-2xs font-black uppercase mb-1 ${g.muted ? "text-dim" : "text-text-meta"}`}>
@@ -32,7 +55,6 @@ export function ContributionRow({ contribution }) {
             </ul>
           </div>
         ))}
-      </dd>
-    </div>
+      </div>
   );
 }

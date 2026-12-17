@@ -81,8 +81,19 @@ import { FlownTagsProvider, SkillOrbitRail, useSkillOrbit } from "./template/Ski
 import { useSectionState } from "./template/useSectionState";
 import { useScrollProgress } from "./template/useScrollProgress";
 import { useSessionState } from "./template/useSessionState";
+import { LayoutModeProvider, useIsCalm } from "./template/layoutMode";
+import { AtAGlance, CalmProse, Disclosure } from "./template/Calm";
 
-export default function ProjectTemplate({ meta: rawMeta, children }) {
+export default function ProjectTemplate(props) {
+  return (
+    <LayoutModeProvider>
+      <ProjectTemplateInner {...props} />
+    </LayoutModeProvider>
+  );
+}
+
+function ProjectTemplateInner({ meta: rawMeta, children }) {
+  const calm = useIsCalm();
   const { t } = useTranslation();
   const mainRef = useRef(null);
   // The one switch for the phone rendering described in the header comment.
@@ -130,6 +141,10 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
   const activeSections = useMemo(
     () =>
       SECTIONS.filter((s) => {
+        // Lighter layout: the evidence chain under "About" already tells the
+        // research → validation story in seven rows; the process gallery
+        // retold it in five long steps. Keep the short one.
+        if (calm && s.id === "process" && meta.evidenceChain?.length > 0) return false;
         const value = meta[s.dataKey];
         const hasValue = Array.isArray(value) ? value.length > 0 : !!value;
         if (s.id === "prototype") {
@@ -147,7 +162,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
         const label = meta.sectionTitles?.[s.id]?.label;
         return label ? { ...s, label } : s;
       }),
-    [meta]
+    [meta, calm]
   );
 
   // Section kicker/heading: the per-project override wins, the site-wide
@@ -305,6 +320,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
             >
               <FlownTagsProvider value={orbit.flown}>
                 <ProjectHeader meta={meta} tags={tags} />
+                {calm && <AtAGlance meta={meta} />}
                 {hasHeroImage && meta.heroBelowHeader && <ProjectHero meta={meta} scrollY={scrollY} inline />}
               </FlownTagsProvider>
 
@@ -327,11 +343,15 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   isOpen={openSections.has("about")} onToggle={() => toggleSection("about")}
                   staggerDelayMs={staggerDelayFor("about")}
                   kicker={kickerFor("about")} heading={headingFor("about")}>
+                  {calm ? (
+                    <CalmProse text={meta.about} />
+                  ) : (
                   <ClampedText className="max-w-measure transition-[max-width] duration-300 ease-smooth">
                     <p className="text-lg leading-relaxed about-project text-text">
                       {meta.about}
                     </p>
                   </ClampedText>
+                  )}
                   {/* The research → validation chain, for the case study
                       that writes one (IBS). Data-gated; see EvidenceChain. */}
                   <EvidenceChain items={meta.evidenceChain} />
@@ -342,12 +362,12 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   this as one ternary: the two branches are alternatives for the
                   same slot, and splitting them into separate guards is how the
                   gallery branch went missing before. */}
-              {meta.process && meta.process.length > 0 ? (
+              {meta.process && meta.process.length > 0 ? (calm && meta.evidenceChain?.length > 0 ? null : (
                 <ProcessGallerySection items={meta.process} milestones={meta.milestones} number={sectionNumber("process")}
                   kicker={kickerFor("process")} heading={headingFor("process")}
                   isOpen={openSections.has("process")} onToggle={() => toggleSection("process")}
                   staggerDelayMs={staggerDelayFor("process")} />
-              ) : meta.heroImage && !hasHeroImage && (
+              )) : meta.heroImage && !hasHeroImage && (
                 <motion.div
                   className="photo-frame rule-frame-in text-text w-full aspect-video bg-muted mb-16"
                   initial={{ opacity: 0 }}
@@ -438,7 +458,8 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   isOpen={openSections.has("prototype")} onToggle={() => toggleSection("prototype")}
                   staggerDelayMs={staggerDelayFor("prototype")}
                   kicker={kickerFor("prototype")} heading={headingFor("prototype")}>
-                  {meta.prototype && (
+                  {meta.prototype && calm && <CalmProse text={meta.prototype} />}
+                  {meta.prototype && !calm && (
                     <ClampedText className="max-w-measure transition-[max-width] duration-300 ease-smooth">
                       <p className="text-lg leading-[1.7] text-text">
                         {meta.prototype}
@@ -485,16 +506,25 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                         models, landscapes. Takes the raw entries for the
                         two lists that carry status/owner beside their
                         bilingual text (see template/StudyDesign.jsx). */}
-                    <StudyDesign
-                      studyPlans={rawMeta.studyPlans}
-                      surveySections={meta.surveySections}
-                      pilots={meta.pilots}
-                      models={rawMeta.contextualDesignModels}
-                      competitiveReview={meta.competitiveReview}
-                    />
-
-                    {/* Research Methods + Tech Stack */}
-                    {methodsAndStack}
+                    {(() => {
+                      const detail = (
+                        <>
+                          <StudyDesign
+                            studyPlans={rawMeta.studyPlans}
+                            surveySections={meta.surveySections}
+                            pilots={meta.pilots}
+                            models={rawMeta.contextualDesignModels}
+                            competitiveReview={meta.competitiveReview}
+                          />
+                          {methodsAndStack}
+                        </>
+                      );
+                      return calm ? (
+                        <Disclosure className="mt-10" label={t("project.calm.methodsDetail")}>
+                          {detail}
+                        </Disclosure>
+                      ) : detail;
+                    })()}
 
                   </Prose>
                 </ContentSection>
@@ -520,7 +550,8 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                           {t("project.results.pendingNotice")}
                         </p>
                       )}
-                      {meta.results && (
+                      {meta.results && calm && <CalmProse text={meta.results} />}
+                      {meta.results && !calm && (
                         <ClampedText>
                           <p className="text-lg leading-[1.7] text-text">
                             {meta.results}
