@@ -598,6 +598,18 @@
     padding: 0 var(--space-16);
   }
 
+  /* The one page shell. Every top-level page sits on the same 1200px
+     measure and 32px gutter as the home grid, so the page title, the nav
+     wordmark and the footer share a left edge on every route. Pages that
+     want a narrower reading column (contact, voluntary) narrow their
+     children, never the shell. */
+  .page-shell {
+    width: 100%;
+    max-width: var(--content-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
   .section { padding: var(--space-32) 0; }
 
   .title { font-weight: 700; line-height: 1.15; }

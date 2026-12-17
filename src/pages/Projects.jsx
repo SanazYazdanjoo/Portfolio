@@ -116,7 +116,7 @@ export default function Projects() {
 
   return (
     <div className="min-h-screen pt-20 md:pt-24 pb-8 relative overflow-hidden bg-transparent">
-      <div className="container relative z-10 mx-auto px-4 md:px-8">
+      <div className="page-shell relative z-10">
 
         {/* Page header */}
         <motion.header
@@ -183,7 +183,7 @@ export default function Projects() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.25, ease: EASE }}
-                className="relative flex flex-col -mx-4 md:-mx-8"
+                className="relative flex flex-col"
               >
                 {live.map((project, index) => (
                   <ProjectListRow

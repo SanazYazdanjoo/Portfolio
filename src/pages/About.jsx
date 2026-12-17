@@ -12,6 +12,7 @@ import { TESTIMONIALS_PUBLISHED, testimonialItems as rawTestimonials } from "../
 import { useTranslation } from "../context/LanguageContext";
 import CareerArc from "../components/CareerArc";
 import { HandArrow } from "../components/HandArrow";
+import { InkCtaButton } from "../components/Button";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { EASE } from "../utils/motion";
 import { EARLY_VIEWPORT, SETTLED } from "../utils/reveal";
@@ -35,7 +36,7 @@ function SectionHeader({ eyebrow, title, sub }) {
       whileInView="show"
       viewport={EARLY_VIEWPORT}
     >
-      <p className="mb-2 text-2xs font-extrabold uppercase text-primary-600">
+      <p className="mb-s8 text-label font-mono uppercase text-primary-600">
         {eyebrow}
       </p>
       <h2 className="type-section">{title}</h2>
@@ -58,8 +59,8 @@ export default function About() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-bg">
       {/* Identity: who I am now. */}
-      <section className="relative w-full px-[6%] pb-24 font-sans text-text md:px-[8%] md:pb-32">
-        <div className="relative mx-auto grid w-full max-w-page grid-cols-1 items-start gap-y-12 md:grid-cols-12 md:gap-x-10">
+      <section className="page-shell relative pb-24 font-sans text-text md:pb-32">
+        <div className="relative grid w-full grid-cols-1 items-start gap-y-12 md:grid-cols-12 md:gap-x-10">
           <motion.div
             className="z-10 flex flex-col pt-12 md:col-span-7 md:pt-24"
             initial={{ y: 12 }}
@@ -67,7 +68,7 @@ export default function About() {
             viewport={EARLY_VIEWPORT}
             transition={{ duration: 0.8, ease: EASE }}
           >
-            <p className="mb-4 text-2xs font-extrabold uppercase tracking-caps text-primary-600">
+            <p className="mb-4 text-label font-mono uppercase text-primary-600">
               {profileData.role}
             </p>
             <h1
@@ -84,7 +85,7 @@ export default function About() {
                 project cards use. The supporting breadth stays on the CV. */}
             {coreExpertise.length > 0 && (
               <div className="mt-8">
-                <p className="mb-3 text-2xs font-extrabold uppercase tracking-caps text-primary-600">
+                <p className="mb-3 text-label font-mono uppercase text-primary-600">
                   {t("cv.skillCategory.core")}
                 </p>
                 <SkillTagRow tags={coreExpertise} />
@@ -116,7 +117,7 @@ export default function About() {
 
       {/* Why this profile exists: the career progression behind the current role. */}
       <section className="relative border-t py-20 rule-t">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="page-shell">
           <SectionHeader
             eyebrow={t("about.howIGotHere")}
             title={t("about.theBridge")}
@@ -128,7 +129,7 @@ export default function About() {
       {/* How the positioning works in practice: a familiar Double Diamond
           expressed through the same research-to-validation narrative. */}
       <section className="border-t py-20 rule-t">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="page-shell">
           <SectionHeader
             eyebrow={t("about.methodology")}
             title={t("about.howIWork")}
@@ -168,7 +169,7 @@ export default function About() {
           after the career + working-method story. */}
       {profileData.certifications && profileData.certifications.length > 0 && (
         <section className="border-t py-20 rule-t">
-          <div className="container mx-auto px-4 md:px-8">
+          <div className="page-shell">
             <SectionHeader
               eyebrow={t("cv.certifications")}
               title={t("credentials.heading")}
@@ -198,7 +199,7 @@ export default function About() {
 
       {TESTIMONIALS_PUBLISHED && testimonials.length > 0 && (
         <section className="border-t py-20 rule-t">
-          <div className="container mx-auto px-4 md:px-8">
+          <div className="page-shell">
             <SectionHeader
               eyebrow={t("about.testimonials.eyebrow")}
               title={t("about.testimonials.heading")}
@@ -243,9 +244,9 @@ export default function About() {
 
       {voluntaryItems.length > 0 && (
         <section className="border-t py-20 rule-t">
-          <div className="container mx-auto px-4 md:px-8">
+          <div className="page-shell">
             <motion.p
-              className="mb-8 text-2xs font-extrabold uppercase text-primary-600"
+              className="mb-8 text-label font-mono uppercase text-primary-600"
               variants={fadeUp}
               initial="hidden"
               whileInView="show"
@@ -283,7 +284,7 @@ export default function About() {
       )}
 
       <section className="border-t py-20 rule-t">
-        <div className="container mx-auto px-4 md:px-8">
+        <div className="page-shell">
           <motion.div
             className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"
             variants={fadeUp}
@@ -292,7 +293,7 @@ export default function About() {
             viewport={EARLY_VIEWPORT}
           >
             <div>
-              <p className="mb-2 text-2xs font-extrabold uppercase text-primary-600">
+              <p className="mb-s8 text-label font-mono uppercase text-primary-600">
                 {t("about.whatsNext")}
               </p>
               <h2 className="type-section">
@@ -304,18 +305,25 @@ export default function About() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap gap-4">
-              <Link
-                to="/projects"
-                className="bg-primary px-8 py-3 text-xs font-black uppercase tracking-caps text-white rule-fill transition-all duration-200 hover:bg-primary-600 hover:[color:var(--on-primary-600)]"
-              >
-                {t("about.viewProjects")}
-              </Link>
+            <div className="flex shrink-0 flex-wrap items-center gap-s28 md:flex-nowrap">
+              {/* The same pair as the home hero: one ink CTA, one underlined
+                  text link. A second, louder button style here made the
+                  site's primary action look different on every page. */}
+              <InkCtaButton to="/projects">
+                {t("about.viewProjects")} <HandArrow />
+              </InkCtaButton>
               <Link
                 to="/cv"
-                className="border px-8 py-3 text-xs font-black uppercase tracking-caps text-text rule-frame [--rule-line-color:rgb(var(--text-rgb)/0.3)] transition-all duration-200 hover:border-secondary hover:text-secondary-600"
+                className="relative self-center text-body font-medium text-text pb-s2
+                           hover:text-primary-600 transition-colors duration-200 focus-ring group/cv"
               >
                 {t("about.viewCV")}
+                <span
+                  aria-hidden="true"
+                  style={{ height: "var(--rule-w)" }}
+                  className="absolute left-0 right-0 bottom-0 bg-text rule-stroke
+                             transition-colors duration-200 group-hover/cv:bg-primary-600"
+                />
               </Link>
             </div>
           </motion.div>

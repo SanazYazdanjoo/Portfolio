@@ -96,7 +96,7 @@
         },
         "label": {
           "en": "Digital-product experience across frontend, QA/usability & UX engineering",
-          "de": "Erfahrung mit digitalen Produkten: Frontend, QA/Usability & UX Engineerg"
+          "de": "Erfahrung mit digitalen Produkten: Frontend, QA/Usability & UX Engineering"
         }
       }
     ],
@@ -1297,7 +1297,7 @@
     },
     "bridgeDescription": {
       "en": "Software engineering → frontend → QA/usability → human-computer interaction → UX engineering. Each stage changed the questions I ask and carried its toolkit into the next.",
-      "de": "Software Engineering → Frontend → QA/Usability → Mensch-Computer-Interaktion → UX Engineerg. Jede Etappe hat meine Fragen verändert und ihr Werkzeug in die nächste mitgenommen."
+      "de": "Software Engineering → Frontend → QA/Usability → Mensch-Computer-Interaktion → UX Engineering. Jede Etappe hat meine Fragen verändert und ihr Werkzeug in die nächste mitgenommen."
     },
     "ctas": {
       "work": {
@@ -1429,8 +1429,8 @@
         "id": "ux-engineering",
         "phase": "05",
         "label": {
-          "en": "UX Engineerg",
-          "de": "UX Engineerg"
+          "en": "UX Engineering",
+          "de": "UX Engineering"
         },
         "years": {
           "en": "2024 – Present",
