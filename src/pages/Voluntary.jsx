@@ -23,9 +23,9 @@ export default function Voluntary() {
     <div className="min-h-screen pt-20 md:pt-24 pb-24 relative overflow-hidden bg-transparent">
       
       {/* Background Decor */}
-      <FlowerDoodle className="absolute top-32 -left-20 w-96 h-96 text-accent opacity-10 -rotate-12 pointer-events-none" />
+      <FlowerDoodle className="absolute top-40 -right-20 w-96 h-96 text-accent opacity-10 rotate-12 pointer-events-none" />
 
-      <div className="container relative z-10 max-w-4xl px-4">
+      <div className="page-shell relative z-10 [&>*]:max-w-4xl">
         
         <header className="mb-20 relative inline-block">
           <h1 className="text-5xl md:text-7xl font-extrabold tracking-tighter text-text mb-4">

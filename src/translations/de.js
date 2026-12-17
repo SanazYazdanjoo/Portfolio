@@ -129,6 +129,7 @@ const de = {
   "contact.locationPhone": "Standort & Telefon",
   "contact.socials": "Soziale Netzwerke",
   "contact.collaborate": "Zusammenarbeit bei:",
+  "contact.languages": "Sprachen",
   "contact.location": "Derzeit in Weimar, Deutschland, und offen für interdisziplinäre UX- und Tech-Rollen.",
   "contact.kicker": "Kontakt",
   "contact.headline": "Sprechen wir",

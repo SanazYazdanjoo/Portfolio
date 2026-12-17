@@ -10,6 +10,7 @@ import { useTranslation } from "../context/LanguageContext";
 import { SkillTagRow } from "./SkillTagRow";
 import { ProjectPicture } from "./ProjectPicture";
 import { HandArrow } from "./HandArrow";
+import { useIsMobile } from "../hooks/useIsMobile";
 import { EASE } from "../utils/motion";
 import { EARLY_VIEWPORT, SETTLED, settleFrom } from "../utils/reveal";
 
@@ -25,6 +26,9 @@ export function ProjectListRow({ project, index }) {
   const [imgError, setImgError] = useState(false);
   const reduce = useReducedMotion();
   const { t } = useTranslation();
+  // Phones get the three lead skills: six rows of five wrapped chips read
+  // as a wall of pills, not an index of projects.
+  const isMobile = useIsMobile();
 
   if (!project || project.status === "coming-soon" || !project.id) return null;
 
@@ -51,7 +55,7 @@ export function ProjectListRow({ project, index }) {
       <Link
         to={`/projects/${project.id}`}
         style={{ "--row-spine": spine }}
-        className="group relative flex items-center gap-5 md:gap-8 px-8 md:px-16 py-6 bg-bg border-t rule-t
+        className="group relative flex flex-col sm:flex-row items-start sm:items-center gap-4 md:gap-8 pl-6 pr-4 md:px-8 py-6 bg-bg border-t rule-t
  transition-colors duration-200 hover:bg-primary/[0.03] outline-none focus-ring"
       >
         {/* Domain spine — neutral at rest, fills with its color on hover so
@@ -67,22 +71,13 @@ export function ProjectListRow({ project, index }) {
           {String(index + 1).padStart(2, "0")}
         </span>
 
-        {isInProgress && (
-          <span
-            className="hidden md:inline-block shrink-0 self-start mt-0.5 border rule-frame px-2.5 py-1 text-2xs font-black uppercase text-primary-600"
-            style={{ "--rule-line-color": "var(--primary-600)" }}
-          >
-            {t("projects.inProgress")}
-          </span>
-        )}
-
         {/* Thumbnail well — same treatment as the grid tile: no fill of its
             own, so the transparent-PNG artwork sits on the dot pattern
             rather than on the row's ground. The pattern stays a separate
             layer because .bg-dots inverts itself in dark mode and would
             otherwise invert the artwork along with it. */}
         {hasImage && (
-          <div className="relative hidden sm:block w-[220px] md:w-[280px] aspect-[16/10] shrink-0 overflow-hidden bg-transparent border rule-frame-in">
+          <div className="relative block w-full sm:w-[220px] md:w-[280px] aspect-[16/10] shrink-0 overflow-hidden bg-transparent border rule-frame-in">
             <div
               aria-hidden="true"
               className="bg-dots absolute inset-0"
@@ -98,23 +93,23 @@ export function ProjectListRow({ project, index }) {
           </div>
         )}
 
-        <div className="flex-1 min-w-0">
+        <div className="flex-1 min-w-0 w-full">
           {isInProgress && (
             <span
-              className="md:hidden inline-block mb-1.5 border rule-frame px-2.5 py-1 text-2xs font-black uppercase text-primary-600"
+              className="inline-block mb-2 border rule-frame px-2.5 py-1 text-2xs font-black uppercase text-primary-600"
               style={{ "--rule-line-color": "var(--primary-600)" }}
             >
               {t("projects.inProgress")}
             </span>
           )}
           <h2
-            className="font-display font-extrabold text-2xl uppercase leading-tight text-text
-                       line-clamp-2 transition-all duration-200 ease-smooth
+            className="font-display font-bold text-xl md:text-2xl leading-tight text-text
+                       transition-all duration-200 ease-smooth
                        group-hover:translate-x-0.5 group-hover:text-primary-600"
           >
             {project.title}
           </h2>
-          <SkillTagRow tags={tags} className="mt-2" />
+          <SkillTagRow tags={isMobile ? tags.slice(0, 3) : tags} className="mt-3" />
         </div>
 
         <HandArrow className="hidden sm:block w-5 h-5 text-primary-600 shrink-0 transition-transform duration-200 group-hover:translate-x-1.5" />

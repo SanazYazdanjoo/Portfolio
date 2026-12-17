@@ -48,10 +48,10 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-bg py-16 md:py-20 relative flex items-center no-print">
-      <div className="container relative z-10 mx-auto max-w-4xl px-6">
+      <div className="page-shell relative z-10 [&>*]:max-w-4xl">
 
         {/* Kicker + heading */}
-        <p className="text-2xs uppercase text-primary-600 font-bold mb-3">
+        <p className="text-label font-mono uppercase text-primary-600 mb-s8">
           {t("contact.kicker")}
         </p>
         <header className="mb-6 relative inline-block">
@@ -181,7 +181,7 @@ export default function Contact() {
 
             <div className="border-t rule-t mt-6 pt-6">
               <h3 className="text-2xs font-extrabold uppercase text-primary-600 mb-4">
-                {t("contact.collaborate")}
+                {t("contact.languages")}
               </h3>
               <ul className="space-y-3">
                 {languages.map((lang, i) => (

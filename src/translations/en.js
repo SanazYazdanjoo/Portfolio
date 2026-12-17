@@ -132,6 +132,7 @@ const en = {
   "contact.locationPhone": "Location & Phone",
   "contact.socials": "Socials",
   "contact.collaborate": "Let's collaborate on:",
+  "contact.languages": "Languages",
   "contact.location": "Currently based in Weimar, Germany, and open to interdisciplinary UX and Tech roles.",
   "contact.kicker": "Contact",
   "contact.headline": "Let's talk",
