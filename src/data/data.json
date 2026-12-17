@@ -240,14 +240,14 @@
             "de": "60 % bevorzugten den Blick-Hybrid; Maus-SUS 85,2"
           },
           {
-            "en": "Self-built TypeScript + Python gaze pipeline",
-            "de": "Selbst gebaute TypeScript-+-Python-Gaze-Pipeline"
+            "en": "Two gaze techniques compared against the mouse",
+            "de": "Zwei Blick-Techniken im Vergleich zur Maus"
           }
         ],
         "tasks": [
           {
-            "en": "Built the experimental platform myself: a TypeScript frontend with a Python backend on the Pupil Labs Neon's real-time API, implementing MAGIC Pointing, a gaze-augmented Ninja Cursors variant and trial-level logging.",
-            "de": "Baute die Experimentalplattform selbst: ein TypeScript-Frontend mit einem Python-Backend auf der Echtzeit-API der Pupil Labs Neon, mit MAGIC Pointing, einer blickgestützten Ninja-Cursors-Variante und Trial-Logging."
+            "en": "Adapted an existing eye-tracking experiment platform for the study: more AprilTag markers and new position calculations in the Python real-time service for the Pupil Labs Neon, plus interface styling, audio feedback and instruction flow. The platform provided both gaze techniques, MAGIC Pointing and Ninja Cursors.",
+            "de": "Passte eine bestehende Eyetracking-Plattform für die Studie an: AprilTag-Marker und Positionsberechnung im Python-Dienst, Oberfläche, Audio-Feedback und Instruktionen. MAGIC Pointing und Ninja Cursors waren vorhanden."
           },
           {
             "en": "Ran it in two stages: an exploratory pre-study of 20 interviews with thematic analysis, then a within-subjects 3×2×6 experiment (n=30, Latin-square counterbalanced) on a physical dual-display workstation. Analysed movement time, repeat rate and SUS in R with RM-ANOVA and Friedman tests.",
@@ -259,8 +259,8 @@
           }
         ],
         "arcNote": {
-          "en": "Research rigour plus the engineering to run it: I designed the experiment and built the platform it needed.",
-          "de": "Forschungsstrenge plus die Technik dafür: Ich habe das Experiment entworfen und die Plattform gebaut, die es brauchte."
+          "en": "Research rigour: I ran a controlled experiment from the pre-study to the statistics.",
+          "de": "Forschungsstrenge: ein kontrolliertes Experiment von der Vorstudie bis zur Statistik."
         }
       },
       {
@@ -526,8 +526,8 @@
           }
         ],
         "summary": {
-          "en": "Built a real-time gaze pipeline (Pupil Labs Neon + TypeScript on a Python backend) and ran a two-stage study: an exploratory pre-study (n=20 interviews) followed by a controlled experiment comparing MAGIC Pointing and Ninja Cursors against a mouse baseline, analysed in R. Key finding: gaze assistance should trigger conditionally, for large cross-screen relocations only.",
-          "de": "Echtzeit-Blickpipeline entwickelt (Pupil Labs Neon + TypeScript auf einem Python-Backend) und eine zweistufige Studie durchgeführt: explorative Vorstudie (n=20 Interviews), danach ein kontrolliertes Experiment, das MAGIC Pointing und Ninja Cursors mit einer Maus-Baseline verglich, ausgewertet in R. Kernerkenntnis: Blickunterstützung sollte nur bei großen bildschirmübergreifenden Verlagerungen bedingt ausgelöst werden."
+          "en": "Adapted an existing eye-tracking experiment platform (Pupil Labs Neon) and ran a two-stage study: an exploratory pre-study (n=20 interviews) followed by a controlled experiment comparing MAGIC Pointing and Ninja Cursors against a mouse baseline, analysed in R. Key finding: gaze assistance should trigger conditionally, for large cross-screen relocations only.",
+          "de": "Eine bestehende Eyetracking-Experimentalplattform (Pupil Labs Neon) angepasst und eine zweistufige Studie durchgeführt: explorative Vorstudie (n=20 Interviews), danach ein kontrolliertes Experiment, das MAGIC Pointing und Ninja Cursors mit einer Maus-Baseline verglich, ausgewertet in R. Kernerkenntnis: Blickunterstützung sollte nur bei großen bildschirmübergreifenden Verlagerungen bedingt ausgelöst werden."
         }
       },
       {

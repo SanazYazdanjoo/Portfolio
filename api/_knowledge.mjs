@@ -52,14 +52,14 @@ export default {
     "impactMetrics": [
      "N=30 within-subjects, 3×2×6, Latin-square",
      "60% preferred the gaze hybrid; mouse SUS 85.2",
-     "Self-built TypeScript + Python gaze pipeline"
+     "Two gaze techniques compared against the mouse"
     ],
     "tasks": [
-     "Built the experimental platform myself: a TypeScript frontend with a Python backend on the Pupil Labs Neon's real-time API, implementing MAGIC Pointing, a gaze-augmented Ninja Cursors variant and trial-level logging.",
+     "Adapted an existing eye-tracking experiment platform for the study: more AprilTag markers and new position calculations in the Python real-time service for the Pupil Labs Neon, plus interface styling, audio feedback and instruction flow. The platform provided both gaze techniques, MAGIC Pointing and Ninja Cursors.",
      "Ran it in two stages: an exploratory pre-study of 20 interviews with thematic analysis, then a within-subjects 3×2×6 experiment (n=30, Latin-square counterbalanced) on a physical dual-display workstation. Analysed movement time, repeat rate and SUS in R with RM-ANOVA and Friedman tests.",
      "60% of participants preferred the gaze-supported Ninja Cursors variant even though the mouse scored highest on SUS (85.2). I recommended triggering gaze assistance only for large cross-screen relocations. Thesis grade 1.5."
     ],
-    "arcNote": "Research rigour plus the engineering to run it: I designed the experiment and built the platform it needed."
+    "arcNote": "Research rigour: I ran a controlled experiment from the pre-study to the statistics."
    },
    {
     "company": "deskbird Co. × Bauhaus-Universität Weimar",
@@ -965,16 +965,13 @@ export default {
    "status": "published",
    "subtitle": "A Comparative Evaluation of MAGIC Pointing, Ninja Cursors, and a Mouse Baseline",
    "tagline": "Can gaze make cross-screen pointing faster — without sacrificing predictability and control?",
-   "role": "UX Engineer (Master's Thesis)",
+   "role": "UX Engineer / Researcher (Master's Thesis)",
    "year": "2025–2026",
    "timeline": "10/2025 – 04/2026 · defence 05/2026 · grade 1.5",
    "context": "M.Sc. thesis",
    "tags": [
-    "TypeScript",
-    "React",
     "Python",
     "Eye-Tracking",
-    "Real-Time API Integration",
     "Mixed-Methods Research",
     "Experimental Design",
     "Semi-Structured Interviews",
@@ -985,15 +982,13 @@ export default {
     "Figma"
    ],
    "techStack": [
-    "TypeScript",
     "Pupil Labs Neon",
-    "Real-Time API",
     "AprilTag Marker Mapping",
+    "Angular / TypeScript (existing platform)",
     "Python",
-    "React"
+    "R"
    ],
    "methods": [
-    "Custom TypeScript Architecture",
     "Within-Subjects Experiment (3×2×6)",
     "Real-Time Data Logging",
     "Repeated-Measures ANOVA",
@@ -1003,7 +998,7 @@ export default {
    "metrics": [
     {
      "value": "2",
-     "label": "gaze techniques engineered from scratch in TypeScript"
+     "label": "gaze techniques compared against the mouse"
     },
     {
      "value": "N=30",
@@ -1018,9 +1013,9 @@ export default {
      "label": "preferred the gaze-hybrid (Ninja)"
     }
    ],
-   "about": "A Master's thesis asking whether eye gaze can make pointing across two screens faster without costing users predictability and cursor control. I built the entire experiment software in TypeScript, connected it to a head-mounted eye tracker, and compared two gaze-assisted techniques — MAGIC Pointing and Ninja Cursors — against a plain mouse with 30 participants.",
+   "about": "A Master's thesis asking whether eye gaze can make pointing across two screens faster without costing users predictability and cursor control. I adapted an existing eye-tracking experiment platform for the study and compared two gaze-assisted techniques — MAGIC Pointing and Ninja Cursors — against a plain mouse with 30 participants.",
    "challenge": "Multi-display workstations are everywhere, yet the mouse alone makes cross-display pointing costly: long pointer transits, cursor re-acquisition after bezel crossings, and attentional switches between screens. Prior work proposed gaze-assisted hybrids, but few controlled studies had compared MAGIC Pointing and Ninja Cursors against a mouse baseline in a dual-display setting — a comparison explicitly called for as future work by Räihä & Špakov (2009).",
-   "solution": "I engineered the complete technical architecture and evaluation framework. This included building a dual-display eye-tracking apparatus (Pupil Labs Neon, real-time streaming API, AprilTag surface mapping) and developing performant TypeScript implementations of MAGIC Pointing (gaze-triggered cursor warp with manual fine-tuning) and a gaze-augmented Ninja Cursors variant (one persistent cursor per screen, activated by gaze). Both were then evaluated against a standard mouse baseline in reciprocal pointing tasks.",
+   "solution": "A dual-display eye-tracking study comparing MAGIC Pointing (gaze-triggered cursor warp with manual fine-tuning) and a gaze-augmented Ninja Cursors variant (one persistent cursor per screen, activated by gaze) against a standard mouse baseline in reciprocal pointing tasks. The experiment software and both techniques come from an existing research platform built by another researcher; I adapted its interface and eye-tracker connection and ran the study on it.",
    "methodology": "A two-phase mixed-methods design. Phase I: a formative pre-study (n=20) using semi-structured interviews and a Figma-based workspace visualisation task, analysed with reflexive thematic analysis, which grounded the lab configuration in real dual-display practice. Phase II: a controlled within-subjects experiment (N=30) with a 3×2×6 factorial design — input method × target size × distance (875–3226 px) — measuring movement time, repeat rate, and SUS, analysed with repeated-measures ANOVA (Greenhouse–Geisser corrected, Tukey post-hoc).",
    "results": "A significant technique × distance interaction (η²ₚ = .690) revealed a crossover: the mouse was fastest for short distances, but Ninja Cursors significantly outperformed it at the two intermediate cross-screen distances (1684 and 2243 px) and converged at the longest (3226 px). MAGIC was consistently slowest — its warp coupled gaze noise directly to landing accuracy, producing the highest repeat rate on small targets (4.69%), while Ninja's small-target repeat rate matched the mouse baseline (3.30%). SUS ranked Mouse (85.2) > Ninja (72.6) > MAGIC (55.9), with MAGIC alone falling below the 68-point acceptability threshold — yet 60% of participants named Ninja their most preferred method, and 63% named MAGIC their least preferred.",
    "limitations": [
@@ -1057,9 +1052,9 @@ export default {
     },
     {
      "phase": "design",
-     "type": "Frontend Engineering",
-     "title": "TypeScript Architecture & Real-Time Gaze Pipeline",
-     "annotation": "Engineered the complete experiment software from scratch in TypeScript. Interfaced with the Pupil Labs Neon head-mounted tracker via its real-time streaming API — a Python backend service relays the tracker's stream to the browser frontend — using AprilTag-based surface mapping to translate gaze onto each display. Implemented MAGIC (gaze-triggered warp, 20 px landing offset) and a gaze-augmented Ninja variant (one cursor per screen, gaze-based switching, 150 ms guard).",
+     "type": "Experiment Setup",
+     "title": "Adapting an Existing Experiment Platform",
+     "annotation": "The study ran on an existing experiment platform (Angular/TypeScript) built by another researcher. It already handled the Pupil Labs Neon eye tracker, the mapping of gaze onto each display, MAGIC Pointing (gaze-triggered warp, 20 px landing offset) and the gaze-augmented Ninja variant (one cursor per screen, gaze-based switching, 150 ms guard). I adapted both parts of it. In the Python service that streams the eye tracker's data in real time, I added more AprilTag markers and reworked the position calculations for our displays. In the participant interface, I reworked the visual styling and audio feedback, added automatic full-screen and a skip option for the instructions, and defined target sizes in centimetres instead of pixels.",
      "insight": "The two techniques distribute risk differently on a system level: MAGIC couples gaze precision to every landing, while Ninja uses gaze only for the coarse display switch — an architectural difference that later explained the entire results pattern."
     },
     {
