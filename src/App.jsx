@@ -20,6 +20,14 @@ import { Footer } from "./components/Footer";
 const SketchTrail = lazy(() =>
   import("./components/SketchTrail").then((m) => ({ default: m.SketchTrail }))
 );
+// The pointer- and scroll-driven motion effects (portrait tilt, magnetic
+// CTA, scroll ink line, card parallax, counting stats) are enhancement too,
+// so they ride the same idle-time chunk. Their CSS entrances (headline
+// ink-in, drawn underline, line boil) live in motion-effects.css and need
+// no JS at all.
+const MotionEffects = lazy(() =>
+  import("./components/MotionEffects").then((m) => ({ default: m.MotionEffects }))
+);
 const AskPortfolio = lazy(() =>
   import("./components/AskPortfolio").then((m) => ({ default: m.AskPortfolio }))
 );
@@ -121,6 +129,7 @@ export default function App() {
         {overlaysReady && (
           <Suspense fallback={null}>
             <SketchTrail />
+            <MotionEffects />
             {/* VITE_ASK_AI=off in the Vercel env hides the assistant without
                 a code change (e.g. while job-searching). On by default. */}
             {import.meta.env.VITE_ASK_AI !== "off" && <AskPortfolio />}
