@@ -222,6 +222,14 @@ function ZoomOverlay({ figure, onClose }) {
   );
 }
 
+// A very wide figure (a swimlane, a long flow) shrinks to unreadable when
+// it sits beside the text, so the split layouts stack it under the words.
+function leadShape(figure) {
+  const d = imageDims(figure?.poster || figure?.src);
+  if (!d) return undefined;
+  return d.width / d.height >= 1.9 ? "wide" : undefined;
+}
+
 export default function SectionMedia({ items, flat = false }) {
   const { t } = useTranslation();
   // One figure carries the section; the rest wait
@@ -232,9 +240,9 @@ export default function SectionMedia({ items, flat = false }) {
     const [lead, ...rest] = items;
     return (
       <>
-        <SectionMediaGrid items={[lead]} />
+        <div data-media-lead="" data-shape={leadShape(lead)}><SectionMediaGrid items={[lead]} /></div>
         <Disclosure
-          className="mt-8"
+          className="mt-8 cs-more-figures"
           label={t("project.calm.moreFigures").replace("{n}", String(rest.length))}
           openLabel={t("project.calm.fewerFigures")}
         >
