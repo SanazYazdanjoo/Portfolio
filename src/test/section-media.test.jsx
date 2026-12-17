@@ -144,7 +144,9 @@ describe("Figure framing fields", () => {
 
   it("renders label, title, description and takeaway when provided", () => {
     renderWithProviders(<SectionMedia items={rich} />);
-    expect(screen.getByText("Stakeholder Map")).toBeInTheDocument();
+    // The small label is a fallback heading: with a title present it is
+    // dropped, one less uppercase line above every figure.
+    expect(screen.queryByText("Stakeholder Map")).not.toBeInTheDocument();
     expect(screen.getByText("Nine roles")).toBeInTheDocument();
     expect(screen.getByText("How to read it.")).toBeInTheDocument();
     expect(screen.getByText("The finding.")).toBeInTheDocument();
@@ -194,7 +196,7 @@ describe("Pending figures (src resolved to null)", () => {
   });
 
   it("does not offer zoom on a pending figure", () => {
-    renderWithProviders(<SectionMedia items={pending} />);
+    renderWithProviders(<SectionMedia items={pending} flat />);
     expect(screen.queryByRole("button", { name: /enlarge figure: affinity wall/i })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: /enlarge figure: real one/i })).toBeInTheDocument();
   });

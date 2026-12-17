@@ -16,6 +16,7 @@ import ProjectTemplate from "../projects/ProjectTemplate";
 import { projectData as siteData } from "../projects/designing-this-site/designing-this-site.data";
 import { projectData as gazeData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
 import { renderWithProviders, screen } from "./renderWithProviders";
+import { proseText } from "./proseText";
 
 describe("designing-this-site — the exception's own section list", () => {
   it("drops process, challenge, solution, methodology and implications", () => {
@@ -43,7 +44,7 @@ describe("designing-this-site — the exception's own section list", () => {
   it("renders the Wireframes section with both layout schematics", () => {
     const { container } = renderWithProviders(<ProjectTemplate meta={siteData} />);
     expect(container.querySelector("section#wireframe")).not.toBeNull();
-    expect(screen.getByText(siteData.wireframe.en)).toBeInTheDocument();
+    expect(screen.getByText(proseText(siteData.wireframe.en))).toBeInTheDocument();
     for (const figure of siteData.figures.wireframe) {
       expect(screen.getByAltText(figure.alt.en)).toBeInTheDocument();
     }

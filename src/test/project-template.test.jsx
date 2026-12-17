@@ -4,6 +4,7 @@ import { renderWithProviders } from "./renderWithProviders";
 import ProjectTemplate from "../projects/ProjectTemplate";
 import { projectData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
 import { projectData as ibsData } from "../projects/digitalising-ibs-travel-reimbursements/digitalising-ibs-travel-reimbursements.data";
+import { proseText } from "./proseText";
 
 // Renders the page in German. The provider reads the stored preference on
 // mount, so it has to be set before render, and cleared after — otherwise the
@@ -111,11 +112,11 @@ describe("ProjectTemplate — design section", () => {
 
     const section = document.getElementById("design");
     expect(section).toBeInTheDocument();
-    expect(within(section).getByText(ibsData.sectionTitles.design.kicker.en)).toBeInTheDocument();
+    expect(within(section).getByText(ibsData.sectionTitles.design.kicker.en.replace(/^\d+\s*·\s*/, ""))).toBeInTheDocument();
     expect(
       within(section).getByRole("heading", { name: ibsData.sectionTitles.design.heading.en })
     ).toBeInTheDocument();
-    expect(within(section).getByText(ibsData.design.en)).toBeInTheDocument();
+    expect(within(section).getByText(proseText(ibsData.design.en))).toBeInTheDocument();
 
     // Every planned figure occupies a slot, whether or not its artwork has
     // been exported — a figure waiting on its image must still be visibly
@@ -144,7 +145,7 @@ describe("ProjectTemplate — design section", () => {
   it("renders in German too", () => {
     renderInGerman(ibsData);
     const section = document.getElementById("design");
-    expect(within(section).getByText(ibsData.design.de)).toBeInTheDocument();
+    expect(within(section).getByText(proseText(ibsData.design.de))).toBeInTheDocument();
   });
 
   it("renders nothing — not an empty section — for a project without the field", () => {
@@ -238,7 +239,7 @@ describe("ProjectTemplate — deliberately-not-built block", () => {
 
   it("renders after the Results prose", () => {
     renderWithProviders(<ProjectTemplate meta={withNotBuilt} />);
-    const results = screen.getByText(ibsData.results.en);
+    const results = screen.getByText(proseText(ibsData.results.en));
     const boundaries = screen.getByText(notBuilt.title.en);
     expect(results.compareDocumentPosition(boundaries)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });

@@ -60,7 +60,7 @@ describe("section rail — every listed section resolves to a real section", () 
     }
   );
 
-  it.each(projects.filter((p) => p.process?.length > 0).map((p) => [p.slug, p]))(
+  it.each(projects.filter((p) => p.process?.length > 0 && !(p.evidenceChain?.length > 0)).map((p) => [p.slug, p]))(
     "%s: defines process entries, so the process gallery renders them",
     (slug, project) => {
       const { unmount } = renderWithProviders(<ProjectTemplate meta={project} />);
