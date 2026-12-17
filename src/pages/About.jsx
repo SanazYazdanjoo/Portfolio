@@ -106,7 +106,7 @@ export default function About() {
                 <img
                   src={profileData.aboutImage}
                   alt={profileData.name}
-                  className="h-auto w-full object-cover grayscale transition-all duration-700 hover:grayscale-0"
+                  className="h-auto w-full object-cover"
                   style={{ aspectRatio: "4/5" }}
                 />
               </div>
@@ -134,18 +134,6 @@ export default function About() {
             eyebrow={t("about.methodology")}
             title={t("about.howIWork")}
           />
-
-          <motion.div
-            className="mb-10 max-w-3xl"
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="show"
-            viewport={EARLY_VIEWPORT}
-          >
-            <p className="text-lg leading-[1.8] text-text">
-              {profileData.positioning}
-            </p>
-          </motion.div>
 
           <motion.figure
             className="mx-auto w-fit max-w-full overflow-hidden bg-white"

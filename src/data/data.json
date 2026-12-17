@@ -1285,7 +1285,7 @@
       "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Computer Engineering (Software). My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation.",
       "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction und einem B.E. in Computer Engineering (Software). Mein Weg über Frontend-Entwicklung, QA und HCI-Forschung hat mir gezeigt, digitale Produkte aus beiden Perspektiven zu betrachten: was Menschen brauchen und was Teams realistisch umsetzen können. Heute verbinde ich diese Perspektiven in Research, Design & Usability sowie Umsetzung & Validierung."
     },
-    "aboutImage": "/assets/me.jpg",
+    "aboutImage": "/assets/me-portrait.jpg",
     "heroImage": "/assets/me-hero.webp",
     "heroIntro": {
       "en": "Hi, I'm Sanaz.",

@@ -100,7 +100,7 @@ export default function CV() {
                   <img
                     src={aboutImage}
                     alt={name}
-                    className="h-24 w-24 rounded-full object-cover grayscale rule-disc lg:h-28 lg:w-28"
+                    className="h-24 w-24 rounded-full object-cover rule-disc lg:h-28 lg:w-28"
                   />
                 )}
 
@@ -149,7 +149,7 @@ export default function CV() {
                   <img
                     src={aboutImage}
                     alt={name}
-                    className="h-16 w-16 shrink-0 rounded-full object-cover grayscale rule-disc"
+                    className="h-16 w-16 shrink-0 rounded-full object-cover rule-disc"
                   />
                 )}
                 <div className="min-w-0">
@@ -171,7 +171,7 @@ export default function CV() {
                 <img
                   src={aboutImage}
                   alt={name}
-                  className="h-14 w-14 rounded-full object-cover grayscale rule-disc"
+                  className="h-14 w-14 rounded-full object-cover rule-disc"
                 />
               )}
               <div>
