@@ -27,7 +27,6 @@ export const projectData = {
   heroIsGenerated: true, // hero generated with Google Gemini — renders the credit
 
   methods: [
-    { en: "Custom TypeScript Architecture",       de: "Eigene TypeScript-Architektur" },
     { en: "Within-Subjects Experiment (3×2×6)",   de: "Within-Subjects-Experiment (3×2×6)" },
     { en: "Real-Time Data Logging",                de: "Echtzeit-Datenerfassung" },
     { en: "Repeated-Measures ANOVA",               de: "ANOVA mit Messwiederholung" },
@@ -36,13 +35,13 @@ export const projectData = {
   ],
 
   metrics: [
-    { value: "2", label: { en: "gaze techniques engineered from scratch in TypeScript", de: "blickgestützte Techniken von Grund auf in TypeScript entwickelt" } },
+    { value: "2", label: { en: "gaze techniques compared against the mouse", de: "blickgestützte Techniken im Vergleich zur Maus" } },
     { value: "N=30", label: { en: "within-subjects experiment", de: "Within-Subjects-Experiment" } },
     { value: "η²ₚ=.690", label: { en: "technique × distance interaction", de: "Interaktion Technik × Distanz" } },
     { value: "60%", label: { en: "preferred the gaze-hybrid (Ninja)", de: "bevorzugten den Blick-Hybrid (Ninja)" } },
   ],
 
-  techStack: ["TypeScript", "Pupil Labs Neon", "Real-Time API", "AprilTag Marker Mapping", "Python", "React"],
+  techStack: ["Pupil Labs Neon", "AprilTag Marker Mapping", "Angular / TypeScript (existing platform)", "Python", "R"],
 
   figures: {
     challenge: [
@@ -162,11 +161,11 @@ export const projectData = {
     },
     {
       phase: "design",
-      type: { en: "Frontend Engineering", de: "Frontend-Entwicklung" },
-      title: { en: "TypeScript Architecture & Real-Time Gaze Pipeline", de: "TypeScript-Architektur & Echtzeit-Blickpipeline" },
+      type: { en: "Experiment Setup", de: "Versuchsaufbau" },
+      title: { en: "Adapting an Existing Experiment Platform", de: "Anpassung einer bestehenden Experimentalplattform" },
       annotation: {
-        en: "Engineered the complete experiment software from scratch in TypeScript. Interfaced with the Pupil Labs Neon head-mounted tracker via its real-time streaming API — a Python backend service relays the tracker's stream to the browser frontend — using AprilTag-based surface mapping to translate gaze onto each display. Implemented MAGIC (gaze-triggered warp, 20 px landing offset) and a gaze-augmented Ninja variant (one cursor per screen, gaze-based switching, 150 ms guard).",
-        de: "Die komplette Experimentalsoftware von Grund auf in TypeScript entwickelt. Anbindung an den kopfgetragenen Pupil Labs Neon Eyetracker über dessen Echtzeit-Streaming-API — ein Python-Backend-Dienst leitet den Stream des Trackers an das Browser-Frontend weiter — mit AprilTag-basiertem Oberflächen-Mapping zur Übersetzung des Blicks auf jeden Bildschirm. Implementiert wurden MAGIC (blickausgelöster Warp, 20 px Landeversatz) und eine blickunterstützte Ninja-Variante (ein Cursor pro Bildschirm, blickbasiertes Umschalten, 150 ms Sperrzeit).",
+        en: "The study ran on an existing experiment platform (Angular/TypeScript) built by another researcher. It already handled the Pupil Labs Neon eye tracker, the mapping of gaze onto each display, MAGIC Pointing (gaze-triggered warp, 20 px landing offset) and the gaze-augmented Ninja variant (one cursor per screen, gaze-based switching, 150 ms guard). I adapted both parts of it. In the Python service that streams the eye tracker's data in real time, I added more AprilTag markers and reworked the position calculations for our displays. In the participant interface, I reworked the visual styling and audio feedback, added automatic full-screen and a skip option for the instructions, and defined target sizes in centimetres instead of pixels.",
+        de: "Die Studie lief auf einer bestehenden Experimentalplattform (Angular/TypeScript), die eine andere Person entwickelt hat. Die Anbindung des Pupil Labs Neon Eyetrackers, das Mapping des Blicks auf jeden Bildschirm, MAGIC Pointing (blickausgelöster Warp, 20 px Landeversatz) und die blickunterstützte Ninja-Variante (ein Cursor pro Bildschirm, blickbasiertes Umschalten, 150 ms Sperrzeit) waren bereits vorhanden. Ich habe beide Teile angepasst. Im Python-Dienst, der die Daten des Eyetrackers in Echtzeit überträgt, habe ich weitere AprilTag-Marker ergänzt und die Positionsberechnung für unsere Bildschirme überarbeitet. In der Oberfläche für die Teilnehmenden habe ich geändert: visuelle Gestaltung, Audio-Feedback, automatischer Vollbildmodus, Ablauf der Instruktionen mit Überspringen-Option und Zielgrößen in Zentimetern statt Pixeln.",
       },
       insight: {
         en: "The two techniques distribute risk differently on a system level: MAGIC couples gaze precision to every landing, while Ninja uses gaze only for the coarse display switch — an architectural difference that later explained the entire results pattern.",
@@ -205,8 +204,8 @@ export const projectData = {
   ],
 
   about: {
-    en: "A Master's thesis asking whether eye gaze can make pointing across two screens faster without costing users predictability and cursor control. I built the entire experiment software in TypeScript, connected it to a head-mounted eye tracker, and compared two gaze-assisted techniques — MAGIC Pointing and Ninja Cursors — against a plain mouse with 30 participants.",
-    de: "Eine Masterarbeit zur Frage, ob Blicksteuerung das Zeigen über zwei Bildschirme hinweg beschleunigen kann, ohne Vorhersagbarkeit und Kontrolle über den Cursor zu kosten. Ich habe die komplette Experimentalsoftware in TypeScript entwickelt, sie an einen kopfgetragenen Eyetracker angebunden und zwei blickgestützte Techniken — MAGIC Pointing und Ninja Cursors — mit 30 Teilnehmenden gegen eine gewöhnliche Maus verglichen.",
+    en: "A Master's thesis asking whether eye gaze can make pointing across two screens faster without costing users predictability and cursor control. I adapted an existing eye-tracking experiment platform for the study and compared two gaze-assisted techniques — MAGIC Pointing and Ninja Cursors — against a plain mouse with 30 participants.",
+    de: "Eine Masterarbeit zur Frage, ob Blicksteuerung das Zeigen über zwei Bildschirme hinweg beschleunigen kann, ohne Vorhersagbarkeit und Kontrolle über den Cursor zu kosten. Ich habe eine bestehende Eyetracking-Experimentalplattform für die Studie angepasst und zwei blickgestützte Techniken — MAGIC Pointing und Ninja Cursors — mit 30 Teilnehmenden gegen eine gewöhnliche Maus verglichen.",
   },
 
   // No margin notes in 03–05: with no explicit quote the template lifts each
@@ -219,8 +218,8 @@ export const projectData = {
     de: "Multi-Display-Arbeitsplätze sind weit verbreitet, doch allein die Maus macht bildschirmübergreifendes Zeigen teuer: lange Zeigerwege, erneutes Auffinden des Cursors nach Rahmenübergängen und Aufmerksamkeitswechsel zwischen Bildschirmen. Frühere Arbeiten schlugen blickunterstützte Hybride vor, doch nur wenige kontrollierte Studien hatten MAGIC Pointing und Ninja Cursors gegen eine Maus-Baseline in einer Dual-Display-Umgebung verglichen — ein Vergleich, der von Räihä & Špakov (2009) explizit als zukünftige Arbeit gefordert wurde.",
   },
   solution: {
-    en: "I engineered the complete technical architecture and evaluation framework. This included building a dual-display eye-tracking apparatus (Pupil Labs Neon, real-time streaming API, AprilTag surface mapping) and developing performant TypeScript implementations of MAGIC Pointing (gaze-triggered cursor warp with manual fine-tuning) and a gaze-augmented Ninja Cursors variant (one persistent cursor per screen, activated by gaze). Both were then evaluated against a standard mouse baseline in reciprocal pointing tasks.",
-    de: "Ich habe die komplette technische Architektur und das Evaluationsframework entwickelt. Das umfasste den Aufbau eines Dual-Display-Eyetracking-Apparats (Pupil Labs Neon, Echtzeit-Streaming-API, AprilTag-Oberflächen-Mapping) sowie performante TypeScript-Implementierungen von MAGIC Pointing (blickausgelöster Cursor-Warp mit manueller Feinjustierung) und einer blickunterstützten Ninja-Cursors-Variante (ein dauerhafter Cursor pro Bildschirm, per Blick aktiviert). Beide wurden anschließend gegen eine Standard-Maus-Baseline in reziproken Zeigeaufgaben evaluiert.",
+    en: "A dual-display eye-tracking study comparing MAGIC Pointing (gaze-triggered cursor warp with manual fine-tuning) and a gaze-augmented Ninja Cursors variant (one persistent cursor per screen, activated by gaze) against a standard mouse baseline in reciprocal pointing tasks. The experiment software and both techniques come from an existing research platform built by another researcher; I adapted its interface and eye-tracker connection and ran the study on it.",
+    de: "Eine Dual-Display-Eyetracking-Studie, die MAGIC Pointing (blickausgelöster Cursor-Warp mit manueller Feinjustierung) und eine blickunterstützte Ninja-Cursors-Variante (ein dauerhafter Cursor pro Bildschirm, per Blick aktiviert) in reziproken Zeigeaufgaben mit einer Standard-Maus-Baseline vergleicht. Die Experimentalsoftware und beide Techniken stammen aus einer bestehenden Forschungsplattform einer anderen Person; ich habe die Oberfläche und die Eyetracker-Anbindung angepasst und die Studie damit durchgeführt.",
   },
   methodology: {
     en: "A two-phase mixed-methods design. Phase I: a formative pre-study (n=20) using semi-structured interviews and a Figma-based workspace visualisation task, analysed with reflexive thematic analysis, which grounded the lab configuration in real dual-display practice. Phase II: a controlled within-subjects experiment (N=30) with a 3×2×6 factorial design — input method × target size × distance (875–3226 px) — measuring movement time, repeat rate, and SUS, analysed with repeated-measures ANOVA (Greenhouse–Geisser corrected, Tukey post-hoc).",
@@ -305,11 +304,8 @@ export const projectData = {
   ],
 
   tagEvidence: [
-    { tag: "TypeScript", evidence: "process:TypeScript Architecture & Real-Time Gaze Pipeline", status: "evidenced" },
-    { tag: "React", evidence: "techStack: [\"TypeScript\", \"Pupil Labs Neon\", \"Real-Time API\", \"AprilTag Marker Mapping\", \"Python\", \"React\"] — rendered as Tech Stack chips under Methodology", status: "evidenced" },
-    { tag: "Python", evidence: "process:TypeScript Architecture & Real-Time Gaze Pipeline — a Python backend service relays the tracker's real-time stream to the browser frontend", status: "evidenced" },
+    { tag: "Python", evidence: "process:Adapting an Existing Experiment Platform — AprilTag markers and position calculations in the Python service", status: "evidenced" },
     { tag: "Eye-Tracking", evidence: "solution: Pupil Labs Neon head-mounted tracker, AprilTag surface mapping", status: "evidenced" },
-    { tag: "Real-Time API Integration", evidence: "process:TypeScript Architecture & Real-Time Gaze Pipeline — Pupil Labs real-time streaming API", status: "evidenced" },
     { tag: "Mixed-Methods Research", evidence: "methodology: \"A two-phase mixed-methods design. Phase I:... Phase II:...\"", status: "evidenced" },
     { tag: "Experimental Design", evidence: "process:A 3×2×6 Within-Subjects Protocol", status: "evidenced" },
     { tag: "Semi-Structured Interviews", evidence: "process:Characterising Real Multi-Display Work — 20 participants in ~30-minute semi-structured sessions on screen roles, input preferences, and cross-display pain points", status: "evidenced" },
