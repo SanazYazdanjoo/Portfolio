@@ -44,6 +44,7 @@ import { ShakeProbe } from "./components/ShakeProbe";
 import { RouteSkeleton } from "./components/RouteSkeleton";
 import { useTranslation } from "./context/LanguageContext";
 import { Analytics } from "@vercel/analytics/react"
+import { MotionLab } from "./motionLab/MotionLab";
 
 export default function App() {
   const { t } = useTranslation();
@@ -131,6 +132,8 @@ export default function App() {
             ?probe. See components/ShakeProbe.jsx. */}
         {location.search.includes("probe") && <ShakeProbe scrollRef={scrollRef} />}
 
+        {/* Demo-only switchboard for candidate motion effects. */}
+        <MotionLab />
         <Analytics/>
       </div>
     </>

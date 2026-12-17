@@ -1,0 +1,152 @@
+/* Motion lab — the CSS half of the demo effects. Every rule is scoped to a
+   data-fx-* flag on <html>, so a switched-off effect matches nothing. The
+   global prefers-reduced-motion block in theme.css still zeroes every
+   duration here, and the JS effects don't start at all under it. */
+
+/* 1. Headline ink-in ----------------------------------------------------- */
+.fx-word { display: inline-block; }
+html[data-fx-ink-words] .fx-headline { animation: none; }
+html[data-fx-ink-words] .fx-word {
+  animation: fx-ink-word 0.8s var(--timing-smooth) calc(0.12s + var(--i) * 0.07s) both;
+}
+@keyframes fx-ink-word {
+  from { opacity: 0; transform: translateY(0.35em) rotate(1.5deg); filter: blur(6px); }
+  60%  { filter: blur(0.5px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* 2. Drawn underline ------------------------------------------------------ */
+.fx-underline-host { position: relative; display: inline-block; white-space: nowrap; }
+.fx-scribble {
+  display: none;
+  position: absolute;
+  left: -2%;
+  bottom: -0.32em;
+  width: 104%;
+  height: 0.32em;
+  color: var(--primary);
+  overflow: visible;
+  pointer-events: none;
+}
+html[data-fx-scribble] .fx-scribble { display: block; }
+html[data-fx-scribble] .fx-scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fx-draw 0.9s var(--timing-smooth) both;
+  /* Starts once the headline has landed (or after a beat without ink-in). */
+  animation-delay: 0.5s;
+}
+html[data-fx-ink-words][data-fx-scribble] .fx-scribble path {
+  animation-delay: calc(0.5s + var(--n) * 0.07s);
+}
+@keyframes fx-draw { to { stroke-dashoffset: 0; } }
+
+/* 3. Portrait tilt — transform and sheen position set by MotionLab.jsx ---- */
+html[data-fx-tilt] .photo-frame {
+  transition: transform 0.5s var(--timing-smooth);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+html[data-fx-tilt] .photo-frame.fx-tilting { transition-duration: 0.12s; }
+html[data-fx-tilt] .photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--timing-smooth);
+  background: radial-gradient(
+    circle at var(--fx-gx, 50%) var(--fx-gy, 30%),
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0) 55%
+  );
+  mix-blend-mode: soft-light;
+}
+html[data-fx-tilt] .photo-frame.fx-tilting::before { opacity: 1; }
+
+/* 4. Line boil — 8 fps jitter on hovered hand-drawn frames ---------------- */
+@keyframes fx-boil {
+  0%   { translate: 0 0;        rotate: 0deg; }
+  25%  { translate: 0.6px -0.5px; rotate: 0.15deg; }
+  50%  { translate: -0.5px 0.6px; rotate: -0.12deg; }
+  75%  { translate: 0.4px 0.5px;  rotate: 0.08deg; }
+  100% { translate: 0 0;        rotate: 0deg; }
+}
+html[data-fx-boil] .photo-frame:hover::after,
+html[data-fx-boil] .group:hover .card-figure.rule-frame-in::after,
+html[data-fx-boil] .group:hover .rule-pill::after,
+html[data-fx-boil] a.rule-fill-r:hover {
+  animation: fx-boil 0.5s steps(4, jump-none) infinite;
+}
+
+/* 5. Magnetic button — translate set by MotionLab.jsx ---------------------- */
+html[data-fx-magnetic] [data-fx-target="magnetic"] {
+  transition: translate 0.35s var(--timing-smooth), opacity 0.2s;
+}
+html[data-fx-magnetic] [data-fx-target="magnetic"] svg {
+  transition: translate 0.3s var(--timing-smooth);
+}
+html[data-fx-magnetic] [data-fx-target="magnetic"]:hover svg { translate: 4px 0; }
+
+/* 6. Scroll ink line ------------------------------------------------------ */
+.fx-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--primary);
+  transform-origin: left center;
+  border-radius: 0 3px 3px 0;
+  -webkit-mask-image: var(--rule-mask-h);
+          mask-image: var(--rule-mask-h);
+  -webkit-mask-size: 360px 3px;
+          mask-size: 360px 3px;
+  -webkit-mask-repeat: repeat-x;
+          mask-repeat: repeat-x;
+}
+
+/* 8. Card parallax — translate set by MotionLab.jsx ------------------------ */
+html[data-fx-parallax] .card-figure > div { will-change: translate; }
+
+/* The switchboard itself ---------------------------------------------------- */
+.fx-panel {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 150;
+  width: min(320px, calc(100vw - 32px));
+  max-height: calc(100dvh - 120px);
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: var(--shadow-md);
+  padding: 14px 16px;
+  border: 1.5px solid var(--text-meta);
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.fx-panel h2 { font-family: var(--font-family-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary-600); }
+.fx-panel label { display: grid; grid-template-columns: 18px 1fr; gap: 2px 8px; padding: 6px 0; cursor: pointer; }
+.fx-panel label input { margin-top: 3px; accent-color: var(--primary-600); }
+.fx-panel label small { grid-column: 2; color: var(--text-meta); font-size: 12px; }
+.fx-panel button { font-family: var(--font-family-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 8px; border: 1px solid var(--text-meta); }
+.fx-panel button:hover { color: var(--primary-600); border-color: var(--primary-600); }
+.fx-pill {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 150;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  box-shadow: var(--shadow-md);
+}
+@media print { .fx-panel, .fx-pill, .fx-progress { display: none !important; } }

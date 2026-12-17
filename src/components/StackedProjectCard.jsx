@@ -178,7 +178,7 @@ export function StackedProjectCard({ project, index }) {
           <dl className="flex flex-wrap gap-x-s24 gap-y-s8">
             {project.cardStats.map((stat) => (
               <div key={stat.value} className="flex items-baseline gap-s6">
-                <dt className="text-num font-mono text-primary-600">{stat.value}</dt>
+                <dt className="text-num font-mono text-primary-600" data-fx-target="count">{stat.value}</dt>
                 <dd className="text-meta font-mono text-dim">{stat.label}</dd>
               </div>
             ))}
