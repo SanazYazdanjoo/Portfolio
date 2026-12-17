@@ -15,6 +15,7 @@ import { HandArrow } from "../components/HandArrow";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { EASE } from "../utils/motion";
 import { EARLY_VIEWPORT, SETTLED } from "../utils/reveal";
+import { formatPeriod } from "../utils/formatPeriod";
 
 // Visible by default: a settle, never a fade from 0 (see utils/reveal.js).
 const fadeUp = {
@@ -269,7 +270,7 @@ export default function About() {
                   <div className="mb-1.5 flex items-baseline justify-between">
                     <h3 className="text-sm font-black text-text transition-colors duration-300 dark:group-hover:text-[var(--color-ink-900)]">{item.title}</h3>
                     <span className="ml-4 shrink-0 text-2xs font-semibold uppercase text-secondary-600 transition-colors duration-300 dark:group-hover:text-[var(--color-rose-600)]">
-                      {item.year}
+                      {formatPeriod(item.year, t)}
                     </span>
                   </div>
                   <p className="mb-1.5 text-2xs font-bold uppercase text-dim transition-colors duration-300 dark:group-hover:text-[var(--color-ink-700)]">{item.org}</p>

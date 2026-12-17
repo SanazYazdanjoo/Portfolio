@@ -246,7 +246,7 @@ complete content in a single document: ${site}/llms-full.txt\n\n`;
 
   // The groups that define the profile. "Additional Technical Experience"
   // stays in cv.md but out of the summary: it is breadth, not identity.
-  const CORE_SKILL_GROUPS = ["Core Expertise", "Research & Evaluation", "Technical Implementation", "Quality Assurance"];
+  const CORE_SKILL_GROUPS = ["UX Research Methods", "Usability Engineering & Evaluation", "Frontend", "Backend & Tools", "Quality Assurance"];
   const skillRows = CORE_SKILL_GROUPS.filter((g) => profile.skills?.[g]?.length);
   if (skillRows.length) {
     out += `## Core skills\n\n`;

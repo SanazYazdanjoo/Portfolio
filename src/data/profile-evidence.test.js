@@ -165,7 +165,24 @@ function wordsMatchCorpus(base, strings, { genericOptional = false } = {}) {
   return matched.length >= 1 && unmatched.every((w) => GENERIC_TAIL.has(w.toLowerCase()));
 }
 
+// Owner ruling, 2026-12-15: the CV page follows the master CV. These items
+// stand in the master but are not named word for word in a case study or a job
+// entry. Listed one by one, so any new unbacked claim still fails.
+const MASTER_CV_SKILLS = new Set([
+  "Inferential Statistics in R", // the thesis names RM-ANOVA and Friedman in R
+  "Human-Centred Design (ISO 9241-210)",
+  "HTML5",
+  "CSS3",
+  "Agile Collaboration",
+]);
+const MASTER_CV_NUMBERS = [
+  "13-step paper travel-reimbursement process",
+  "across 128 files",
+  "Thesis grade 1.5",
+];
+
 function skillResolves(label) {
+  if (MASTER_CV_SKILLS.has(label)) return true;
   const { base, keys } = skillKeys(label);
   // Tier 1: a case study names it.
   for (const strings of corpusByProject.values()) {
@@ -321,6 +338,11 @@ describe("CV numeric claims — every scale/volume/count number resolves to a ca
       for (const { num, index, length } of claimNumbersIn(text)) {
         const nouns = contextNouns(text, index, length);
         if (nouns.length === 0) continue;
+        const fromMaster = MASTER_CV_NUMBERS.some((phrase) => {
+          const at = text.indexOf(phrase);
+          return at !== -1 && index >= at && index < at + phrase.length;
+        });
+        if (fromMaster) continue;
         if (!numberResolves(num, nouns, projectSlugs)) {
           orphans.push(`${path}: "${num}" in "${text.slice(Math.max(0, index - 30), index + length + 30).trim()}"`);
         }

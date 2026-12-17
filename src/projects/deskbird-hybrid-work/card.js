@@ -23,7 +23,7 @@ export default {
   },
   role: {
     en: "UX Researcher (team of 6)",
-    de: "UX Researcherin (6-köpfiges Team)",
+    de: "UX Researcher (6-köpfiges Team)",
   },
   year: "2023–2024",
   context: {

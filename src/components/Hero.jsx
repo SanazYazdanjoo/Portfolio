@@ -33,17 +33,23 @@ export function Hero({ data }) {
             className="enter-up text-email font-display font-bold text-text-display"
             style={{ "--enter-delay": "0.14s" }}
           >
-            <span className="sr-only">{workflow}</span>
-            <span aria-hidden="true" className="block">
-              {workflowSteps.map((step, index) => (
-                <span
-                  key={step}
-                  className={`block ${index === 1 ? "text-primary-600" : ""}`}
-                >
-                  {step}
+            {/* The value proposition leads. The workflow steps are the
+                fallback for a profile that has no headline. */}
+            {narrative.headline || (
+              <>
+                <span className="sr-only">{workflow}</span>
+                <span aria-hidden="true" className="block">
+                  {workflowSteps.map((step, index) => (
+                    <span
+                      key={step}
+                      className={`block ${index === 1 ? "text-primary-600" : ""}`}
+                    >
+                      {step}
+                    </span>
+                  ))}
                 </span>
-              ))}
-            </span>
+              </>
+            )}
           </h1>
         </div>
 

@@ -383,7 +383,7 @@ function EducationTab({ data, setData }) {
   const addEdu = () =>
     setData((d) => ({
       ...d,
-      education: [...d.education, { school: "", degree: "", date: "" }],
+      education: [...d.education, { school: "", degree: "", year: "" }],
     }));
 
   const removeEdu = (i) =>
@@ -398,7 +398,7 @@ function EducationTab({ data, setData }) {
         <Section key={i} title={edu.school || `Education ${i + 1}`}>
           <Field label="School / University" value={edu.school} onChange={(v) => setEdu(i, "school", v)} />
           <BilingualField label="Degree / Programme" value={edu.degree} onChange={(v) => setEdu(i, "degree", v)} />
-          <Field label="Date Range" value={edu.date} onChange={(v) => setEdu(i, "date", v)} />
+          <Field label="Date Range" value={edu.year} onChange={(v) => setEdu(i, "year", v)} />
           <button
             onClick={() => removeEdu(i)}
             className="text-xs font-bold uppercase tracking-widest text-red-500 hover:underline mt-2"

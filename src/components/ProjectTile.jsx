@@ -30,7 +30,9 @@ export function ProjectTile({ project, index }) {
   const isComingSoon = project.status === "coming-soon";
   const isInProgress = project.status === "in-progress";
   const spine = DOMAIN_SPINES[project.domain] || DOMAIN_SPINES._default;
-  const hasImage = project.thumbnail && !imgError;
+  // Real work before illustration; the illustration covers projects without one.
+  const image = project.cardImage || project.thumbnail;
+  const hasImage = image && !imgError;
   // The curated core skills (`coreTags`, else the four `cardTags`), not the
   // full skill list: 12–19 chips per tile read as noise
   // on the overview. The full `tags` still drive the skill filter, the tags
@@ -72,8 +74,8 @@ export function ProjectTile({ project, index }) {
         />
         {hasImage ? (
           <ProjectPicture
-            src={project.thumbnail}
-            webpSrc={project.thumbnailWebp}
+            src={image}
+            webpSrc={project.cardImage ? undefined : project.thumbnailWebp}
             alt={project.title}
             onError={() => setImgError(true)}
             className={`relative h-full w-full object-cover transition-transform duration-[250ms] ease-smooth group-hover:scale-[1.04] ${
