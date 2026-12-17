@@ -1,0 +1,417 @@
+/* Case-study page layout ("Blend"): the key sentence of each section beside
+   its one figure, alternating sides down the page, on one white page with a
+   hand-drawn squiggle between sections, hand-written labels and generous
+   space. Very wide figures and phones stack instead. Hooks are the cs-*
+   classes set in ProjectTemplate, ProjectHeader, CollapsibleSection, Calm
+   and SectionNav.
+
+   The numbered left rail and the hairlines are gone; the site's own palette
+   and type stay: ink, paper, brandy coral, Bricolage, DM Sans, and Caveat
+   for the hand-written notes.
+
+   The rules come in three layers: split layout, notebook details, then the
+   spacing that ties them together (later layers override earlier ones). */
+
+/* ── shared ─────────────────────────────────────────────────────────────── */
+
+.cs-page {
+  overflow-x: clip;
+}
+
+.cs-page .cs-rail {
+  display: none;
+}
+
+.cs-page .cs-column {
+  margin-inline: auto;
+  padding-left: 0;
+  border-left: 0;
+  background-image: none;
+}
+
+/* The phone's in-flow contents list doubles as the desktop contents once
+   the rail is gone. */
+.cs-page .cs-index {
+  display: block;
+  background-image: none;
+  border-top: 0;
+}
+
+.cs-page .cs-metrics,
+.cs-page .cs-meta,
+.cs-page .cs-meta > div,
+.cs-page .cs-metrics > div {
+  background-image: none;
+  border: 0;
+}
+
+/* The collapse chevron beside every heading is one more mark per section;
+   the heading itself still toggles. */
+.cs-page .cs-heading button > span:last-child {
+  display: none;
+}
+
+/* An open section lets wide figures break out of the column; the clip is
+   only needed while it animates shut. */
+.cs-page [data-collapsible-body][aria-hidden="false"] > div {
+  overflow: visible !important;
+}
+
+/* Contents: plain links in a row, not boxed chips. */
+.cs-page .cs-index > p {
+  display: none;
+}
+
+.cs-page .cs-index ol {
+  gap: 0.25rem 1.5rem;
+}
+
+.cs-page .cs-index ol {
+  justify-content: center;
+}
+
+.cs-page .cs-index ol a,
+.cs-page .cs-index ol button {
+  border: 0;
+  padding: 0.25rem 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.cs-page .cs-index ol a::after,
+.cs-page .cs-index ol button::after,
+.cs-page .cs-index ol button::before,
+.cs-page .cs-index ol button > span {
+  display: none;
+}
+
+.cs-page .cs-index ol button:hover {
+  color: var(--primary-600);
+}
+
+/* ── Split layout: key sentence beside its figure, sides alternating ───── */
+
+.cs-page .cs-column {
+  max-width: 1180px !important;
+}
+
+/* The three-sentence summary: hand-written labels, no boxes. */
+
+.cs-page .cs-section {
+  position: relative;
+  margin: 0;
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+/* Alternate bands, full-bleed, painted behind the section. */
+
+.cs-page .cs-heading button {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+
+.cs-page .cs-heading {
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .cs-page .cs-prose {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  .cs-page .cs-prose > * {
+    grid-column: 1 / -1;
+  }
+
+  .cs-page .cs-prose > .cs-text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .cs-page .cs-prose > [data-media-lead],
+  .cs-page .cs-prose > [data-section-media] {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  .cs-page .cs-prose > [data-media-lead] [data-section-media],
+  .cs-page .cs-prose > [data-section-media] {
+    margin-top: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Every other chapter mirrors: picture left, words right. */
+  .cs-page .cs-section:nth-of-type(even) .cs-prose {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  .cs-page .cs-section:nth-of-type(even) .cs-prose > .cs-text {
+    grid-column: 2;
+  }
+
+  .cs-page .cs-section:nth-of-type(even) .cs-prose > [data-media-lead],
+  .cs-page .cs-section:nth-of-type(even) .cs-prose > [data-section-media] {
+    grid-column: 1;
+  }
+
+  /* A chapter with no picture keeps its words at reading width. */
+  .cs-page .cs-prose:not(:has(> [data-media-lead], > [data-section-media])) > .cs-text {
+    grid-column: 1 / -1 !important;
+  }
+
+  .cs-page .cs-more-figures {
+    margin-top: 3rem;
+  }
+}
+
+/* ── Notebook details: centred header, hand-written labels, squiggles ──── */
+
+.cs-page .cs-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.cs-page .cs-header h1,
+.cs-page .cs-tagline {
+  margin-inline: auto;
+}
+
+.cs-page .cs-header h1 {
+  font-size: clamp(2.5rem, 6vw, 4.25rem) !important;
+  line-height: 1;
+}
+
+.cs-page .cs-metrics {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+.cs-page .cs-metrics > div {
+  padding-inline: 0.5rem;
+}
+
+.cs-page .cs-metrics > div > div:last-child {
+  margin-inline: auto;
+}
+
+/* Role, timeline and skills on a sheet of paper. */
+.cs-page .cs-meta {
+  text-align: left;
+  background: rgb(var(--muted-rgb) / 0.55);
+  border-radius: 6px;
+  padding: 0.5rem 1.75rem;
+  transform: rotate(-0.4deg);
+}
+
+.cs-page .cs-meta dt {
+  font-family: var(--font-family-hand);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-top: 0;
+}
+
+.cs-page .cs-glance > p {
+  display: none;
+}
+
+.cs-page .cs-glance > div {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.cs-page .cs-glance > div > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.cs-page .cs-glance > div > div > p:first-child {
+  font-family: var(--font-family-hand);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  .cs-page .cs-glance > div > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .cs-page .cs-glance > div > div > p:first-child {
+    text-align: left;
+  }
+}
+
+/* A hand-drawn squiggle between sections, in place of a rule. */
+.cs-page .cs-section::before {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 14px;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+  background-color: var(--primary-600);
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-7 30-1' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-7 30-1' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The section's small-caps kicker becomes a hand-written note. */
+.cs-page .cs-kicker {
+  font-family: var(--font-family-hand);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+  display: inline-block;
+}
+
+/* Figures break out of the reading column, up to 1040px. */
+
+.cs-page [data-section-media] figure > div.overflow-hidden {
+  position: relative;
+  overflow: visible !important;
+  transform: rotate(-0.35deg);
+  box-shadow: 0 1px 0 rgb(var(--text-rgb, 33 29 28) / 0.06), 0 18px 40px -24px rgb(33 29 28 / 0.35);
+}
+
+.cs-page [data-section-media] figure:nth-child(even) > div.overflow-hidden {
+  transform: rotate(0.35deg);
+}
+
+/* A strip of tape at the top of each plate. */
+.cs-page [data-section-media] figure > div.overflow-hidden::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: var(--blush);
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cs-page [data-section-media] figcaption {
+  font-family: var(--font-family-hand);
+  font-size: 20px;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+  margin-top: 0.9rem;
+}
+
+.cs-page [data-section-media] figure h4 {
+  text-align: center;
+}
+
+.cs-page [data-section-media] figure h4 + p {
+  max-width: 62ch;
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ── Spacing: more room around everything ──────────────────────────────── */
+
+.cs-page .cs-column {
+  max-width: 1120px !important;
+}
+
+.cs-page .cs-header {
+  margin-bottom: 4rem;
+}
+
+.cs-page .cs-glance {
+  margin-top: 4.5rem;
+  margin-bottom: 4rem;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.cs-page .cs-index {
+  margin-top: 3.5rem;
+}
+
+.cs-page .cs-section {
+  margin: 0;
+  padding-block: clamp(88px, 11vw, 160px) 0;
+}
+
+.cs-page .cs-section::before {
+  margin-bottom: clamp(72px, 9vw, 128px);
+}
+
+.cs-page .cs-heading button {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 20ch;
+}
+
+.cs-page .cs-heading {
+  margin-bottom: 3.5rem;
+}
+
+/* Everything that is not the lead pair (quotes, tables, extra figures)
+   keeps to a reading width with air above it. */
+.cs-page .cs-prose > :not(.cs-text):not([data-media-lead]):not([data-section-media]) {
+  max-width: 760px;
+  margin-top: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .cs-page .cs-prose {
+    column-gap: clamp(64px, 7vw, 112px);
+  }
+
+  .cs-page .cs-prose > .cs-text {
+    padding-top: 1.5rem;
+  }
+}
+
+/* Inside a split chapter, figure titles read left-aligned with the text. */
+.cs-page [data-section-media] figure h4,
+.cs-page [data-section-media] figure h4 + p,
+.cs-page [data-section-media] figcaption {
+  text-align: left;
+  margin-inline: 0;
+}
+
+/* The zigzag holds for ordinary figures, but a very wide figure
+   stacks under its key sentence at full width so it stays legible. */
+@media (min-width: 1024px) {
+  .cs-page .cs-prose:has(> [data-media-lead][data-shape="wide"]) > .cs-text {
+    grid-column: 1 / -1 !important;
+    grid-row: 1;
+    max-width: 62ch;
+  }
+  .cs-page .cs-prose > [data-media-lead][data-shape="wide"] {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    margin-top: 2.5rem;
+  }
+}

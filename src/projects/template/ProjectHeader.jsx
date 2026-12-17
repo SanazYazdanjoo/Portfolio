@@ -71,11 +71,11 @@ export function ProjectHeader({ meta, tags }) {
   const tagMotion = (tag) => (isMobile ? {} : { layout: "position", layoutId: `skill-pill-${tag}` });
 
   return (
-    <Header className="mb-12" {...headerMotion}>
+    <Header className="cs-header mb-12" {...headerMotion}>
       {/* Live-stage chip */}
       {meta.stage && (
         <div className="mb-4">
-          <span className="inline-flex items-center gap-2 border rule-frame px-2.5 py-1">
+          <span className="cs-status inline-flex items-center gap-2 border rule-frame px-2.5 py-1">
             <span
               aria-hidden="true"
               className="w-1.5 h-1.5 rule-dot bg-primary-600"
@@ -93,7 +93,7 @@ export function ProjectHeader({ meta, tags }) {
       </FitTitle>
 
       {meta.tagline && (
-        <p className="max-w-[720px] text-lg md:text-xl text-dim font-medium leading-relaxed mb-8">
+        <p className="cs-tagline max-w-[720px] text-lg md:text-xl text-dim font-medium leading-relaxed mb-8">
           {meta.tagline}
         </p>
       )}
@@ -102,7 +102,7 @@ export function ProjectHeader({ meta, tags }) {
           numbers as the project card so the detail page answers “scale, rigour,
           result” before the reader reaches the long-form case study. */}
       {meta.cardStats?.length > 0 && (
-        <div className="mb-8 grid grid-cols-1 sm:grid-cols-3 border-y rule-tb">
+        <div className="cs-metrics mb-8 grid grid-cols-1 sm:grid-cols-3 border-y rule-tb">
           {meta.cardStats.map((stat, index) => (
             <div
               key={`${stat.value}-${index}`}
@@ -139,7 +139,7 @@ export function ProjectHeader({ meta, tags }) {
           there are is an editorial question, and each one is pinned to a
           `tagEvidence` entry (enforced in data/projects.test.js). */}
       {(meta.role || meta.timeline || tags.length > 0 || meta.aiAssistance) && (
-        <dl className="border-t rule-t">
+        <dl className="cs-meta border-t rule-t">
           {meta.role && (
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr] sm:gap-4 py-4 border-b rule-b">
               <dt className="text-2xs font-black uppercase text-primary-600 pt-0.5">
