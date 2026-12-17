@@ -286,7 +286,8 @@ function ProjectTemplateInner({ meta: rawMeta, children }) {
       {/* Hero photo — sticky parallax banner (see template/ProjectHero.jsx) */}
       {/* `heroBelowHeader` moves the illustration under the title block, so
           the first viewport is title, role and metrics, not a picture. */}
-      {hasHeroImage && !meta.heroBelowHeader && <ProjectHero meta={meta} scrollY={scrollY} />}
+      {/* Every case study now places its illustration under the header, at a
+          capped size: a full-width banner took the whole first screen. */}
 
       {/* Content wrapper — solid bg + z-10 so it slides over the sticky banner */}
       <div className="relative z-10 w-full bg-bg pb-16 pt-8 md:pt-12">
@@ -322,7 +323,7 @@ function ProjectTemplateInner({ meta: rawMeta, children }) {
               <FlownTagsProvider value={orbit.flown}>
                 <ProjectHeader meta={meta} tags={tags} />
                 <AtAGlance meta={meta} />
-                {hasHeroImage && meta.heroBelowHeader && <ProjectHero meta={meta} scrollY={scrollY} inline />}
+                {hasHeroImage && <ProjectHero meta={meta} scrollY={scrollY} inline />}
               </FlownTagsProvider>
 
               {/* Phone section index — in flow, scrolls away with the header

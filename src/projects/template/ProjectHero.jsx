@@ -59,7 +59,7 @@ export function ProjectHero({ meta, scrollY, inline = false }) {
   return (
     <div
       className={inline
-        ? "relative w-full mb-12 md:mb-16"
+        ? "cs-hero relative w-full max-w-[760px] mx-auto mt-10 mb-12 md:mb-16"
         : `${isStatic ? "relative" : "sticky top-[80px] md:top-[100px]"}
                   z-0 w-full px-4 md:px-8 max-w-wide mx-auto mb-10 md:mb-20`}
     >

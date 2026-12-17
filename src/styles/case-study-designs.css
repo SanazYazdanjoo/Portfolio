@@ -585,3 +585,18 @@
   text-align: left;
   margin-inline: 0;
 }
+
+/* Blend: the zigzag holds for ordinary figures, but a very wide figure
+   stacks under its key sentence at full width so it stays legible. */
+@media (min-width: 1024px) {
+  [data-cs-design="blend"] .cs-prose:has(> [data-media-lead][data-shape="wide"]) > .cs-text {
+    grid-column: 1 / -1 !important;
+    grid-row: 1;
+    max-width: 62ch;
+  }
+  [data-cs-design="blend"] .cs-prose > [data-media-lead][data-shape="wide"] {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    margin-top: 2.5rem;
+  }
+}
