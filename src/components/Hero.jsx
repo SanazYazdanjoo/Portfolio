@@ -7,6 +7,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { HandArrow } from "./HandArrow";
 import { InkCtaButton } from "./Button";
+import { InkHeadline } from "./InkHeadline";
 
 export function Hero({ data }) {
   const narrative = data.heroNarrative || {};
@@ -30,12 +31,12 @@ export function Hero({ data }) {
           </div>
 
           <h1
-            className="enter-up text-email font-display font-bold text-text-display"
+            className="fx-headline enter-up text-email font-display font-bold text-text-display"
             style={{ "--enter-delay": "0.14s" }}
           >
             {/* The value proposition leads. The workflow steps are the
                 fallback for a profile that has no headline. */}
-            {narrative.headline || (
+            {(narrative.headline && <InkHeadline text={narrative.headline} />) || (
               <>
                 <span className="sr-only">{workflow}</span>
                 <span aria-hidden="true" className="block">
@@ -66,7 +67,7 @@ export function Hero({ data }) {
           className="enter-up flex flex-wrap items-center gap-s28"
           style={{ "--enter-delay": "0.3s" }}
         >
-          <InkCtaButton to="/projects">
+          <InkCtaButton to="/projects" data-fx-target="magnetic">
             {narrative.ctas?.work} <HandArrow />
           </InkCtaButton>
           <Link

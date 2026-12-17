@@ -1,0 +1,105 @@
+/* Homepage motion effects — the CSS half of components/MotionEffects.jsx.
+   CSS and vanilla JS only, so the homepage still never loads framer-motion.
+   The global prefers-reduced-motion block in theme.css zeroes every duration
+   here (the headline and underline land in their final state at once), and
+   the JS effects do not start at all under reduced motion. */
+
+/* 1. Headline ink-in ----------------------------------------------------- */
+.fx-word { display: inline-block; }
+.fx-headline { animation: none; }
+.fx-word {
+  animation: fx-ink-word 0.8s var(--timing-smooth) calc(0.12s + var(--i) * 0.07s) both;
+}
+@keyframes fx-ink-word {
+  from { opacity: 0; transform: translateY(0.35em) rotate(1.5deg); filter: blur(6px); }
+  60%  { filter: blur(0.5px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+
+/* 2. Drawn underline ------------------------------------------------------ */
+.fx-underline-host { position: relative; display: inline-block; white-space: nowrap; }
+.fx-scribble {
+  position: absolute;
+  left: -2%;
+  bottom: -0.32em;
+  width: 104%;
+  height: 0.32em;
+  color: var(--primary);
+  overflow: visible;
+  pointer-events: none;
+}
+.fx-scribble path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fx-draw 0.9s var(--timing-smooth) both;
+  /* Starts once the last headline word has landed. */
+  animation-delay: calc(0.5s + var(--n) * 0.07s);
+}
+@keyframes fx-draw { to { stroke-dashoffset: 0; } }
+
+/* 3. Portrait tilt — transform and sheen position set by MotionEffects.jsx ---- */
+.photo-frame {
+  transition: transform 0.5s var(--timing-smooth);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.photo-frame.fx-tilting { transition-duration: 0.12s; }
+.photo-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--timing-smooth);
+  background: radial-gradient(
+    circle at var(--fx-gx, 50%) var(--fx-gy, 30%),
+    rgba(255, 255, 255, 0.35),
+    rgba(255, 255, 255, 0) 55%
+  );
+  mix-blend-mode: soft-light;
+}
+.photo-frame.fx-tilting::before { opacity: 1; }
+
+/* 4. Line boil — 8 fps jitter on hovered hand-drawn frames ---------------- */
+@keyframes fx-boil {
+  0%   { translate: 0 0;        rotate: 0deg; }
+  25%  { translate: 0.6px -0.5px; rotate: 0.15deg; }
+  50%  { translate: -0.5px 0.6px; rotate: -0.12deg; }
+  75%  { translate: 0.4px 0.5px;  rotate: 0.08deg; }
+  100% { translate: 0 0;        rotate: 0deg; }
+}
+.photo-frame:hover::after,
+.group:hover .card-figure.rule-frame-in::after,
+.group:hover .rule-pill::after,
+a.rule-fill-r:hover {
+  animation: fx-boil 0.5s steps(4, jump-none) infinite;
+}
+
+/* 5. Magnetic button — translate set by MotionEffects.jsx ---------------------- */
+[data-fx-target="magnetic"] {
+  transition: translate 0.35s var(--timing-smooth), opacity 0.2s;
+}
+[data-fx-target="magnetic"] svg {
+  transition: translate 0.3s var(--timing-smooth);
+}
+[data-fx-target="magnetic"]:hover svg { translate: 4px 0; }
+
+/* 6. Scroll ink line ------------------------------------------------------ */
+.fx-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 4px;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--primary);
+  transform-origin: left center;
+  border-radius: 0 4px 4px 0;
+  opacity: 0.85;
+}
+
+/* 8. Card parallax — translate set by MotionEffects.jsx ------------------------ */
+.card-figure > div { will-change: translate; }
+
+@media print { .fx-progress { display: none !important; } }
