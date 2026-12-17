@@ -81,9 +81,20 @@ import { FlownTagsProvider, SkillOrbitRail, useSkillOrbit } from "./template/Ski
 import { useSectionState } from "./template/useSectionState";
 import { useScrollProgress } from "./template/useScrollProgress";
 import { useSessionState } from "./template/useSessionState";
+import { DesignProvider, useDesign } from "./template/designMode";
+import "../styles/case-study-designs.css";
 import { AtAGlance, CalmProse, Disclosure } from "./template/Calm";
 
-export default function ProjectTemplate({ meta: rawMeta, children }) {
+export default function ProjectTemplate(props) {
+  return (
+    <DesignProvider>
+      <ProjectTemplateInner {...props} />
+    </DesignProvider>
+  );
+}
+
+function ProjectTemplateInner({ meta: rawMeta, children }) {
+  const design = useDesign();
   const { t } = useTranslation();
   const mainRef = useRef(null);
   // The one switch for the phone rendering described in the header comment.
@@ -248,7 +259,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
     );
 
   return (
-    <div ref={mainRef} className="min-h-screen bg-bg pt-20 md:pt-24">
+    <div ref={mainRef} data-cs-design={design} className="cs-page min-h-screen bg-bg pt-20 md:pt-24">
       {/* Scroll-progress bar — portaled to <body>, for two reasons that are
           really one. Rendered here it sat INSIDE the scroll container, and
           (a) its z-[70] only counted inside that container's own stacking
@@ -286,7 +297,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                 up. Hiding the nav without moving this cap would leave the
                 reclaimed space empty, which is not reclaiming it. */}
             <aside
-              className={`hidden md:block shrink-0 no-print sticky top-36 self-start
+              className={`cs-rail hidden md:block shrink-0 no-print sticky top-36 self-start
                           transition-[width,padding] duration-300 ease-smooth
                           ${navCollapsed
                             ? "w-14 pr-4"
@@ -298,7 +309,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
             </aside>
 
             <div
-              className={`flex-1 min-w-0 md:border-l md:rule-l md:pl-8 lg:pl-10
+              className={`cs-column flex-1 min-w-0 md:border-l md:rule-l md:pl-8 lg:pl-10
                           transition-[max-width] duration-300 ease-smooth
                           ${navCollapsed ? "max-w-[1280px]" : "max-w-[1060px]"}`}
               /* The reading measure travels with the collapse. Widening the

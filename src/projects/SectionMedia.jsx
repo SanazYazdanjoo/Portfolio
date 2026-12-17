@@ -232,9 +232,9 @@ export default function SectionMedia({ items, flat = false }) {
     const [lead, ...rest] = items;
     return (
       <>
-        <SectionMediaGrid items={[lead]} />
+        <div data-media-lead=""><SectionMediaGrid items={[lead]} /></div>
         <Disclosure
-          className="mt-8"
+          className="mt-8 cs-more-figures"
           label={t("project.calm.moreFigures").replace("{n}", String(rest.length))}
           openLabel={t("project.calm.fewerFigures")}
         >

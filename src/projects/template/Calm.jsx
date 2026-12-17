@@ -58,8 +58,8 @@ export function CalmProse({ text, quote, children }) {
   // [hidden] attribute's display:none and show the text while "closed".
   const restClass = `${open ? "block" : "hidden"} mt-4 text-base md:text-lg leading-[1.75] font-normal text-text-meta print:!block`;
   return (
-    <>
-      <div className="max-w-[62ch]">
+    <div className="cs-prose">
+      <div className="cs-text max-w-[62ch]">
         {hasQuote ? (
           <>
             <p className={leadClass}>{lead}</p>
@@ -85,7 +85,7 @@ export function CalmProse({ text, quote, children }) {
         )}
       </div>
       {children}
-    </>
+    </div>
   );
 }
 
@@ -106,7 +106,7 @@ export function AtAGlance({ meta }) {
   ].filter((c) => c.text);
   if (cells.length < 2) return null;
   return (
-    <section aria-label={t("project.calm.glance")} className="mt-12 mb-4">
+    <section aria-label={t("project.calm.glance")} className="cs-glance mt-12 mb-4">
       <p className="mb-4 font-mono text-2xs uppercase text-text-meta">{t("project.calm.glance")}</p>
       <div className="grid gap-4 md:grid-cols-3">
         {cells.map((c) => (

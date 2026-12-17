@@ -23,10 +23,10 @@ export function CollapsibleSectionHead({ id, kicker, heading, isOpen, onToggle }
 
   return (
     <>
-      <p className="text-2xs font-black uppercase text-primary-600 mb-3">
+      <p className="cs-kicker text-2xs font-black uppercase text-primary-600 mb-3">
         {displayKicker}
       </p>
-      <h2 className="mb-8">
+      <h2 className="cs-heading mb-8">
         <button
           type="button"
           onClick={onToggle}
@@ -71,7 +71,7 @@ export function ContentSection({ id, number, kicker, heading, isOpen, onToggle, 
   // lands the heading just under the header rather than a bar's height
   // below it.
   // White space, not hairlines, separates sections.
-  const className = "pt-6 mb-20 md:pt-10 md:mb-32 scroll-mt-6 md:scroll-mt-32";
+  const className = "cs-section pt-6 mb-20 md:pt-10 md:mb-32 scroll-mt-6 md:scroll-mt-32";
 
   const body = (
     <>

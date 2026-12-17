@@ -1,0 +1,458 @@
+/* DEMO (demo/case-study-designs): two visual directions for the case-study
+   pages, keyed off [data-cs-design] on the page root (see
+   projects/template/designMode.jsx). "current" matches nothing here, so it
+   renders exactly what is live.
+
+   Both directions drop the numbered left rail and the hairlines, and keep the
+   site's own palette and type: ink, paper, brandy coral, Bricolage, DM Sans,
+   and Caveat for the hand-written notes. */
+
+/* ── shared ─────────────────────────────────────────────────────────────── */
+
+[data-cs-design="chapters"],
+[data-cs-design="notebook"] {
+  overflow-x: clip;
+}
+
+[data-cs-design="chapters"] .cs-rail,
+[data-cs-design="notebook"] .cs-rail {
+  display: none;
+}
+
+[data-cs-design="chapters"] .cs-column,
+[data-cs-design="notebook"] .cs-column {
+  margin-inline: auto;
+  padding-left: 0;
+  border-left: 0;
+  background-image: none;
+}
+
+/* The phone's in-flow contents list doubles as the desktop contents once
+   the rail is gone. */
+[data-cs-design="chapters"] .cs-index,
+[data-cs-design="notebook"] .cs-index {
+  display: block;
+  background-image: none;
+  border-top: 0;
+}
+
+[data-cs-design="chapters"] .cs-metrics,
+[data-cs-design="notebook"] .cs-metrics,
+[data-cs-design="chapters"] .cs-meta,
+[data-cs-design="notebook"] .cs-meta,
+[data-cs-design="chapters"] .cs-meta > div,
+[data-cs-design="notebook"] .cs-meta > div,
+[data-cs-design="chapters"] .cs-metrics > div,
+[data-cs-design="notebook"] .cs-metrics > div {
+  background-image: none;
+  border: 0;
+}
+
+/* The collapse chevron beside every heading is one more mark per section;
+   the heading itself still toggles. */
+[data-cs-design="chapters"] .cs-heading button > span:last-child,
+[data-cs-design="notebook"] .cs-heading button > span:last-child {
+  display: none;
+}
+
+/* An open section lets wide figures break out of the column; the clip is
+   only needed while it animates shut. */
+[data-cs-design="chapters"] [data-collapsible-body][aria-hidden="false"] > div,
+[data-cs-design="notebook"] [data-collapsible-body][aria-hidden="false"] > div {
+  overflow: visible !important;
+}
+
+/* Contents: plain links in a row, not boxed chips. */
+[data-cs-design="chapters"] .cs-index > p,
+[data-cs-design="notebook"] .cs-index > p {
+  display: none;
+}
+
+[data-cs-design="chapters"] .cs-index ol,
+[data-cs-design="notebook"] .cs-index ol {
+  gap: 0.25rem 1.5rem;
+}
+
+[data-cs-design="notebook"] .cs-index ol {
+  justify-content: center;
+}
+
+[data-cs-design="chapters"] .cs-index ol a,
+[data-cs-design="chapters"] .cs-index ol button,
+[data-cs-design="notebook"] .cs-index ol a,
+[data-cs-design="notebook"] .cs-index ol button {
+  border: 0;
+  padding: 0.25rem 0;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+[data-cs-design="chapters"] .cs-index ol a::after,
+[data-cs-design="chapters"] .cs-index ol button::after,
+[data-cs-design="notebook"] .cs-index ol a::after,
+[data-cs-design="notebook"] .cs-index ol button::after,
+[data-cs-design="chapters"] .cs-index ol button::before,
+[data-cs-design="notebook"] .cs-index ol button::before,
+[data-cs-design="chapters"] .cs-index ol button > span,
+[data-cs-design="notebook"] .cs-index ol button > span {
+  display: none;
+}
+
+[data-cs-design="chapters"] .cs-index ol button:hover,
+[data-cs-design="notebook"] .cs-index ol button:hover {
+  color: var(--primary-600);
+}
+
+/* ── Chapters: a sequence of picture-led chapters ───────────────────────────
+   Each section is a full-width band; its key sentence sits beside its one
+   figure, and the sides alternate down the page so the eye zig-zags from
+   text to picture instead of wading through a column. */
+
+[data-cs-design="chapters"] .cs-column {
+  max-width: 1180px !important;
+}
+
+[data-cs-design="chapters"] .cs-header {
+  margin-bottom: 2.5rem;
+}
+
+[data-cs-design="chapters"] .cs-header h1 {
+  max-width: 18ch;
+}
+
+[data-cs-design="chapters"] .cs-metrics {
+  gap: 1.5rem 3rem;
+  margin-block: 2.5rem;
+}
+
+[data-cs-design="chapters"] .cs-metrics > div {
+  padding: 0;
+}
+
+[data-cs-design="chapters"] .cs-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+}
+
+[data-cs-design="chapters"] .cs-meta > div {
+  grid-template-columns: 1fr !important;
+  gap: 0.35rem !important;
+}
+
+[data-cs-design="chapters"] .cs-meta > div:nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 767px) {
+  [data-cs-design="chapters"] .cs-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The three-sentence summary: hand-written labels, no boxes. */
+[data-cs-design="chapters"] .cs-glance > p {
+  display: none;
+}
+
+[data-cs-design="chapters"] .cs-glance > div {
+  gap: 2.5rem;
+}
+
+[data-cs-design="chapters"] .cs-glance > div > div {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+[data-cs-design="chapters"] .cs-glance > div > div > p:first-child {
+  font-family: var(--font-family-hand);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  margin-bottom: 0.6rem;
+}
+
+[data-cs-design="chapters"] .cs-glance > div > div > p:last-child {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+[data-cs-design="chapters"] .cs-section {
+  position: relative;
+  margin: 0;
+  padding-block: clamp(64px, 9vw, 120px);
+}
+
+/* Alternate bands, full-bleed, painted behind the section. */
+[data-cs-design="chapters"] .cs-section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  background: rgb(var(--muted-rgb) / 0.45);
+}
+
+[data-cs-design="chapters"] .cs-kicker {
+  display: none;
+}
+
+[data-cs-design="chapters"] .cs-heading button {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  max-width: 22ch;
+}
+
+[data-cs-design="chapters"] .cs-heading {
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  [data-cs-design="chapters"] .cs-prose {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  [data-cs-design="chapters"] .cs-prose > * {
+    grid-column: 1 / -1;
+  }
+
+  [data-cs-design="chapters"] .cs-prose > .cs-text {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  [data-cs-design="chapters"] .cs-prose > [data-media-lead],
+  [data-cs-design="chapters"] .cs-prose > [data-section-media] {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+
+  [data-cs-design="chapters"] .cs-prose > [data-media-lead] [data-section-media],
+  [data-cs-design="chapters"] .cs-prose > [data-section-media] {
+    margin-top: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Every other chapter mirrors: picture left, words right. */
+  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+
+  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > .cs-text {
+    grid-column: 2;
+  }
+
+  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > [data-media-lead],
+  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > [data-section-media] {
+    grid-column: 1;
+  }
+
+  /* A chapter with no picture keeps its words at reading width. */
+  [data-cs-design="chapters"] .cs-prose:not(:has(> [data-media-lead], > [data-section-media])) > .cs-text {
+    grid-column: 1 / -1;
+  }
+
+  [data-cs-design="chapters"] .cs-more-figures {
+    margin-top: 3rem;
+  }
+}
+
+/* ── Notebook: the project as a sketchbook ─────────────────────────────────
+   One calm reading column, hand-written notes where the small-caps labels
+   were, and figures that break out of the column like plates taped into a
+   notebook. Leans on the site's hand-drawn identity instead of fighting it. */
+
+[data-cs-design="notebook"] .cs-column {
+  max-width: 760px !important;
+}
+
+[data-cs-design="notebook"] .cs-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+[data-cs-design="notebook"] .cs-header h1,
+[data-cs-design="notebook"] .cs-tagline {
+  margin-inline: auto;
+}
+
+[data-cs-design="notebook"] .cs-header h1 {
+  font-size: clamp(2.5rem, 6vw, 4.25rem) !important;
+  line-height: 1;
+}
+
+[data-cs-design="notebook"] .cs-metrics {
+  max-width: 620px;
+  margin-inline: auto;
+}
+
+[data-cs-design="notebook"] .cs-metrics > div {
+  padding-inline: 0.5rem;
+}
+
+[data-cs-design="notebook"] .cs-metrics > div > div:last-child {
+  margin-inline: auto;
+}
+
+/* Role, timeline and skills on a sheet of paper. */
+[data-cs-design="notebook"] .cs-meta {
+  text-align: left;
+  background: rgb(var(--muted-rgb) / 0.55);
+  border-radius: 6px;
+  padding: 0.5rem 1.75rem;
+  transform: rotate(-0.4deg);
+}
+
+[data-cs-design="notebook"] .cs-meta dt {
+  font-family: var(--font-family-hand);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  padding-top: 0;
+}
+
+[data-cs-design="notebook"] .cs-glance > p {
+  display: none;
+}
+
+[data-cs-design="notebook"] .cs-glance > div {
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+[data-cs-design="notebook"] .cs-glance > div > div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+[data-cs-design="notebook"] .cs-glance > div > div > p:first-child {
+  font-family: var(--font-family-hand);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  margin: 0;
+  text-align: right;
+}
+
+@media (max-width: 639px) {
+  [data-cs-design="notebook"] .cs-glance > div > div {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  [data-cs-design="notebook"] .cs-glance > div > div > p:first-child {
+    text-align: left;
+  }
+}
+
+[data-cs-design="notebook"] .cs-section {
+  margin: 0;
+  padding-block: clamp(56px, 8vw, 104px) 0;
+  position: relative;
+}
+
+/* A hand-drawn squiggle between sections, in place of a rule. */
+[data-cs-design="notebook"] .cs-section::before {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 14px;
+  margin: 0 auto clamp(48px, 6vw, 80px);
+  background-color: var(--primary-600);
+  opacity: 0.55;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-7 30-1' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14'%3E%3Cpath d='M2 8c10-8 18 6 28 0s18-8 28 0 18 6 28 0 18-7 30-1' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The section's small-caps kicker becomes a hand-written note. */
+[data-cs-design="notebook"] .cs-kicker {
+  font-family: var(--font-family-hand);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+  display: inline-block;
+}
+
+[data-cs-design="notebook"] .cs-heading button {
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+[data-cs-design="notebook"] .cs-heading {
+  margin-bottom: 1.75rem;
+}
+
+/* Figures break out of the reading column, up to 1040px. */
+[data-cs-design="notebook"] .cs-prose > [data-media-lead],
+[data-cs-design="notebook"] .cs-prose > [data-section-media],
+[data-cs-design="notebook"] .cs-more-figures > div > [data-section-media] {
+  margin-inline: calc(50% - min(50vw - 24px, 520px));
+}
+
+[data-cs-design="notebook"] [data-section-media] figure > div.overflow-hidden {
+  position: relative;
+  overflow: visible !important;
+  transform: rotate(-0.35deg);
+  box-shadow: 0 1px 0 rgb(var(--text-rgb, 33 29 28) / 0.06), 0 18px 40px -24px rgb(33 29 28 / 0.35);
+}
+
+[data-cs-design="notebook"] [data-section-media] figure:nth-child(even) > div.overflow-hidden {
+  transform: rotate(0.35deg);
+}
+
+/* A strip of tape at the top of each plate. */
+[data-cs-design="notebook"] [data-section-media] figure > div.overflow-hidden::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: var(--blush);
+  opacity: 0.55;
+  z-index: 2;
+  pointer-events: none;
+}
+
+[data-cs-design="notebook"] [data-section-media] figcaption {
+  font-family: var(--font-family-hand);
+  font-size: 20px;
+  text-transform: none;
+  letter-spacing: 0;
+  text-align: center;
+  margin-top: 0.9rem;
+}
+
+[data-cs-design="notebook"] [data-section-media] figure h4 {
+  text-align: center;
+}
+
+[data-cs-design="notebook"] [data-section-media] figure h4 + p {
+  max-width: 62ch;
+  margin-inline: auto;
+  text-align: center;
+}

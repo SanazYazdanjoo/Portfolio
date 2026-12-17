@@ -166,7 +166,7 @@ export function MobileSectionIndex({ sections, onNavigate }) {
          the DOM at every width (the sidebar hides by class), and two
          landmarks with one name are indistinguishable to a screen reader. */
       aria-label={t("project.sidebar.onThisPage")}
-      className="md:hidden no-print mb-10 border-t rule-t pt-4"
+      className="cs-index md:hidden no-print mb-10 border-t rule-t pt-4"
       data-corner-cta=""
     >
       <p className="mb-3 text-2xs font-black uppercase text-primary-600">
