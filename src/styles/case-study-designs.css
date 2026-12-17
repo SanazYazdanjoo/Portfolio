@@ -10,17 +10,20 @@
 /* ── shared ─────────────────────────────────────────────────────────────── */
 
 [data-cs-design="chapters"],
-[data-cs-design="notebook"] {
+[data-cs-design="notebook"],
+[data-cs-design="blend"] {
   overflow-x: clip;
 }
 
 [data-cs-design="chapters"] .cs-rail,
-[data-cs-design="notebook"] .cs-rail {
+[data-cs-design="notebook"] .cs-rail,
+[data-cs-design="blend"] .cs-rail {
   display: none;
 }
 
 [data-cs-design="chapters"] .cs-column,
-[data-cs-design="notebook"] .cs-column {
+[data-cs-design="notebook"] .cs-column,
+[data-cs-design="blend"] .cs-column {
   margin-inline: auto;
   padding-left: 0;
   border-left: 0;
@@ -30,7 +33,8 @@
 /* The phone's in-flow contents list doubles as the desktop contents once
    the rail is gone. */
 [data-cs-design="chapters"] .cs-index,
-[data-cs-design="notebook"] .cs-index {
+[data-cs-design="notebook"] .cs-index,
+[data-cs-design="blend"] .cs-index {
   display: block;
   background-image: none;
   border-top: 0;
@@ -43,7 +47,11 @@
 [data-cs-design="chapters"] .cs-meta > div,
 [data-cs-design="notebook"] .cs-meta > div,
 [data-cs-design="chapters"] .cs-metrics > div,
-[data-cs-design="notebook"] .cs-metrics > div {
+[data-cs-design="notebook"] .cs-metrics > div,
+[data-cs-design="blend"] .cs-metrics,
+[data-cs-design="blend"] .cs-meta,
+[data-cs-design="blend"] .cs-meta > div,
+[data-cs-design="blend"] .cs-metrics > div {
   background-image: none;
   border: 0;
 }
@@ -51,36 +59,43 @@
 /* The collapse chevron beside every heading is one more mark per section;
    the heading itself still toggles. */
 [data-cs-design="chapters"] .cs-heading button > span:last-child,
-[data-cs-design="notebook"] .cs-heading button > span:last-child {
+[data-cs-design="notebook"] .cs-heading button > span:last-child,
+[data-cs-design="blend"] .cs-heading button > span:last-child {
   display: none;
 }
 
 /* An open section lets wide figures break out of the column; the clip is
    only needed while it animates shut. */
 [data-cs-design="chapters"] [data-collapsible-body][aria-hidden="false"] > div,
-[data-cs-design="notebook"] [data-collapsible-body][aria-hidden="false"] > div {
+[data-cs-design="notebook"] [data-collapsible-body][aria-hidden="false"] > div,
+[data-cs-design="blend"] [data-collapsible-body][aria-hidden="false"] > div {
   overflow: visible !important;
 }
 
 /* Contents: plain links in a row, not boxed chips. */
 [data-cs-design="chapters"] .cs-index > p,
-[data-cs-design="notebook"] .cs-index > p {
+[data-cs-design="notebook"] .cs-index > p,
+[data-cs-design="blend"] .cs-index > p {
   display: none;
 }
 
 [data-cs-design="chapters"] .cs-index ol,
-[data-cs-design="notebook"] .cs-index ol {
+[data-cs-design="notebook"] .cs-index ol,
+[data-cs-design="blend"] .cs-index ol {
   gap: 0.25rem 1.5rem;
 }
 
-[data-cs-design="notebook"] .cs-index ol {
+[data-cs-design="notebook"] .cs-index ol,
+[data-cs-design="blend"] .cs-index ol {
   justify-content: center;
 }
 
 [data-cs-design="chapters"] .cs-index ol a,
 [data-cs-design="chapters"] .cs-index ol button,
 [data-cs-design="notebook"] .cs-index ol a,
-[data-cs-design="notebook"] .cs-index ol button {
+[data-cs-design="notebook"] .cs-index ol button,
+[data-cs-design="blend"] .cs-index ol a,
+[data-cs-design="blend"] .cs-index ol button {
   border: 0;
   padding: 0.25rem 0;
   font-size: 15px;
@@ -96,12 +111,17 @@
 [data-cs-design="chapters"] .cs-index ol button::before,
 [data-cs-design="notebook"] .cs-index ol button::before,
 [data-cs-design="chapters"] .cs-index ol button > span,
-[data-cs-design="notebook"] .cs-index ol button > span {
+[data-cs-design="notebook"] .cs-index ol button > span,
+[data-cs-design="blend"] .cs-index ol a::after,
+[data-cs-design="blend"] .cs-index ol button::after,
+[data-cs-design="blend"] .cs-index ol button::before,
+[data-cs-design="blend"] .cs-index ol button > span {
   display: none;
 }
 
 [data-cs-design="chapters"] .cs-index ol button:hover,
-[data-cs-design="notebook"] .cs-index ol button:hover {
+[data-cs-design="notebook"] .cs-index ol button:hover,
+[data-cs-design="blend"] .cs-index ol button:hover {
   color: var(--primary-600);
 }
 
@@ -110,7 +130,8 @@
    figure, and the sides alternate down the page so the eye zig-zags from
    text to picture instead of wading through a column. */
 
-[data-cs-design="chapters"] .cs-column {
+[data-cs-design="chapters"] .cs-column,
+[data-cs-design="blend"] .cs-column {
   max-width: 1180px !important;
 }
 
@@ -182,7 +203,8 @@
   line-height: 1.55;
 }
 
-[data-cs-design="chapters"] .cs-section {
+[data-cs-design="chapters"] .cs-section,
+[data-cs-design="blend"] .cs-section {
   position: relative;
   margin: 0;
   padding-block: clamp(64px, 9vw, 120px);
@@ -201,66 +223,81 @@
   display: none;
 }
 
-[data-cs-design="chapters"] .cs-heading button {
+[data-cs-design="chapters"] .cs-heading button,
+[data-cs-design="blend"] .cs-heading button {
   font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1.04;
   letter-spacing: -0.025em;
   max-width: 22ch;
 }
 
-[data-cs-design="chapters"] .cs-heading {
+[data-cs-design="chapters"] .cs-heading,
+[data-cs-design="blend"] .cs-heading {
   margin-bottom: 2.5rem;
 }
 
 @media (min-width: 1024px) {
-  [data-cs-design="chapters"] .cs-prose {
+  [data-cs-design="chapters"] .cs-prose,
+[data-cs-design="blend"] .cs-prose {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     column-gap: 64px;
     align-items: start;
   }
 
-  [data-cs-design="chapters"] .cs-prose > * {
+  [data-cs-design="chapters"] .cs-prose > *,
+[data-cs-design="blend"] .cs-prose > * {
     grid-column: 1 / -1;
   }
 
-  [data-cs-design="chapters"] .cs-prose > .cs-text {
+  [data-cs-design="chapters"] .cs-prose > .cs-text,
+[data-cs-design="blend"] .cs-prose > .cs-text {
     grid-column: 1;
     grid-row: 1;
   }
 
   [data-cs-design="chapters"] .cs-prose > [data-media-lead],
-  [data-cs-design="chapters"] .cs-prose > [data-section-media] {
+  [data-cs-design="chapters"] .cs-prose > [data-section-media],
+[data-cs-design="blend"] .cs-prose > [data-media-lead],
+[data-cs-design="blend"] .cs-prose > [data-section-media] {
     grid-column: 2;
     grid-row: 1 / span 2;
   }
 
   [data-cs-design="chapters"] .cs-prose > [data-media-lead] [data-section-media],
-  [data-cs-design="chapters"] .cs-prose > [data-section-media] {
+  [data-cs-design="chapters"] .cs-prose > [data-section-media],
+[data-cs-design="blend"] .cs-prose > [data-media-lead] [data-section-media],
+[data-cs-design="blend"] .cs-prose > [data-section-media] {
     margin-top: 0;
     grid-template-columns: minmax(0, 1fr);
   }
 
   /* Every other chapter mirrors: picture left, words right. */
-  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose {
+  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose,
+[data-cs-design="blend"] .cs-section:nth-of-type(even) .cs-prose {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   }
 
-  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > .cs-text {
+  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > .cs-text,
+[data-cs-design="blend"] .cs-section:nth-of-type(even) .cs-prose > .cs-text {
     grid-column: 2;
   }
 
   [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > [data-media-lead],
-  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > [data-section-media] {
+  [data-cs-design="chapters"] .cs-section:nth-of-type(even) .cs-prose > [data-section-media],
+[data-cs-design="blend"] .cs-section:nth-of-type(even) .cs-prose > [data-media-lead],
+[data-cs-design="blend"] .cs-section:nth-of-type(even) .cs-prose > [data-section-media] {
     grid-column: 1;
   }
 
   /* A chapter with no picture keeps its words at reading width. */
-  [data-cs-design="chapters"] .cs-prose:not(:has(> [data-media-lead], > [data-section-media])) > .cs-text {
-    grid-column: 1 / -1;
+  [data-cs-design="chapters"] .cs-prose:not(:has(> [data-media-lead], > [data-section-media])) > .cs-text,
+[data-cs-design="blend"] .cs-prose:not(:has(> [data-media-lead], > [data-section-media])) > .cs-text {
+    grid-column: 1 / -1 !important;
   }
 
-  [data-cs-design="chapters"] .cs-more-figures {
+  [data-cs-design="chapters"] .cs-more-figures,
+[data-cs-design="blend"] .cs-more-figures {
     margin-top: 3rem;
   }
 }
@@ -274,36 +311,44 @@
   max-width: 760px !important;
 }
 
-[data-cs-design="notebook"] .cs-header {
+[data-cs-design="notebook"] .cs-header,
+[data-cs-design="blend"] .cs-header {
   text-align: center;
   margin-bottom: 3rem;
 }
 
 [data-cs-design="notebook"] .cs-header h1,
-[data-cs-design="notebook"] .cs-tagline {
+[data-cs-design="notebook"] .cs-tagline,
+[data-cs-design="blend"] .cs-header h1,
+[data-cs-design="blend"] .cs-tagline {
   margin-inline: auto;
 }
 
-[data-cs-design="notebook"] .cs-header h1 {
+[data-cs-design="notebook"] .cs-header h1,
+[data-cs-design="blend"] .cs-header h1 {
   font-size: clamp(2.5rem, 6vw, 4.25rem) !important;
   line-height: 1;
 }
 
-[data-cs-design="notebook"] .cs-metrics {
+[data-cs-design="notebook"] .cs-metrics,
+[data-cs-design="blend"] .cs-metrics {
   max-width: 620px;
   margin-inline: auto;
 }
 
-[data-cs-design="notebook"] .cs-metrics > div {
+[data-cs-design="notebook"] .cs-metrics > div,
+[data-cs-design="blend"] .cs-metrics > div {
   padding-inline: 0.5rem;
 }
 
-[data-cs-design="notebook"] .cs-metrics > div > div:last-child {
+[data-cs-design="notebook"] .cs-metrics > div > div:last-child,
+[data-cs-design="blend"] .cs-metrics > div > div:last-child {
   margin-inline: auto;
 }
 
 /* Role, timeline and skills on a sheet of paper. */
-[data-cs-design="notebook"] .cs-meta {
+[data-cs-design="notebook"] .cs-meta,
+[data-cs-design="blend"] .cs-meta {
   text-align: left;
   background: rgb(var(--muted-rgb) / 0.55);
   border-radius: 6px;
@@ -311,7 +356,8 @@
   transform: rotate(-0.4deg);
 }
 
-[data-cs-design="notebook"] .cs-meta dt {
+[data-cs-design="notebook"] .cs-meta dt,
+[data-cs-design="blend"] .cs-meta dt {
   font-family: var(--font-family-hand);
   font-size: 22px;
   font-weight: 600;
@@ -320,16 +366,19 @@
   padding-top: 0;
 }
 
-[data-cs-design="notebook"] .cs-glance > p {
+[data-cs-design="notebook"] .cs-glance > p,
+[data-cs-design="blend"] .cs-glance > p {
   display: none;
 }
 
-[data-cs-design="notebook"] .cs-glance > div {
+[data-cs-design="notebook"] .cs-glance > div,
+[data-cs-design="blend"] .cs-glance > div {
   grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 
-[data-cs-design="notebook"] .cs-glance > div > div {
+[data-cs-design="notebook"] .cs-glance > div > div,
+[data-cs-design="blend"] .cs-glance > div > div {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 1rem;
@@ -339,7 +388,8 @@
   padding: 0;
 }
 
-[data-cs-design="notebook"] .cs-glance > div > div > p:first-child {
+[data-cs-design="notebook"] .cs-glance > div > div > p:first-child,
+[data-cs-design="blend"] .cs-glance > div > div > p:first-child {
   font-family: var(--font-family-hand);
   font-size: 26px;
   font-weight: 600;
@@ -351,12 +401,14 @@
 }
 
 @media (max-width: 639px) {
-  [data-cs-design="notebook"] .cs-glance > div > div {
+  [data-cs-design="notebook"] .cs-glance > div > div,
+[data-cs-design="blend"] .cs-glance > div > div {
     grid-template-columns: 1fr;
     gap: 0.25rem;
   }
 
-  [data-cs-design="notebook"] .cs-glance > div > div > p:first-child {
+  [data-cs-design="notebook"] .cs-glance > div > div > p:first-child,
+[data-cs-design="blend"] .cs-glance > div > div > p:first-child {
     text-align: left;
   }
 }
@@ -368,7 +420,8 @@
 }
 
 /* A hand-drawn squiggle between sections, in place of a rule. */
-[data-cs-design="notebook"] .cs-section::before {
+[data-cs-design="notebook"] .cs-section::before,
+[data-cs-design="blend"] .cs-section::before {
   content: "";
   display: block;
   width: 120px;
@@ -381,7 +434,8 @@
 }
 
 /* The section's small-caps kicker becomes a hand-written note. */
-[data-cs-design="notebook"] .cs-kicker {
+[data-cs-design="notebook"] .cs-kicker,
+[data-cs-design="blend"] .cs-kicker {
   font-family: var(--font-family-hand);
   font-size: 28px;
   font-weight: 600;
@@ -411,19 +465,22 @@
   margin-inline: calc(50% - min(50vw - 24px, 520px));
 }
 
-[data-cs-design="notebook"] [data-section-media] figure > div.overflow-hidden {
+[data-cs-design="notebook"] [data-section-media] figure > div.overflow-hidden,
+[data-cs-design="blend"] [data-section-media] figure > div.overflow-hidden {
   position: relative;
   overflow: visible !important;
   transform: rotate(-0.35deg);
   box-shadow: 0 1px 0 rgb(var(--text-rgb, 33 29 28) / 0.06), 0 18px 40px -24px rgb(33 29 28 / 0.35);
 }
 
-[data-cs-design="notebook"] [data-section-media] figure:nth-child(even) > div.overflow-hidden {
+[data-cs-design="notebook"] [data-section-media] figure:nth-child(even) > div.overflow-hidden,
+[data-cs-design="blend"] [data-section-media] figure:nth-child(even) > div.overflow-hidden {
   transform: rotate(0.35deg);
 }
 
 /* A strip of tape at the top of each plate. */
-[data-cs-design="notebook"] [data-section-media] figure > div.overflow-hidden::before {
+[data-cs-design="notebook"] [data-section-media] figure > div.overflow-hidden::before,
+[data-cs-design="blend"] [data-section-media] figure > div.overflow-hidden::before {
   content: "";
   position: absolute;
   top: -11px;
@@ -438,7 +495,8 @@
   pointer-events: none;
 }
 
-[data-cs-design="notebook"] [data-section-media] figcaption {
+[data-cs-design="notebook"] [data-section-media] figcaption,
+[data-cs-design="blend"] [data-section-media] figcaption {
   font-family: var(--font-family-hand);
   font-size: 20px;
   text-transform: none;
@@ -447,12 +505,83 @@
   margin-top: 0.9rem;
 }
 
-[data-cs-design="notebook"] [data-section-media] figure h4 {
+[data-cs-design="notebook"] [data-section-media] figure h4,
+[data-cs-design="blend"] [data-section-media] figure h4 {
   text-align: center;
 }
 
-[data-cs-design="notebook"] [data-section-media] figure h4 + p {
+[data-cs-design="notebook"] [data-section-media] figure h4 + p,
+[data-cs-design="blend"] [data-section-media] figure h4 + p {
   max-width: 62ch;
   margin-inline: auto;
   text-align: center;
+}
+
+/* ── Blend: Chapters' side-by-side layout with Notebook's breathing room ────
+   Key sentence beside its figure, alternating sides, but on one white page:
+   no bands, a hand-drawn squiggle between chapters, hand-written notes for
+   the labels, and much more space around everything. */
+
+[data-cs-design="blend"] .cs-column {
+  max-width: 1120px !important;
+}
+
+[data-cs-design="blend"] .cs-header {
+  margin-bottom: 4rem;
+}
+
+[data-cs-design="blend"] .cs-glance {
+  margin-top: 4.5rem;
+  margin-bottom: 4rem;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+[data-cs-design="blend"] .cs-index {
+  margin-top: 3.5rem;
+}
+
+[data-cs-design="blend"] .cs-section {
+  margin: 0;
+  padding-block: clamp(88px, 11vw, 160px) 0;
+}
+
+[data-cs-design="blend"] .cs-section::before {
+  margin-bottom: clamp(72px, 9vw, 128px);
+}
+
+[data-cs-design="blend"] .cs-heading button {
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  max-width: 20ch;
+}
+
+[data-cs-design="blend"] .cs-heading {
+  margin-bottom: 3.5rem;
+}
+
+/* Everything that is not the lead pair (quotes, tables, extra figures)
+   keeps to a reading width with air above it. */
+[data-cs-design="blend"] .cs-prose > :not(.cs-text):not([data-media-lead]):not([data-section-media]) {
+  max-width: 760px;
+  margin-top: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  [data-cs-design="blend"] .cs-prose {
+    column-gap: clamp(64px, 7vw, 112px);
+  }
+
+  [data-cs-design="blend"] .cs-prose > .cs-text {
+    padding-top: 1.5rem;
+  }
+}
+
+/* Inside a split chapter, figure titles read left-aligned with the text. */
+[data-cs-design="blend"] [data-section-media] figure h4,
+[data-cs-design="blend"] [data-section-media] figure h4 + p,
+[data-cs-design="blend"] [data-section-media] figcaption {
+  text-align: left;
+  margin-inline: 0;
 }

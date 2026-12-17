@@ -9,8 +9,9 @@ const OPTIONS = [
   ["current", "Current"],
   ["chapters", "Chapters"],
   ["notebook", "Notebook"],
+  ["blend", "Blend"],
 ];
-const DEFAULT = import.meta.env?.MODE === "test" ? "current" : "chapters";
+const DEFAULT = import.meta.env?.MODE === "test" ? "current" : "blend";
 
 export function useDesign() {
   return useContext(DesignContext);
