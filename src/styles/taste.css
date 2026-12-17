@@ -1,0 +1,248 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   DEMO — "designer layer". Everything here is scoped under html.taste,
+   which TasteSwitch toggles, so the site without the class is exactly the
+   current one. The direction: the field notebook, edited. Keep the hand,
+   add an editor's confidence — scale contrast, a warmer paper, things
+   taped in rather than boxed, one bold dark ending.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* The site loads Caveat with font-display:optional, so on a first visit
+   the hand face often never arrives and the note falls back to a system
+   serif. The layer leans on the hand face for its loudest moments, so it
+   registers the same file under its own name with swap. */
+@font-face {
+  font-family: 'Caveat Swap';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/caveat-latin.woff2') format('woff2');
+}
+
+/* Demo-only elements are absent unless the layer is on. */
+.taste-numeral,
+.taste-tape,
+.taste-note-arrow,
+.taste-ribbon { display: none; }
+
+/* ── The switch ─────────────────────────────────────────────────────── */
+.taste-switch {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+  border-radius: 999px;
+  background: var(--color-ink-900);
+  color: var(--color-paper-50);
+  font: 500 13px/1 var(--font-family-sans);
+  box-shadow: var(--shadow-md);
+}
+.taste-switch strong { font-weight: 700; }
+.taste-switch-track {
+  width: 30px; height: 18px; border-radius: 999px;
+  background: #57534a; position: relative; transition: background .2s;
+}
+.taste-switch-knob {
+  position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+  border-radius: 50%; background: #fff; transition: transform .2s var(--timing-smooth);
+}
+html.taste .taste-switch-track { background: var(--color-coral-400); }
+html.taste .taste-switch-knob { transform: translateX(12px); }
+
+/* ── 1. Paper, not screen ───────────────────────────────────────────── */
+/* A warm off-white page and a deeper cream band: white reads as a
+   browser default, cream reads as a notebook. */
+html.taste:not([data-theme="dark"]) {
+  --bg: #fcfaf5;
+  --surface-warm: #f3eee3;
+}
+html.taste ::selection { background: var(--color-gold-100); color: var(--color-ink-900); }
+
+/* ── 2. Hero: scale contrast ────────────────────────────────────────── */
+/* The headline is the whole pitch, so it gets poster scale. Tight
+   leading and tracking keep the big size from looking loose. */
+html.taste #Hero-Section h1 {
+  font-size: clamp(2.6rem, 4.3vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+html.taste #Hero-Section h1 * { text-wrap: balance; }
+html.taste #Hero-Section { padding-bottom: 120px; }
+
+/* The portrait is taped into the notebook: a slight tilt, two strips of
+   washi tape, and it straightens when you reach for it. */
+html.taste .taste-photo {
+  position: relative;
+  overflow: visible;
+  transform: rotate(2deg);
+  transition: transform .5s var(--timing-smooth);
+}
+html.taste .taste-photo:hover { transform: rotate(0deg); }
+html.taste .taste-tape {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  width: 96px;
+  height: 26px;
+  background: rgba(211, 162, 46, 0.55); /* gold-500, translucent like tape */
+  mix-blend-mode: multiply;
+  box-shadow: 0 1px 1px rgba(60, 40, 30, .08);
+  /* torn ends */
+  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 80%, 97% 100%, 2% 96%, 0 70%, 4% 45%, 0 18%);
+  pointer-events: none;
+}
+html.taste .taste-tape-a { top: -12px; left: -22px; transform: rotate(-32deg); }
+html.taste .taste-tape-b { bottom: -10px; right: -24px; transform: rotate(-28deg); background: rgba(225, 161, 154, 0.6); }
+
+/* The caption becomes a margin note in coral ink with a drawn arrow
+   pointing up at the photo. */
+html.taste .taste-note {
+  position: relative;
+  color: var(--primary-600);
+  font-family: 'Caveat Swap', var(--font-family-hand);
+  font-size: 1.75rem;
+  transform: rotate(-3deg);
+  margin-top: 28px;
+}
+html.taste .taste-note-arrow {
+  display: block;
+  position: absolute;
+  width: 56px;
+  height: 42px;
+  left: 4px;
+  top: -36px;
+  color: var(--primary-600);
+}
+
+/* ── 3. Section headings: an editor's numeral ───────────────────────── */
+/* The section number, already in the eyebrow, also sits behind the
+   heading at poster size as an outline — the page gets rhythm and a
+   sense of chapters without more words. */
+html.taste .taste-heading { position: relative; }
+html.taste .taste-numeral {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: -0.38em;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(7rem, 13vw, 11rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--primary-rgb) / 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+html.taste .taste-heading h2 { font-size: clamp(2.2rem, 3.6vw, 3rem); letter-spacing: -0.03em; }
+html.taste .taste-heading > p { position: relative; }
+/* The numeral needs its section to be a stacking context, or z-index:-1
+   drops it behind the band's own background. */
+html.taste #AboutMe-Section,
+html.taste #projects,
+html.taste #contact { position: relative; isolation: isolate; }
+
+/* ── 4. The process ribbon ──────────────────────────────────────────── */
+html.taste .taste-ribbon {
+  display: block;
+  overflow: hidden;
+  background: var(--primary);
+  color: var(--color-paper-50);
+  padding: 14px 0 10px;
+  transform: rotate(-1.2deg);
+  margin: 8px -12px 0;
+  box-shadow: 0 6px 18px rgba(60, 40, 30, .12);
+}
+html.taste .taste-ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: taste-marquee 48s linear infinite;
+}
+html.taste .taste-ribbon-run {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-family: 'Caveat Swap', var(--font-family-hand);
+  font-size: 2.1rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+html.taste .taste-ribbon-star { font-size: 1rem; opacity: .7; }
+@keyframes taste-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  html.taste .taste-ribbon-track { animation: none; }
+}
+
+/* ── 5. Case studies: a scrapbook spread, not a list ───────────────── */
+@media (min-width: 768px) {
+  /* Alternate the picture side, so five cards read as a spread and not
+     as five copies of one row. */
+  html.taste #projects article:nth-of-type(even) [data-card-figure] {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+  }
+  html.taste #projects article:nth-of-type(even) [data-card-body] {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+}
+html.taste .taste-card-figure {
+  position: relative;
+  transform: rotate(-1.4deg);
+  transition: transform .45s var(--timing-smooth);
+}
+html.taste #projects article:nth-of-type(even) .taste-card-figure { transform: rotate(1.4deg); }
+html.taste #projects article:hover .taste-card-figure { transform: rotate(0deg) translateY(-4px); }
+html.taste .taste-card-figure .card-figure { box-shadow: 0 10px 24px rgba(60, 40, 30, .10); background: #fff; }
+html.taste .taste-tape-card {
+  top: -12px;
+  left: 50%;
+  margin-left: -48px;
+  transform: rotate(-3deg);
+}
+html.taste #projects article { border-top-color: transparent; }
+html.taste #projects article::before { opacity: 0; }
+
+/* ── 6. Contact: one bold, dark ending ──────────────────────────────── */
+/* After a long paper page, the last section flips to ink. The dark-mode
+   tokens re-theme every child, so the links and focus rings keep their
+   contrast without per-element overrides. Light mode only: in dark mode
+   the page is already ink. */
+html.taste:not([data-theme="dark"]) #contact {
+  --primary: var(--color-coral-400);
+  --primary-rgb: var(--color-coral-400-rgb);
+  --primary-600: var(--color-coral-300);
+  --primary-600-rgb: var(--color-coral-300-rgb);
+  --primary-500: var(--color-coral-200);
+  --text: var(--color-dark-text);
+  --text-rgb: var(--color-dark-text-rgb);
+  --text-display: var(--color-white);
+  --text-dim: var(--color-dark-text-muted);
+  --text-meta: var(--color-dark-text-muted);
+  --border: var(--color-dark-text-muted);
+  --line: var(--color-dark-line);
+  --surface-warm: var(--color-ink-900);
+  background: var(--color-ink-900);
+  color: var(--text);
+}
+html.taste #contact a[href^="mailto:"] { font-size: clamp(1.6rem, 3.5vw, 3rem); letter-spacing: -0.03em; }
+html.taste:not([data-theme="dark"]) #contact .taste-numeral { -webkit-text-stroke-color: rgb(var(--color-coral-300-rgb) / 0.35); }
+/* The Work heading sits in a 7-column cell; let it span the row so its
+   numeral lands on the right edge like the other two. */
+@media (min-width: 768px) {
+  html.taste #projects > .grid-12 > div:first-child { grid-column: 1 / -1; }
+}
+html.taste #contact .doodle-text { font-family: 'Caveat Swap', var(--font-family-hand); font-size: 1.9rem; color: var(--primary-600); }
+
+/* Phones: keep the character, lose the tilt that would crowd 390px. */
+@media (max-width: 767px) {
+  html.taste .taste-ribbon-run { font-size: 1.5rem; }
+  html.taste .taste-note-arrow { display: none; }
+  html.taste .taste-photo { transform: rotate(1.2deg); }
+}
