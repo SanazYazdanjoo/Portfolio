@@ -389,6 +389,8 @@ const en = {
   "project.card.readInProgress": "Read work in progress",
 
   // Project detail — figure viewer chrome
+  "project.media.playVideo": "Play video",
+  "project.media.pauseVideo": "Pause video",
   "project.media.close": "Close",
   "project.media.closeLabel": "Close enlarged figure",
   "project.media.pending": "Figure in preparation",

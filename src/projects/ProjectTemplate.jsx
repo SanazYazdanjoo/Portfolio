@@ -624,9 +624,9 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
               <div className="pt-10 border-t rule-t">
                 <Link
                   to="/projects"
-                  className="inline-flex items-center gap-2 text-2xs font-black uppercase
+                  className="inline-flex min-h-[24px] items-center gap-2 text-2xs font-black uppercase
                              text-text-meta hover:text-primary-600
-                             transition-colors duration-200 group"
+                             transition-colors duration-200 group focus-ring"
                 >
                   <HandArrow direction="back" className="w-3.5 h-3.5 transform group-hover:-translate-x-0.5 transition-transform" />
                   {t("project.footer.back")}

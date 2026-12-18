@@ -107,9 +107,9 @@ export default function Contact() {
             </p>
 
             <div className="border-t rule-t pt-6">
-              <h3 className="text-2xs font-extrabold uppercase text-primary-600 mb-3">
+              <h2 className="text-2xs font-extrabold uppercase text-primary-600 mb-3">
                 {t("contact.goodToSend")}
-              </h3>
+              </h2>
               <ul className="space-y-2">
                 {contact.collaborateOn.map((item, i) => (
                   <li key={i} className="text-sm text-text-meta leading-relaxed flex gap-2">
@@ -154,9 +154,9 @@ export default function Contact() {
 
           {/* RIGHT — the details */}
           <div className="border-t rule-t md:border-t-0 md:border-l md:rule-l pt-6 md:pt-0 md:pl-5">
-            <h3 className="text-2xs font-extrabold uppercase text-primary-600 mb-4">
+            <h2 className="text-2xs font-extrabold uppercase text-primary-600 mb-4">
               {t("contact.details")}
-            </h3>
+            </h2>
 
             <dl className="space-y-4 text-sm">
               <div>
@@ -180,9 +180,9 @@ export default function Contact() {
             </dl>
 
             <div className="border-t rule-t mt-6 pt-6">
-              <h3 className="text-2xs font-extrabold uppercase text-primary-600 mb-4">
+              <h2 className="text-2xs font-extrabold uppercase text-primary-600 mb-4">
                 {t("contact.languages")}
-              </h3>
+              </h2>
               <ul className="space-y-3">
                 {languages.map((lang, i) => (
                   <li key={i} className="flex justify-between items-baseline border-b rule-b pb-2">

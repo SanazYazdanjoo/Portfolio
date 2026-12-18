@@ -62,8 +62,8 @@ export function SidebarNav({
       {!collapsed && (
         <Link
           to="/projects"
-          className="flex items-center gap-2 text-2xs font-black uppercase
-                     text-dim hover:text-primary-600 transition-colors duration-200 mb-8 group"
+          className="flex min-h-[24px] items-center gap-2 text-2xs font-black uppercase
+                     text-dim hover:text-primary-600 transition-colors duration-200 mb-8 group focus-ring"
         >
           <HandArrow direction="back" className="w-3 h-3 transform group-hover:-translate-x-0.5 transition-transform" />
           {t("project.sidebar.allProjects")}

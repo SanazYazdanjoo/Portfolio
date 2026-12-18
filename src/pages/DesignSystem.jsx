@@ -25,7 +25,7 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { profileData as rawProfile } from "../data/profile";
 import { useLocalizedProfile } from "../hooks/useLocalizedProfile";
 import { useTranslation } from "../context/LanguageContext";
-import { EASE } from "../utils/motion";
+import { EASE, scrollBehavior } from "../utils/motion";
 
 // Motion presets (house rules: 0.45-0.7s, y 16-24px, stagger 0.1s)
 const fadeUp = {
@@ -137,7 +137,7 @@ function DSSection({ id, children }) {
 function DSNav({ sections, activeId }) {
   const { t } = useTranslation();
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   };
 
   return (
@@ -178,7 +178,7 @@ function DSNav({ sections, activeId }) {
 
 function MobilePillBar({ sections, activeId }) {
   const scrollToSection = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(id)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
   };
 
   return (

@@ -32,7 +32,14 @@ describe("language toggle", () => {
     const other = container.querySelector("button");
     // The default locale is English, so the button offers German — and says
     // so in German, which is the point: the reader who needs it can read it.
-    expect(other.getAttribute("aria-label")).toBe("Auf Deutsch wechseln");
+    expect(other.getAttribute("aria-label")).toContain("Auf Deutsch wechseln");
+    expect(other.getAttribute("lang")).toBe("de");
+  });
+
+  it("keeps the visible label at the start of the accessible name (WCAG 2.5.3)", () => {
+    const { container } = renderWithProviders(<LanguageToggle />);
+    const other = container.querySelector("button");
+    expect(other.getAttribute("aria-label").startsWith(other.textContent.trim())).toBe(true);
   });
 
   it("switches when the inactive language is clicked", () => {

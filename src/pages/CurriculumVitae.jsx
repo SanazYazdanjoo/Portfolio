@@ -10,6 +10,7 @@ import { useTranslation } from "../context/LanguageContext";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { HandArrow } from "../components/HandArrow";
 import { formatPeriod } from "../utils/formatPeriod";
+import { scrollBehavior } from "../utils/motion";
 
 
 // Which CV PDFs shipped (vite.config.js); absent under tooling without the
@@ -139,7 +140,7 @@ export default function CV() {
             </div>
           </aside>
 
-          <main
+          <div
             id="curriculum-vitae"
             className="min-w-0 py-10 md:py-14 lg:py-16 print:p-0"
           >
@@ -200,12 +201,12 @@ export default function CV() {
                     onClick={() =>
                       document
                         .getElementById(section.id)
-                        ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                        ?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })
                     }
                     className={`relative shrink-0 py-1.5 text-xs font-bold uppercase tracking-caps transition-colors ${
                       activeId === section.id
                         ? "text-primary"
-                        : "text-gray-400 hover:text-black"
+                        : "text-gray-600 hover:text-black"
                     }`}
                   >
                     {section.label}
@@ -375,7 +376,7 @@ export default function CV() {
                 </section>
               )}
             </div>
-          </main>
+          </div>
         </div>
       </div>
     </div>
@@ -489,11 +490,11 @@ export function CVSidebarNav({ sections, activeId }) {
                 onClick={() =>
                   document
                     .getElementById(section.id)
-                    ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    ?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })
                 }
                 aria-current={active ? "true" : undefined}
                 className={`group relative flex w-full items-baseline gap-3 py-2 pl-4 text-left transition-colors ${
-                  active ? "text-primary" : "text-gray-400 hover:text-black"
+                  active ? "text-primary" : "text-gray-600 hover:text-black"
                 }`}
               >
                 {active && (
@@ -502,7 +503,7 @@ export function CVSidebarNav({ sections, activeId }) {
                     className="absolute bottom-1 left-0 top-1 w-[5px] bg-primary rule-stroke-v"
                   />
                 )}
-                <span className="font-mono text-2xs tracking-[0.14em] text-gray-300 group-hover:text-gray-400">
+                <span className="font-mono text-2xs tracking-[0.14em] text-gray-500 group-hover:text-gray-600">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="text-xs font-bold uppercase tracking-caps">

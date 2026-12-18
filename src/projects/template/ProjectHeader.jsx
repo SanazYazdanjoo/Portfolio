@@ -203,19 +203,24 @@ export function ProjectHeader({ meta, tags }) {
                     type="button"
                     onClick={() => setAllTagsShown((shown) => !shown)}
                     aria-expanded={allTagsShown}
-                    aria-label={
-                      allTagsShown
-                        ? t("project.meta.fewerSkills")
-                        : t("project.meta.showAllSkills").replace("{n}", tags.length)
-                    }
                     className={`${capAllWidths ? "" : "sm:hidden "}no-print inline-flex items-center rounded-full border-[1.5px]
  rule-pill [--rule-line-color:var(--text-meta)] bg-transparent px-3 py-1 text-xs
  font-semibold tracking-wide text-text-meta transition-colors
  duration-200 ease-smooth hover:[--rule-line-color:var(--primary-600)] hover:text-primary-600 focus-ring`}
                   >
-                    {allTagsShown
-                      ? t("project.meta.fewerSkills")
-                      : `+${hiddenTagCount} ${t("project.meta.moreSkills")}`}
+                    {/* Visible text stays first in the accessible name
+                        (WCAG 2.5.3 Label in Name); the full count is added
+                        for screen readers only. */}
+                    {allTagsShown ? (
+                      t("project.meta.fewerSkills")
+                    ) : (
+                      <>
+                        {`+${hiddenTagCount} ${t("project.meta.moreSkills")}`}
+                        <span className="sr-only">
+                          {` (${t("project.meta.showAllSkills").replace("{n}", tags.length)})`}
+                        </span>
+                      </>
+                    )}
                   </button>
                 )}
               </dd>
