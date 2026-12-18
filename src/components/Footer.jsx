@@ -11,6 +11,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "../context/LanguageContext";
 import { REPO_URL } from "../data/site";
 import { HandArrow } from "./HandArrow";
+import { NewTabHint } from "./NewTabHint";
 
 const LEGAL_LINK = "hover:text-primary-600 transition-colors duration-200";
 
@@ -34,6 +35,7 @@ export function Footer() {
               className="inline-flex items-center gap-s6 text-primary-600 rule-underline hover:opacity-80 transition-opacity duration-200 focus-ring"
             >
               {t("footer.viewSource")} <HandArrow direction="up-right" />
+              <NewTabHint />
             </a>
           </span>
 

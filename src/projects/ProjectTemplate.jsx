@@ -83,6 +83,7 @@ import { useScrollProgress } from "./template/useScrollProgress";
 import { useSessionState } from "./template/useSessionState";
 import "../styles/case-study.css";
 import { AtAGlance, CalmProse, Disclosure } from "./template/Calm";
+import { NewTabHint } from "../components/NewTabHint";
 
 export default function ProjectTemplate({ meta: rawMeta, children }) {
   const { t } = useTranslation();
@@ -430,6 +431,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                       >
                         {t("project.designSystem.figmaLink")}
                         <HandArrow direction="up-right" className="w-3.5 h-3.5" />
+                        <NewTabHint />
                       </a>
                     )}
                   </Prose>

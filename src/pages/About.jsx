@@ -17,6 +17,7 @@ import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { EASE } from "../utils/motion";
 import { EARLY_VIEWPORT, SETTLED } from "../utils/reveal";
 import { formatPeriod } from "../utils/formatPeriod";
+import { NewTabHint } from "../components/NewTabHint";
 
 // Visible by default: a settle, never a fade from 0 (see utils/reveal.js).
 const fadeUp = {
@@ -221,6 +222,7 @@ export default function About() {
                       className="mt-2 inline-block text-2xs font-bold uppercase tracking-caps text-primary-600 hover:text-primary-500"
                     >
                       {t("about.testimonials.source")}
+                      <NewTabHint />
                     </a>
                   )}
                 </motion.blockquote>

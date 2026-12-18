@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { HandArrow } from "../../components/HandArrow";
+import { NewTabHint } from "../../components/NewTabHint";
 
 const isInternalPath = (url) => /^\/(?!\/)/.test(url);
 
@@ -31,6 +32,7 @@ export function PrototypeLink({ href, label }) {
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
       {label}
       {icon}
+      <NewTabHint />
     </a>
   );
 }

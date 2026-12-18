@@ -41,7 +41,7 @@ export default function CV() {
   } = profileData;
 
   useDocumentMeta({
-    title: `${role} — ${name}`,
+    title: `${t("cv.heading")} — ${name}`,
     description: bio || profileSummary,
   });
 
@@ -105,7 +105,7 @@ export default function CV() {
                   />
                 )}
 
-                <h1 className="mt-5 font-display text-2xl font-black leading-tight text-black lg:text-[1.7rem]">
+                <h1 className="mt-5 break-words font-display text-2xl font-black leading-tight text-black lg:text-[1.7rem]">
                   {name}
                 </h1>
                 <p className="mt-2 text-sm font-bold text-primary lg:text-base">

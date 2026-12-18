@@ -47,6 +47,7 @@ const en = {
   "home.about.coreExpertise": "Core expertise",
 
   "about.howIWorkAlt": "Hand-drawn Double Diamond diagram of how I work, in four steps: 01 Discover, understand people and context; 02 Define, turn findings into direction; 03 Develop, design usable solutions; 04 Deliver, build, test and improve. A tangled line in the first diamond straightens out through the second.",
+  "common.opensInNewTab": "(opens in a new tab)",
   "common.portraitAlt": "Portrait of {name}",
   "about.howIGotHere": "How I Got Here",
   "about.theBridge": "The Bridge",

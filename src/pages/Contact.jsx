@@ -14,6 +14,7 @@ import { StatusDot } from "../components/StatusDot";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { EASE } from "../utils/motion";
 import { HandMail } from "../components/HandIcons";
+import { NewTabHint } from "../components/NewTabHint";
 
 // The shared treatment (see .focus-ring in theme.css); kept as a local
 // alias only because these six call sites read better with it interpolated.
@@ -138,6 +139,7 @@ export default function Contact() {
                             transition-colors hover:[--rule-fill-color:var(--blush-weak)] ${focusRing}`}
               >
                 LinkedIn
+                <NewTabHint />
               </a>
               <a
                 href={contact.github}
@@ -148,6 +150,7 @@ export default function Contact() {
                             transition-colors hover:[--rule-fill-color:var(--blush-weak)] ${focusRing}`}
               >
                 GitHub
+                <NewTabHint />
               </a>
             </div>
           </div>

@@ -8,6 +8,7 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "../context/LanguageContext";
 import { useCornerOccupied } from "../hooks/useCornerOccupied";
 import { HandClose, HandSend, HandSpark } from "./HandIcons";
+import { NewTabHint } from "./NewTabHint";
 
 // Turns sent per request; older history is context the answers don't need.
 const HISTORY_LIMIT = 12;
@@ -36,6 +37,7 @@ function renderInline(text, keyBase) {
         ) : (
           <a key={key} href={href} target="_blank" rel="noopener noreferrer" className="underline decoration-primary-600/60 underline-offset-2 hover:text-primary-600">
             {label}
+            <NewTabHint />
           </a>
         )
       );
@@ -261,8 +263,11 @@ export function AskPortfolio() {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={t("chat.placeholder")}
+                // A placeholder is not a label: it disappears on typing and
+                // is not reliably announced (WCAG 3.3.2 / 4.1.2).
+                aria-label={t("chat.placeholder")}
                 maxLength={1000}
-                className="flex-1 min-w-0 bg-transparent text-small px-s8 py-s6 focus:outline-none placeholder:text-dim/60"
+                className="flex-1 min-w-0 bg-transparent text-small px-s8 py-s6 focus-ring-inset placeholder:text-dim"
               />
               <button
                 type="submit"

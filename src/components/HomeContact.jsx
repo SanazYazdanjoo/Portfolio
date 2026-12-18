@@ -6,6 +6,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../context/LanguageContext";
 import { HandArrow } from "./HandArrow";
+import { NewTabHint } from "./NewTabHint";
 
 const LINK =
   "inline-flex items-center gap-s6 text-body font-medium text-text border-b rule-b pb-s2 " +
@@ -35,11 +36,13 @@ export function HomeContact({ data }) {
         {contact.linkedin && (
           <a href={contact.linkedin} target="_blank" rel="noopener noreferrer" className={LINK}>
             LinkedIn <HandArrow direction="up-right" />
+            <NewTabHint />
           </a>
         )}
         {contact.github && (
           <a href={contact.github} target="_blank" rel="noopener noreferrer" className={LINK}>
             GitHub <HandArrow direction="up-right" />
+            <NewTabHint />
           </a>
         )}
         <Link to="/cv" className={LINK}>{t("nav.cv")} <HandArrow direction="up-right" /></Link>
