@@ -203,6 +203,57 @@ export const projectData = {
     },
   ],
 
+  // Hiring-manager headings in place of the thesis-style defaults (carried
+  // over from PR #12, whose content no longer matches the verified facts).
+  // Headings only: every claim stays in the section bodies below.
+  sectionTitles: {
+    about: {
+      label: { en: "Research question", de: "Forschungsfrage" },
+      kicker: { en: "The Question", de: "Die Frage" },
+      heading: { en: "The question I set out to answer", de: "Die Frage, die ich beantworten wollte" },
+    },
+    process: {
+      label: { en: "Approach", de: "Vorgehen" },
+      kicker: { en: "From Interviews to Experiment", de: "Von Interviews zum Experiment" },
+      heading: { en: "How I approached it", de: "Wie ich vorgegangen bin" },
+    },
+    challenge: {
+      label: { en: "Problem", de: "Problem" },
+      kicker: { en: "The Problem Space", de: "Der Problemraum" },
+      heading: { en: "The interaction problem", de: "Das Interaktionsproblem" },
+    },
+    solution: {
+      label: { en: "What I studied", de: "Was ich untersucht habe" },
+      kicker: { en: "Two Techniques, One Baseline", de: "Zwei Techniken, eine Baseline" },
+      heading: { en: "What I compared", de: "Was ich verglichen habe" },
+    },
+    methodology: {
+      label: { en: "Evaluation", de: "Evaluation" },
+      kicker: { en: "How I Studied It", de: "Wie ich es untersucht habe" },
+      heading: { en: "How I evaluated it", de: "Wie ich es evaluiert habe" },
+    },
+    results: {
+      label: { en: "Findings", de: "Ergebnisse" },
+      kicker: { en: "What the Data Showed", de: "Was die Daten zeigten" },
+      heading: { en: "What I found", de: "Was ich herausgefunden habe" },
+    },
+    limitations: {
+      label: { en: "Limits & next steps", de: "Grenzen & nächste Schritte" },
+      kicker: { en: "What This Does Not Show", de: "Was dies nicht zeigt" },
+      heading: { en: "Limits, and what I'd test next", de: "Grenzen und was ich als Nächstes testen würde" },
+    },
+    implications: {
+      label: { en: "Design implications", de: "Design-Implikationen" },
+      kicker: { en: "So What", de: "Was folgt daraus" },
+      heading: { en: "What this means for interface design", de: "Was das für Interface-Design bedeutet" },
+    },
+    conclusion: {
+      label: { en: "Takeaways", de: "Kernaussagen" },
+      kicker: { en: "Closing Reflection", de: "Abschließende Reflexion" },
+      heading: { en: "Three takeaways", de: "Drei Kernaussagen" },
+    },
+  },
+
   about: {
     en: "A Master's thesis asking whether eye gaze can make pointing across two screens faster without costing users predictability and cursor control. I adapted an existing eye-tracking experiment platform for the study and compared two gaze-assisted techniques — MAGIC Pointing and Ninja Cursors — against a plain mouse with 30 participants.",
     de: "Eine Masterarbeit zur Frage, ob Blicksteuerung das Zeigen über zwei Bildschirme hinweg beschleunigen kann, ohne Vorhersagbarkeit und Kontrolle über den Cursor zu kosten. Ich habe eine bestehende Eyetracking-Experimentalplattform für die Studie angepasst und zwei blickgestützte Techniken — MAGIC Pointing und Ninja Cursors — mit 30 Teilnehmenden gegen eine gewöhnliche Maus verglichen.",

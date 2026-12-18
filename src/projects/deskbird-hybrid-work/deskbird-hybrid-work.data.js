@@ -470,6 +470,53 @@ export const projectData = {
     ],
   },
 
+  // Hiring-manager headings in place of the generic defaults (carried over
+  // from PR #12). Headings only: every claim stays in the section bodies.
+  // "5 → 3 → 1" is the conceptLineage above: five directions, three to the
+  // client, one chosen.
+  sectionTitles: {
+    about: {
+      label: { en: "Summary", de: "Kurzüberblick" },
+      kicker: { en: "Industry UX Research", de: "Industrie-UX-Research" },
+      heading: { en: "From an open social brief to a selected product concept", de: "Von einem offenen Social-Briefing zu einem ausgewählten Produktkonzept" },
+    },
+    process: {
+      label: { en: "Evidence journey", de: "Evidenzweg" },
+      kicker: { en: "Research → Requirements → Concept", de: "Research → Anforderungen → Konzept" },
+      heading: { en: "How the evidence shaped the product direction", de: "Wie die Evidenz die Produktrichtung prägte" },
+    },
+    challenge: {
+      label: { en: "Problem", de: "Problem" },
+      kicker: { en: "The Problem Space", de: "Der Problemraum" },
+      heading: { en: "Why hybrid teams were losing everyday contact", de: "Warum hybride Teams den alltäglichen Kontakt verloren" },
+    },
+    solution: {
+      label: { en: "Concept", de: "Konzept" },
+      kicker: { en: "What We Designed", de: "Was wir gestaltet haben" },
+      heading: { en: "Interest-Based Communities", de: "Interest-Based Communities" },
+    },
+    concepts: {
+      label: { en: "Concept decision", de: "Konzeptentscheidung" },
+      kicker: { en: "5 Directions → 3 Proposals → 1 Chosen", de: "5 Richtungen → 3 Vorschläge → 1 ausgewählt" },
+      heading: { en: "How five directions became one chosen concept", de: "Wie aus fünf Richtungen ein ausgewähltes Konzept wurde" },
+    },
+    methodology: {
+      label: { en: "Research design", de: "Research-Design" },
+      kicker: { en: "Triangulation", de: "Triangulation" },
+      heading: { en: "How we balanced breadth, observation and client constraints", de: "Wie wir Breite, Beobachtung und Kundenanforderungen ausbalancierten" },
+    },
+    results: {
+      label: { en: "Findings & outcome", de: "Erkenntnisse & Ergebnis" },
+      kicker: { en: "What the Data Showed", de: "Was die Daten zeigten" },
+      heading: { en: "What we found, and what it led to", de: "Was wir herausfanden und wozu es führte" },
+    },
+    limitations: {
+      label: { en: "Evidence boundaries", de: "Evidenzgrenzen" },
+      kicker: { en: "What This Does Not Show", de: "Was dies nicht zeigt" },
+      heading: { en: "What this project can and cannot claim", de: "Was dieses Projekt belegen kann und was nicht" },
+    },
+  },
+
   about: {
     en: "An industry UX research project with deskbird and Bauhaus-Universität Weimar on why hybrid teams lose their everyday social connection. In a team of six we ran the full user-centred design process — stakeholder interviews, a 57-person survey, and six contextual inquiries — to establish how a social feature should work before it reached the roadmap. The outcome is 'Interest-Based Communities', my concept, selected by deskbird's stakeholders and delivered as a research-backed high-fidelity prototype.",
     de: "Ein Industrie-UX-Research-Projekt mit deskbird und der Bauhaus-Universität Weimar zur Frage, warum hybride Teams ihre alltägliche soziale Verbindung verlieren. In einem sechsköpfigen Team haben wir den vollständigen User-Centered-Design-Prozess durchlaufen — Stakeholder-Interviews, eine Umfrage mit 57 Teilnehmenden und sechs Contextual Inquiries —, um vor der Roadmap-Aufnahme zu klären, wie ein Social Feature funktionieren sollte. Das Ergebnis sind „Interest-Based Communities“ — mein Konzept, von den deskbird-Stakeholdern ausgewählt und als forschungsbasierter High-Fidelity-Prototyp übergeben.",

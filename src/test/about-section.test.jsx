@@ -10,10 +10,12 @@ import { fullProjects as projects } from "./fullProjects";
 import { projectData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
 import { proseText } from "./proseText";
 
+const aboutHeading = projectData.sectionTitles?.about?.heading?.en ?? "About the Project";
+
 describe("About section", () => {
-  it("renders the About heading and the project's about copy", () => {
+  it("renders the project's About heading and about copy", () => {
     renderWithProviders(<ProjectTemplate meta={projectData} />);
-    expect(screen.getByText("About the Project")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: aboutHeading, level: 2 })).toBeInTheDocument();
     expect(screen.getByText(proseText(projectData.about.en))).toBeInTheDocument();
   });
 

@@ -14,7 +14,9 @@
 import { describe, it, expect } from "vitest";
 import ProjectTemplate from "../projects/ProjectTemplate";
 import { projectData as siteData } from "../projects/designing-this-site/designing-this-site.data";
-import { projectData as gazeData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
+// A project with none of the opt-in fields (no wireframe, design system or
+// heading overrides) — the control for "the exception does not leak".
+import { projectData as plainData } from "../projects/embraceme-soft-robotics/embraceme-soft-robotics.data";
 import { renderWithProviders, screen } from "./renderWithProviders";
 import { proseText } from "./proseText";
 
@@ -92,11 +94,11 @@ describe("designing-this-site — the exception's own section list", () => {
 
 describe("designing-this-site — the exception does not leak", () => {
   it("a project without the opt-in fields keeps its standard sections and titles", () => {
-    expect(gazeData.wireframe).toBeUndefined();
-    expect(gazeData.designSystem).toBeUndefined();
-    expect(gazeData.sectionTitles).toBeUndefined();
+    expect(plainData.wireframe).toBeUndefined();
+    expect(plainData.designSystem).toBeUndefined();
+    expect(plainData.sectionTitles).toBeUndefined();
 
-    const { container } = renderWithProviders(<ProjectTemplate meta={gazeData} />);
+    const { container } = renderWithProviders(<ProjectTemplate meta={plainData} />);
     for (const id of ["challenge", "solution", "methodology", "results"]) {
       expect(
         container.querySelector(`section#${id}`),
@@ -106,7 +108,7 @@ describe("designing-this-site — the exception does not leak", () => {
     expect(container.querySelector("section#wireframe")).toBeNull();
     expect(container.querySelector("section#designSystem")).toBeNull();
     // The Figma Make link is data-gated on designSystemUrl the same way.
-    expect(gazeData.designSystemUrl).toBeUndefined();
+    expect(plainData.designSystemUrl).toBeUndefined();
     expect(container.querySelector('a[href*="figma.com/make"]')).toBeNull();
     expect(screen.getByText("Key Findings & Outcome")).toBeInTheDocument();
     // Methods/Tech Stack stay in Methodology when methodology exists.
