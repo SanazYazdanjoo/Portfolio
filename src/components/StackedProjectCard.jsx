@@ -113,7 +113,8 @@ export function StackedProjectCard({ project, index }) {
               ) : (
                 <img
                   src={artefact}
-                  alt=""
+                  /* Real project artefact: described, unlike the illustration. */
+                  alt={project.cardImageAlt || ""}
                   loading="lazy"
                   decoding="async"
                   onError={() => setArtefactAvailable(false)}
@@ -124,7 +125,8 @@ export function StackedProjectCard({ project, index }) {
               {canPreviewArtefact && (
                 <img
                   src={artefact}
-                  alt=""
+                  /* Real project artefact: described, unlike the illustration. */
+                  alt={project.cardImageAlt || ""}
                   loading="lazy"
                   decoding="async"
                   onError={() => setArtefactAvailable(false)}

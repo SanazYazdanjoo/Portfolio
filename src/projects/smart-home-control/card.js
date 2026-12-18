@@ -39,6 +39,12 @@ export default {
     de: "Zwei Think-Aloud-Sitzungen machten wörtliche Zitate zu vier dokumentierten Designänderungen – jede als Vorher-Nachher-Paar belegt.",
   },
   cardImage: cardSelectedHome,
+  // Alt text for the real artefact the homepage card reveals on hover/focus.
+  // The illustration beside it stays decorative (alt="").
+  cardImageAlt: {
+    en: 'Hand-drawn paper prototype of a home card: the title "Josh\'s Home", a settings icon, and stacked member avatars with a "+2" badge',
+    de: "Handgezeichneter Papierprototyp einer Zuhause-Karte: der Titel „Josh's Home“, ein Einstellungssymbol und übereinanderliegende Mitglieder-Avatare mit einem „+2“-Badge",
+  },
   thumbnail: thumbnailImg,
   thumbnailWebp,
   tags: ["Questionnaire Study", "Think-Aloud Testing", "Paper Prototyping", "Qualitative Coding", "Thematic Analysis", "Information Architecture", "User Flow Mapping", "Iterative Design", "Accessibility", "Smart Home", "Google Forms"],

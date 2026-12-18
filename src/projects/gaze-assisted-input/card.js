@@ -51,6 +51,12 @@ export default {
     { value: "60%", label: { en: "preferred the gaze technique", de: "bevorzugten die Blick-Technik" } },
   ],
   cardImage: cardLargeTargetPanel,
+  // Alt text for the real artefact the homepage card reveals on hover/focus.
+  // The illustration beside it stays decorative (alt="").
+  cardImageAlt: {
+    en: 'Line chart from the study, large targets: mean movement time in milliseconds for the three input methods across six target distances from 875 to 3226 px. One method stays highest, rising from about 1,600 to about 2,050 ms; the other two stay between about 900 and 1,500 ms',
+    de: 'Liniendiagramm aus der Studie, große Ziele: mittlere Bewegungszeit in Millisekunden für die drei Eingabemethoden über sechs Zieldistanzen von 875 bis 3226 px. Eine Methode liegt durchgehend am höchsten und steigt von etwa 1.600 auf etwa 2.050 ms; die beiden anderen bleiben zwischen etwa 900 und 1.500 ms',
+  },
   thumbnail: thumbnailImg,
   thumbnailWebp,
   tags: ["Python", "Eye-Tracking", "Mixed-Methods Research", "Experimental Design", "Semi-Structured Interviews", "Thematic Analysis", "Quantitative UX Research", "Statistical Analysis (R)", "SUS Evaluation", "Figma"],

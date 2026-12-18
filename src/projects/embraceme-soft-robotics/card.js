@@ -41,6 +41,12 @@ export default {
     de: "Die Umarmung begeisterte — doch ohne Signifier konnte niemand sie unaufgefordert beginnen; die Interaktion scheiterte, nicht die Hardware.",
   },
   cardImage: cardFinalBuild,
+  // Alt text for the real artefact the homepage card reveals on hover/focus.
+  // The illustration beside it stays decorative (alt="").
+  cardImageAlt: {
+    en: 'Photo of the final EmbraceMe build: a soft, pale pink fleece torso with long padded arms on a stand, with an orange heart on its chest',
+    de: 'Foto des fertigen EmbraceMe-Prototyps: ein weicher, hellrosa Fleece-Torso mit langen gepolsterten Armen auf einem Ständer, mit einem orangefarbenen Herz auf der Brust',
+  },
   thumbnail: thumbnailImg,
   thumbnailWebp,
   tags: ["Soft Robotics", "Human-Robot Interaction", "Shape-Changing Interfaces", "Literature Review", "Competitive Analysis", "Physical Prototyping", "Material Testing", "Arduino", "Sensor Integration", "Interaction Design", "Data Physicalization", "Exhibition Research"],

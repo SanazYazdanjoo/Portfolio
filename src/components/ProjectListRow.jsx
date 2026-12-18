@@ -86,7 +86,10 @@ export function ProjectListRow({ project, index }) {
             <ProjectPicture
               src={image}
               webpSrc={project.cardImage ? undefined : project.thumbnailWebp}
-              alt={project.title}
+              /* Empty on purpose: the image sits inside the card's link, whose
+               visible title already names it. alt={title} made screen readers
+               read the title twice (WCAG technique H2). */
+            alt=""
               onError={() => setImgError(true)}
               className="relative w-full h-full object-cover transition-transform duration-200 ease-smooth group-hover:scale-[1.04]"
             />

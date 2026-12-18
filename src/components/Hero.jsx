@@ -8,8 +8,10 @@ import { Link } from "react-router-dom";
 import { HandArrow } from "./HandArrow";
 import { InkCtaButton } from "./Button";
 import { InkHeadline } from "./InkHeadline";
+import { useTranslation } from "../context/LanguageContext";
 
 export function Hero({ data }) {
+  const { t } = useTranslation();
   const narrative = data.heroNarrative || {};
   const workflow = narrative.workflow || "";
   const workflowSteps = workflow
@@ -94,7 +96,7 @@ export function Hero({ data }) {
           <div className="w-full h-full overflow-hidden">
             <img
               src={data.heroImage || data.aboutImage}
-              alt={data.name}
+              alt={t("common.portraitAlt").replace("{name}", data.name)}
               fetchPriority="high"
               decoding="async"
               className="w-full h-full object-cover object-top

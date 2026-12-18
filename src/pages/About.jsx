@@ -105,7 +105,7 @@ export default function About() {
               <div className="photo-frame rule-frame-in -rotate-1 transition-transform duration-500 hover:rotate-0">
                 <img
                   src={profileData.aboutImage}
-                  alt={profileData.name}
+                  alt={t("common.portraitAlt").replace("{name}", profileData.name)}
                   className="h-auto w-full object-cover"
                   style={{ aspectRatio: "4/5" }}
                 />
@@ -144,7 +144,7 @@ export default function About() {
           >
             <img
               src="/assets/How-I-Work.jpg"
-              alt="Double Diamond workflow: Discover — understand people and context; Define — turn findings into direction; Develop — design usable solutions; Deliver — build, test, and improve."
+              alt={t("about.howIWorkAlt")}
               className="mx-auto block h-auto w-auto max-w-full"
               loading="lazy"
               decoding="async"
