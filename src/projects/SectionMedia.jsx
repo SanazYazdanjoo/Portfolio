@@ -263,6 +263,59 @@ const CALM_CROP = {
   maskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
 };
 
+// A muted demo loop with a visible pause control.
+//
+// WCAG 2.2.2 (Pause, Stop, Hide): anything that moves on its own for longer
+// than five seconds, next to other content, needs a way to stop it. Under
+// prefers-reduced-motion the grid already shows the poster instead of the
+// video; this button covers everyone else — someone reading the prose next
+// to the loop who finds it distracting. Muted, so 1.4.2 Audio Control does
+// not apply.
+function LoopingVideo({ figure: f }) {
+  const { t } = useTranslation();
+  const videoRef = useRef(null);
+  // The label follows the element's own play/pause events, not the click:
+  // autoplay can be refused by the browser (data saver, a codec it lacks),
+  // and the button must never offer "Pause" on a video that is not moving.
+  const [paused, setPaused] = useState(true);
+
+  const toggle = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) v.play()?.catch?.(() => {});
+    else v.pause();
+  };
+
+  return (
+    <div className="relative">
+      <video
+        ref={videoRef}
+        src={f.src}
+        poster={f.poster}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        onPlay={() => setPaused(false)}
+        onPause={() => setPaused(true)}
+        aria-label={f.alt}
+        className={`w-full h-auto block print:hidden ${f.className || ""}`}
+      />
+      <button
+        type="button"
+        onClick={toggle}
+        className="no-print absolute bottom-2 right-2 inline-flex min-h-[32px] min-w-[32px] items-center justify-center gap-1.5
+                   rounded-full bg-bg/90 px-3 py-1 font-mono text-2xs uppercase text-text
+                   border rule-frame [--rule-line-color:var(--text-meta)] hover:text-primary-600 focus-ring"
+      >
+        <span aria-hidden="true">{paused ? "\u25B6" : "\u275A\u275A"}</span>
+        {paused ? t("project.media.playVideo") : t("project.media.pauseVideo")}
+      </button>
+    </div>
+  );
+}
+
 function SectionMediaGrid({ items }) {
   const { t } = useTranslation();
   const prefersReducedMotion = useReducedMotion();
@@ -316,17 +369,7 @@ function SectionMediaGrid({ items }) {
           ) : isEmbed ? (
             <ClickToLoadEmbed figure={f} prefersReducedMotion={prefersReducedMotion} />
           ) : isVideo && !prefersReducedMotion ? (
-            <video
-              src={f.src}
-              poster={f.poster}
-              autoPlay
-              loop
-              muted
-              playsInline
-              preload="metadata"
-              aria-label={f.alt}
-              className={`w-full h-auto block print:hidden ${f.className || ""}`}
-            />
+            <LoopingVideo figure={f} />
           ) : (
             <img
               src={isVideo ? f.poster : f.src}
@@ -353,9 +396,9 @@ function SectionMediaGrid({ items }) {
                     </p>
                   )}
                   {f.title && (
-                    <h4 className="m-0 mb-2 font-display text-lg md:text-xl font-extrabold tracking-tight text-text">
+                    <h3 className="m-0 mb-2 font-display text-lg md:text-xl font-extrabold tracking-tight text-text">
                       {f.title}
-                    </h4>
+                    </h3>
                   )}
                   {f.description && (
                     <p className="m-0 text-sm md:text-base leading-relaxed text-text-meta">

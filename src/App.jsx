@@ -13,6 +13,7 @@ import React, { useRef, useEffect, useState, Suspense, lazy } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
+import { scrollBehavior } from "./utils/motion";
 // The two shell overlays are ornament and assistant, not content: neither
 // is needed for first paint, and on a throttled phone their mount work sat
 // inside the load's long tasks (Lighthouse mobile, Sept 2026: TBT ~1 s).
@@ -74,7 +75,7 @@ export default function App() {
       const tryScroll = () => {
         const target = document.getElementById(location.hash.slice(1));
         if (target) {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ behavior: scrollBehavior(), block: "start" });
         } else if (attempts++ < 10) {
           requestAnimationFrame(tryScroll);
         }

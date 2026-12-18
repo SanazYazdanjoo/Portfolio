@@ -44,7 +44,11 @@ export function LanguageToggle({ className = "" }) {
             key={code}
             type="button"
             onClick={() => setLang(code)}
-            aria-label={switchLabel}
+            // Label in Name (WCAG 2.5.3): the accessible name starts with the
+            // visible "DE"/"EN", so a voice-control user can say "click DE".
+            // lang marks the label as written in the language it switches to.
+            aria-label={`${code.toUpperCase()} – ${switchLabel}`}
+            lang={code}
             title={switchLabel}
             className="text-text cursor-pointer hover:text-primary-600
                        transition-colors duration-200 focus-ring"

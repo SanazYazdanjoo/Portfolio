@@ -74,10 +74,10 @@ function CareerArcFull({ steps }) {
           <h3 className={`font-display font-bold text-h3 leading-tight mb-s4 ${step.highlight ? "text-white" : "text-text"}`}>
             {step.label}
           </h3>
-          <p className={`type-label mb-s16 ${step.highlight ? "text-white/60" : "text-secondary-600"}`}>
+          <p className={`type-label mb-s16 ${step.highlight ? "text-white" : "text-secondary-600"}`}>
             {step.years}
           </p>
-          <p className={`text-small mb-s24 ${step.highlight ? "text-white/85" : "text-text-meta"}`}>
+          <p className={`text-small mb-s24 ${step.highlight ? "text-white" : "text-text-meta"}`}>
             {step.summary}
           </p>
 

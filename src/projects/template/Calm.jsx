@@ -22,7 +22,7 @@ export function Disclosure({ label, openLabel, children, className = "" }) {
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="no-print inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-sm font-bold text-primary-600 hover:text-primary-500 transition-colors focus-ring"
+        className="no-print inline-flex min-h-[24px] items-center gap-1.5 border-0 bg-transparent p-0 text-sm font-bold text-primary-600 hover:text-primary-500 transition-colors focus-ring"
       >
         {open ? openLabel || label : label}
         <Chevron isOpen={open} className="w-3.5 h-3.5" />
@@ -77,7 +77,7 @@ export function CalmProse({ text, quote, children }) {
             aria-expanded={open}
             aria-controls={restId}
             onClick={() => setOpen((v) => !v)}
-            className="no-print mt-4 inline-flex items-center gap-1.5 border-0 bg-transparent p-0 text-sm font-bold text-primary-600 hover:text-primary-500 transition-colors focus-ring"
+            className="no-print mt-4 inline-flex min-h-[24px] items-center gap-1.5 border-0 bg-transparent p-0 text-sm font-bold text-primary-600 hover:text-primary-500 transition-colors focus-ring"
           >
             {open ? t("common.readLess") : t("common.readMore")}
             <Chevron isOpen={open} className="w-3.5 h-3.5" />

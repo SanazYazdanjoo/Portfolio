@@ -325,11 +325,11 @@
   margin-top: 0.9rem;
 }
 
-.cs-page [data-section-media] figure h4 {
+.cs-page [data-section-media] figure h3 {
   text-align: center;
 }
 
-.cs-page [data-section-media] figure h4 + p {
+.cs-page [data-section-media] figure h3 + p {
   max-width: 62ch;
   margin-inline: auto;
   text-align: center;
@@ -394,8 +394,8 @@
 }
 
 /* Inside a split chapter, figure titles read left-aligned with the text. */
-.cs-page [data-section-media] figure h4,
-.cs-page [data-section-media] figure h4 + p,
+.cs-page [data-section-media] figure h3,
+.cs-page [data-section-media] figure h3 + p,
 .cs-page [data-section-media] figcaption {
   text-align: left;
   margin-inline: 0;

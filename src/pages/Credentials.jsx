@@ -299,9 +299,9 @@ function CertificateCard({ cert, index, onOpenFile }) {
 
       <div className="rule-t flex flex-1 flex-col gap-2 p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-base font-extrabold leading-snug text-text">
+          <h2 className="font-display text-base font-extrabold leading-snug text-text">
             {cert.title}
-          </h3>
+          </h2>
           {typeLabel && (
             <span className="shrink-0">
               <Badge tone="accent">{typeLabel}</Badge>

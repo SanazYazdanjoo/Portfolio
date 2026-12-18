@@ -16,3 +16,12 @@
 // <MotionConfig reducedMotion="user"> from components/MotionRoot.jsx for the
 // pages that still use framer-motion.
 export const EASE = [0.22, 0.61, 0.36, 1];
+
+// scrollIntoView({ behavior: "smooth" }) is JavaScript, so the CSS
+// reduced-motion block cannot reach it. Every programmatic scroll asks here
+// instead: smooth by default, an instant jump for people who asked the OS for
+// less motion (WCAG 2.3.3 Animation from Interactions).
+export function scrollBehavior() {
+  if (typeof window === "undefined" || !window.matchMedia) return "smooth";
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
