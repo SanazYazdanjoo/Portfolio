@@ -43,6 +43,9 @@ const de = {
   "home.about.kicker": "01 — Wer ich bin",
   "home.about.coreExpertise": "Kernkompetenzen",
 
+  "about.howIWorkAlt": "Handgezeichnetes Double-Diamond-Diagramm meiner Arbeitsweise in vier Schritten: 01 Discover, Menschen und Kontext verstehen; 02 Define, Erkenntnisse in eine Richtung übersetzen; 03 Develop, nutzbare Lösungen gestalten; 04 Deliver, bauen, testen und verbessern. Eine verknotete Linie im ersten Diamanten wird im zweiten gerade.",
+  "common.opensInNewTab": "(öffnet in neuem Tab)",
+  "common.portraitAlt": "Porträt von {name}",
   "about.howIGotHere": "Wie ich hierher gelangt bin",
   "about.theBridge": "Die Brücke",
   "about.theBridgeDesc": "Vom Software-Engineering über QA zur UX-Forschung — jede Phase trug ihr Werkzeug in die nächste.",

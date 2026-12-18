@@ -24,6 +24,7 @@ import { EASE } from "../utils/motion";
 import { EmptyState } from "../components/EmptyState";
 import { HandDownload } from "../components/HandIcons";
 import { HandArrow } from "../components/HandArrow";
+import { NewTabHint } from "../components/NewTabHint";
 
 const TOPIC_PARAM = "topic";
 
@@ -270,7 +271,7 @@ function CertificateCard({ cert, index, onOpenFile }) {
         href={cert.verifyUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${t("credentials.verify")}: ${cert.title}`}
+        aria-label={`${t("credentials.verify")}: ${cert.title} ${t("common.opensInNewTab")}`}
         className={`group ${thumbWrapClasses}`}
       >
         {thumbInner}
@@ -336,6 +337,7 @@ function CertificateCard({ cert, index, onOpenFile }) {
  text-primary-600 hover:text-primary-500 focus-ring"
           >
             {t("credentials.verify")} <HandArrow direction="up-right" />
+            <NewTabHint />
           </a>
         )}
       </div>

@@ -41,7 +41,7 @@ export default function CV() {
   } = profileData;
 
   useDocumentMeta({
-    title: `${role} — ${name}`,
+    title: `${t("cv.heading")} — ${name}`,
     description: bio || profileSummary,
   });
 
@@ -100,12 +100,12 @@ export default function CV() {
                 {aboutImage && (
                   <img
                     src={aboutImage}
-                    alt={name}
+                    alt={t("common.portraitAlt").replace("{name}", name)}
                     className="h-24 w-24 rounded-full object-cover rule-disc lg:h-28 lg:w-28"
                   />
                 )}
 
-                <h1 className="mt-5 font-display text-2xl font-black leading-tight text-black lg:text-[1.7rem]">
+                <h1 className="mt-5 break-words font-display text-2xl font-black leading-tight text-black lg:text-[1.7rem]">
                   {name}
                 </h1>
                 <p className="mt-2 text-sm font-bold text-primary lg:text-base">
@@ -149,7 +149,7 @@ export default function CV() {
                 {aboutImage && (
                   <img
                     src={aboutImage}
-                    alt={name}
+                    alt={t("common.portraitAlt").replace("{name}", name)}
                     className="h-16 w-16 shrink-0 rounded-full object-cover rule-disc"
                   />
                 )}
@@ -171,7 +171,7 @@ export default function CV() {
               {aboutImage && (
                 <img
                   src={aboutImage}
-                  alt={name}
+                  alt={t("common.portraitAlt").replace("{name}", name)}
                   className="h-14 w-14 rounded-full object-cover rule-disc"
                 />
               )}

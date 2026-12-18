@@ -14,7 +14,7 @@
 
 import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "../context/LanguageContext";
 import { HandSearch } from "./HandIcons";
 import { EmptyState } from "./EmptyState";
@@ -281,12 +281,20 @@ export const SiteSearch = ({ shortcut = true } = {}) => {
                                 id={`${baseId}-opt-${i}`}
                                 role="option"
                                 aria-selected={active}
+                                // The option itself is the target. It used to
+                                // wrap a <Link>, which nests one interactive
+                                // element inside another (WCAG 4.1.2):
+                                // screen readers then announce a link inside
+                                // a listbox option. Keyboard users choose with
+                                // the arrow keys and Enter on the input.
+                                onClick={() => {
+                                  navigate(item.href);
+                                  close();
+                                }}
+                                onMouseEnter={() => setActiveIndex(i)}
+                                className="cursor-pointer"
                               >
-                                <Link
-                                  to={item.href}
-                                  tabIndex={-1}
-                                  onClick={close}
-                                  onMouseEnter={() => setActiveIndex(i)}
+                                <div
                                   className={`block rounded-xl px-s8 py-s8 transition-colors duration-200 ${
                                     active ? "bg-muted" : ""
                                   }`}
@@ -299,7 +307,7 @@ export const SiteSearch = ({ shortcut = true } = {}) => {
                                       {item.type === "tag" ? snippet : highlight(snippet)}
                                     </span>
                                   )}
-                                </Link>
+                                </div>
                               </li>
                             );
                           })}

@@ -53,7 +53,7 @@ describe("Testimonials section", () => {
     expect(screen.getByText(/a sample endorsement/i)).toBeInTheDocument();
     expect(screen.getByText("Sample Endorser")).toBeInTheDocument();
     expect(screen.getByText(/product manager · sample gmbh/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Read on LinkedIn" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: /^Read on LinkedIn/ })).toHaveAttribute(
       "href",
       sampleItem.source
     );

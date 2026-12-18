@@ -49,6 +49,12 @@ export default {
     de: 'Research kartierte 13 Schritte, änderte eine Priorität, ergänzte 6 übersehene Probleme und übertrug das 9-Akteure-Farbmodell in die Demo.',
   },
   cardImage: cardClaimTable,
+  // Alt text for the real artefact the homepage card reveals on hover/focus.
+  // The illustration beside it stays decorative (alt="").
+  cardImageAlt: {
+    en: 'Excerpt from the IBS reimbursement demo, on fictional data: a participant table with ID badges (BL01 to BL03, PK01 to PK03), names and the means of transport each person used, such as online ticket, car or season ticket',
+    de: 'Ausschnitt aus der IBS-Erstattungsdemo mit fiktiven Daten: eine Teilnehmendentabelle mit ID-Badges (BL01 bis BL03, PK01 bis PK03), Namen und dem jeweils genutzten Verkehrsmittel, etwa Online-Ticket, PKW oder Abo-Karte',
+  },
   thumbnail: thumbnailImg,
   thumbnailWebp,
   tags: [

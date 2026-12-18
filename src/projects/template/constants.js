@@ -82,7 +82,7 @@ export const RENDERED_FIELDS = [
   // Homepage card only (StackedProjectCard.jsx) — `year` and `context` are the
   // metadata row, `cardTags` the capped signal subset of `tags`, `cardOutcome`
   // the one-sentence result line.
-  "year", "context", "cardTags", "cardOutcome", "cardStats", "cardImage",
+  "year", "context", "cardTags", "cardOutcome", "cardStats", "cardImage", "cardImageAlt",
   // Hero + Projects list: the core skills shown before "+N more"
   // (ProjectHeader, ProjectTile, ProjectListRow); falls back to cardTags.
   "coreTags",

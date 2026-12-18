@@ -8,6 +8,7 @@ import { HandArrow } from "../components/HandArrow";
 import { HandClose } from "../components/HandIcons";
 import { isNeedsInput } from "../data/needsInput";
 import { Disclosure } from "./template/Calm";
+import { NewTabHint } from "../components/NewTabHint";
 
 function EmbedMedia({ figure, prefersReducedMotion }) {
   const { t } = useTranslation();
@@ -73,6 +74,7 @@ function EmbedMedia({ figure, prefersReducedMotion }) {
           >
             {figure.externalLabel || t("project.media.openFullPage")}
             <HandArrow direction="up-right" className="h-3 w-3" />
+            <NewTabHint />
           </a>
         )}
       </div>
@@ -421,7 +423,7 @@ function SectionMediaGrid({ items }) {
                     href={f.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`${linkLabel}: ${f.alt}`}
+                    aria-label={`${linkLabel}: ${f.alt} ${t("common.opensInNewTab")}`}
                     className="group relative block focus-ring"
                   >
                     {media}

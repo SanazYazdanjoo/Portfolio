@@ -48,6 +48,12 @@ export default {
     { value: "1 of 3", label: { en: "concepts chosen by the client — mine", de: "Konzepte vom Kunden gewählt — meines" } },
   ],
   cardImage: cardInterestPicker,
+  // Alt text for the real artefact the homepage card reveals on hover/focus.
+  // The illustration beside it stays decorative (alt="").
+  cardImageAlt: {
+    en: 'Interest picker from the hybrid-work concept: rounded chips for interests such as Running, Cinema, Travel, Foods and Hiking, each with a count of colleagues; Movies and Yoga are selected and filled in purple',
+    de: 'Interessen-Auswahl aus dem Hybrid-Work-Konzept: abgerundete Chips für Interessen wie Laufen, Kino, Reisen, Essen und Wandern, jeweils mit der Zahl der Kolleg:innen; Filme und Yoga sind ausgewählt und lila gefüllt',
+  },
   thumbnail: thumbnailImg,
   thumbnailWebp,
   tags: ["UX Research", "User-Centered Design", "Mixed-Methods Research", "Stakeholder Interviews", "Contextual Inquiry", "Survey Design", "Competitive Analysis", "Affinity Diagramming", "Requirements Engineering", "Concept Development", "Interaction Design", "High-Fidelity Prototyping", "Usability Testing", "Figma", "B2B SaaS"],

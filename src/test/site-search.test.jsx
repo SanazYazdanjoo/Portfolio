@@ -54,34 +54,49 @@ describe("SiteSearch dialog", () => {
     expect(document.body.style.overflow).toBe("");
   });
 
-  it("finds a case study by title and links to its detail page", () => {
-    renderWithProviders(<SiteSearch />);
+  // Results are listbox options, not links: a link inside role="option" is a
+  // nested interactive control (WCAG 4.1.2). Clicking an option navigates.
+  const withLocation = () =>
+    renderWithProviders(
+      <>
+        <SiteSearch />
+        <LocationProbe />
+      </>
+    );
+
+  it("finds a case study by title and opens its detail page", () => {
+    withLocation();
     const input = openSearch();
     fireEvent.change(input, { target: { value: "gaze" } });
 
     const listbox = screen.getByRole("listbox");
     expect(within(listbox).getByText("Case Studies")).toBeInTheDocument();
-    const link = within(listbox).getByRole("link", { name: /gaze-assisted input/i });
-    expect(link).toHaveAttribute("href", "/projects/gaze-assisted-input");
+    expect(within(listbox).queryByRole("link")).not.toBeInTheDocument();
+    fireEvent.click(within(listbox).getByRole("option", { name: /gaze-assisted input/i }));
+    expect(screen.getByTestId("location")).toHaveTextContent("/projects/gaze-assisted-input");
   });
 
   it("finds a static page through its translated body copy", () => {
-    renderWithProviders(<SiteSearch />);
+    withLocation();
     const input = openSearch();
     fireEvent.change(input, { target: { value: "privacy" } });
 
-    const listbox = screen.getByRole("listbox");
-    const link = within(listbox).getByRole("link", { name: /privacy policy/i });
-    expect(link).toHaveAttribute("href", "/privacy");
+    fireEvent.click(within(screen.getByRole("listbox")).getByRole("option", { name: /privacy policy/i }));
+    expect(screen.getByTestId("location")).toHaveTextContent("/privacy");
   });
 
-  it("finds tags and links into the tag directory", () => {
-    renderWithProviders(<SiteSearch />);
+  it("finds tags and opens them in the tag directory", () => {
+    withLocation();
     const input = openSearch();
     fireEvent.change(input, { target: { value: "eye-tracking" } });
 
-    const links = within(screen.getByRole("listbox")).getAllByRole("link");
-    expect(links.map((l) => l.getAttribute("href"))).toContain("/tags/Eye-Tracking");
+    // Tags are the last group in the list.
+    const option = within(screen.getByRole("listbox"))
+      .getAllByRole("option")
+      .filter((o) => /eye-tracking/i.test(o.textContent))
+      .pop();
+    fireEvent.click(option);
+    expect(screen.getByTestId("location")).toHaveTextContent("/tags/Eye-Tracking");
   });
 
   it("shows the hint below the minimum query length and the empty state on no match", () => {
