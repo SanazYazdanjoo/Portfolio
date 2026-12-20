@@ -23,14 +23,6 @@ export function Hero({ data }) {
     <div className="grid-12 items-center">
       <div className="md:col-span-7 flex flex-col gap-s32">
         <div className="flex flex-col gap-s16">
-          <div
-            className="enter-up flex flex-wrap items-center gap-x-s12 gap-y-s3 text-label font-mono uppercase"
-            style={{ "--enter-delay": "0.06s" }}
-          >
-            <span className="text-text-meta">{data.name}</span>
-            <span aria-hidden="true" className="text-dim">/</span>
-            <span className="text-primary-600">{data.role}</span>
-          </div>
 
           <h1
             className="fx-headline enter-up text-email font-display font-bold text-text-display"
@@ -115,10 +107,6 @@ export function Hero({ data }) {
           className="enter-up taste-note mt-s16 text-center text-hand font-hand text-text-meta"
           style={{ "--enter-delay": "0.28s" }}
         >
-          <svg className="taste-note-arrow" viewBox="0 0 80 60" fill="none" aria-hidden="true">
-            <path d="M6 52c14-2 30-10 40-24 5-7 8-14 9-21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M47 12l8-6 4 10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
           {data.tagline}
         </figcaption>
       </figure>

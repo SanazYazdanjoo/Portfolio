@@ -14,11 +14,11 @@ describe("InkHeadline", () => {
     expect(container.querySelectorAll(".fx-word")).toHaveLength(7);
   });
 
-  it("puts the last two words under the underline, hidden from assistive tech", () => {
+  it("groups the last two words and draws no underline", () => {
     const { container } = render(<h1><InkHeadline text={text} /></h1>);
     const host = container.querySelector(".fx-underline-host");
     expect(host.textContent).toBe("technical implementation.");
-    expect(host.querySelector("svg").getAttribute("aria-hidden")).toBe("true");
+    expect(host.querySelector("svg")).toBeNull();
   });
 
   it("handles a one-word headline", () => {

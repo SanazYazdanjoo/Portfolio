@@ -86,15 +86,6 @@ html .taste-note {
   transform: rotate(-3deg);
   margin-top: 28px;
 }
-html .taste-note-arrow {
-  display: block;
-  position: absolute;
-  width: 56px;
-  height: 42px;
-  left: 4px;
-  top: -36px;
-  color: var(--primary-600);
-}
 
 /* ── 2. Section headings: an editor's numeral ───────────────────────── */
 /* The section number, already in the eyebrow, also sits behind the
@@ -182,7 +173,6 @@ html #contact .doodle-text { font-family: 'Caveat Swap', var(--font-family-hand)
 
 /* Phones: keep the character, lose the tilt that would crowd 390px. */
 @media (max-width: 767px) {
-  html .taste-note-arrow { display: none; }
   html .taste-photo { transform: rotate(1.2deg); }
 }
 

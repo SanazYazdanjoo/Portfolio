@@ -30,22 +30,6 @@ export function InkHeadline({ text }) {
             {i < tail.length - 1 ? " " : null}
           </React.Fragment>
         ))}
-        <svg
-          className="fx-scribble"
-          viewBox="0 0 300 20"
-          preserveAspectRatio="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            d="M3 13.5c38-4.6 83-7.4 129-7.9 46-.4 92 1.6 132 4.6 10 .8 22 2.1 33 3.4M58 17.2c44-3.2 101-4 160-2.1"
-            pathLength="1"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-        </svg>
       </span>
     </>
   );
