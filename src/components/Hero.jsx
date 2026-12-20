@@ -84,9 +84,11 @@ export function Hero({ data }) {
         className="enter-up group/photo md:col-start-9 md:col-span-4 mt-s48 md:mt-0"
         style={{ "--enter-delay": "0.18s" }}
       >
+        {/* The pin sits on this still wrapper, so it stays put while the
+            photo under it straightens and tilts on hover. */}
+        <div className="relative">
+        <span className="taste-tape taste-tape-a" aria-hidden="true" />
         <div className="group w-full aspect-portrait photo-frame rule-frame-in taste-photo">
-          <span className="taste-tape taste-tape-a" aria-hidden="true" />
-          <span className="taste-tape taste-tape-b" aria-hidden="true" />
           <div className="w-full h-full overflow-hidden">
             <img
               src={data.heroImage || data.aboutImage}
@@ -98,6 +100,7 @@ export function Hero({ data }) {
                          transition-transform duration-[250ms] ease-smooth group-hover:scale-[1.04]"
             />
           </div>
+        </div>
         </div>
 
         {/* The old rule-bubble treatment was intentionally removed here: the

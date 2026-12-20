@@ -129,13 +129,14 @@ html #contact { position: relative; isolation: isolate; }
     grid-row: 1;
   }
 }
-html .taste-card-figure {
-  position: relative;
+/* The figure tilts; the pin on .taste-card-figure itself stays put. */
+html .taste-card-figure { position: relative; }
+html .taste-card-figure > .card-figure {
   transform: rotate(-1.4deg);
   transition: transform .45s var(--timing-smooth);
 }
-html #projects article:nth-of-type(even) .taste-card-figure { transform: rotate(1.4deg); }
-html #projects article:hover .taste-card-figure { transform: rotate(0deg) translateY(-4px); }
+html #projects article:nth-of-type(even) .taste-card-figure > .card-figure { transform: rotate(1.4deg); }
+html #projects article:hover .taste-card-figure > .card-figure { transform: rotate(0deg) translateY(-4px); }
 html .taste-card-figure .card-figure { box-shadow: 0 10px 24px rgba(60, 40, 30, .10); background: #fff; }
 html #projects article { border-top-color: transparent; }
 html #projects article::before { opacity: 0; }
@@ -179,12 +180,13 @@ html #contact .doodle-text { font-family: 'Caveat Swap', var(--font-family-hand)
 /* ── 5. The same details on the other pages ─────────────────────────── */
 /* Projects list: thumbnails pinned, alternating tilt, straightened on
    hover — the home cards' gesture at index size. */
-html .taste-thumb { transform: rotate(-1.2deg); transition: transform .45s var(--timing-smooth); }
-html a:hover .taste-thumb,
-html a:focus-visible .taste-thumb { transform: rotate(0deg) translateY(-2px); }
+/* Only the picture moves; the pin on .taste-thumb stays put. */
+html .taste-thumb > .rule-frame-in { transform: rotate(-1.2deg); transition: transform .45s var(--timing-smooth); }
+html a:hover .taste-thumb > .rule-frame-in,
+html a:focus-visible .taste-thumb > .rule-frame-in { transform: rotate(0deg) translateY(-2px); }
 html .taste-thumb > .rule-frame-in { background: #fff; box-shadow: 0 8px 18px rgba(60, 40, 30, .10); }
-html div:nth-child(even) > a .taste-thumb { transform: rotate(1.2deg); }
-html div:nth-child(even) > a:hover .taste-thumb { transform: rotate(0deg) translateY(-2px); }
+html div:nth-child(even) > a .taste-thumb > .rule-frame-in { transform: rotate(1.2deg); }
+html div:nth-child(even) > a:hover .taste-thumb > .rule-frame-in { transform: rotate(0deg) translateY(-2px); }
 
 /* Contact card: pinned to the page like the case-study cards. */
 
