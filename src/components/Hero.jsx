@@ -23,14 +23,6 @@ export function Hero({ data }) {
     <div className="grid-12 items-center">
       <div className="md:col-span-7 flex flex-col gap-s32">
         <div className="flex flex-col gap-s16">
-          <div
-            className="enter-up flex flex-wrap items-center gap-x-s12 gap-y-s3 text-label font-mono uppercase"
-            style={{ "--enter-delay": "0.06s" }}
-          >
-            <span className="text-text-meta">{data.name}</span>
-            <span aria-hidden="true" className="text-dim">/</span>
-            <span className="text-primary-600">{data.role}</span>
-          </div>
 
           <h1
             className="fx-headline enter-up text-email font-display font-bold text-text-display"
@@ -92,24 +84,30 @@ export function Hero({ data }) {
         className="enter-up group/photo md:col-start-9 md:col-span-4 mt-s48 md:mt-0"
         style={{ "--enter-delay": "0.18s" }}
       >
-        <div className="group w-full aspect-portrait photo-frame rule-frame-in">
+        {/* The pin sits on this still wrapper, so it stays put while the
+            photo under it straightens and tilts on hover. */}
+        <div className="relative">
+        <span className="taste-tape taste-tape-a" aria-hidden="true" />
+        <div className="group w-full aspect-portrait photo-frame rule-frame-in taste-photo">
           <div className="w-full h-full overflow-hidden">
             <img
               src={data.heroImage || data.aboutImage}
               alt={t("common.portraitAlt").replace("{name}", data.name)}
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover object-top
+              draggable={false}
+                    className="protect-photo w-full h-full object-cover object-top
                          transition-transform duration-[250ms] ease-smooth group-hover:scale-[1.04]"
             />
           </div>
+        </div>
         </div>
 
         {/* The old rule-bubble treatment was intentionally removed here: the
             tagline now behaves as a quiet caption instead of a competing UI
             object, while the portrait frame retains the hand-drawn signature. */}
         <figcaption
-          className="enter-up mt-s16 text-center text-hand font-hand text-text-meta"
+          className="enter-up taste-note mt-s16 text-center text-hand font-hand text-text-meta"
           style={{ "--enter-delay": "0.28s" }}
         >
           {data.tagline}

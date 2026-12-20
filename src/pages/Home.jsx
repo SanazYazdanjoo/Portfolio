@@ -37,7 +37,8 @@ import { EmptyState } from "../components/EmptyState";
 function SectionHeading({ eyebrow, heading }) {
   const [ref, inView] = useInViewReveal({ amount: 0.2 });
   return (
-    <div ref={ref} className={revealClass(inView)} style={{ "--reveal-dur": "0.3s" }}>
+    <div ref={ref} className={`${revealClass(inView)} taste-heading`} style={{ "--reveal-dur": "0.3s" }}>
+      <span className="taste-numeral" aria-hidden="true">{String(eyebrow).match(/^\d+/)?.[0]}</span>
       <p className="text-label font-mono uppercase text-primary-600 mb-s8">{eyebrow}</p>
       <h2 className="text-h2 font-display font-bold text-text-display">{heading}</h2>
     </div>

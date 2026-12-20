@@ -28,15 +28,16 @@ const fadeUp = {
   }),
 };
 
-function SectionHeader({ eyebrow, title, sub }) {
+function SectionHeader({ eyebrow, title, sub, num }) {
   return (
     <motion.div
-      className="mb-12"
+      className="mb-12 taste-heading"
       variants={fadeUp}
       initial="hidden"
       whileInView="show"
       viewport={EARLY_VIEWPORT}
     >
+      {num && <span className="taste-numeral" aria-hidden="true">{num}</span>}
       <p className="mb-s8 text-label font-mono uppercase text-primary-600">
         {eyebrow}
       </p>
@@ -103,11 +104,14 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
           >
             <div className="relative w-full max-w-[360px]">
-              <div className="photo-frame rule-frame-in -rotate-1 transition-transform duration-500 hover:rotate-0">
+              {/* Pin on the still wrapper: only the photo moves on hover. */}
+              <span className="taste-tape taste-tape-a" aria-hidden="true" />
+              <div className="photo-frame rule-frame-in taste-photo">
                 <img
                   src={profileData.aboutImage}
                   alt={t("common.portraitAlt").replace("{name}", profileData.name)}
-                  className="h-auto w-full object-cover"
+                  draggable={false}
+                    className="protect-photo h-auto w-full object-cover"
                   style={{ aspectRatio: "4/5" }}
                 />
               </div>
@@ -120,6 +124,7 @@ export default function About() {
       <section className="relative border-t py-20 rule-t">
         <div className="page-shell">
           <SectionHeader
+            num="01"
             eyebrow={t("about.howIGotHere")}
             title={t("about.theBridge")}
           />
@@ -132,6 +137,7 @@ export default function About() {
       <section className="border-t py-20 rule-t">
         <div className="page-shell">
           <SectionHeader
+            num="02"
             eyebrow={t("about.methodology")}
             title={t("about.howIWork")}
           />
@@ -160,6 +166,7 @@ export default function About() {
         <section className="border-t py-20 rule-t">
           <div className="page-shell">
             <SectionHeader
+              num="03"
               eyebrow={t("cv.certifications")}
               title={t("credentials.heading")}
             />
@@ -190,6 +197,7 @@ export default function About() {
         <section className="border-t py-20 rule-t">
           <div className="page-shell">
             <SectionHeader
+              num="04"
               eyebrow={t("about.testimonials.eyebrow")}
               title={t("about.testimonials.heading")}
             />

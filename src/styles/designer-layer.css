@@ -1,0 +1,203 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   The designer layer: the field notebook, edited. Keep the hand, add an
+   editor's confidence — poster-scale hero type, a portrait pinned in with a
+   margin note, outline chapter numerals, pinned case-study cards that
+   alternate sides, and one dark ending. Home page only.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* The site loads Caveat with font-display:optional, so on a first visit
+   the hand face often never arrives and the note falls back to a system
+   serif. The layer leans on the hand face for its loudest moments, so it
+   registers the same file under its own name with swap. */
+@font-face {
+  font-family: 'Caveat Swap';
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url('/fonts/caveat-latin.woff2') format('woff2');
+}
+
+/* Every hand-lettered element now uses it: dates, kickers and captions
+   were all falling back to a system serif on first visits. */
+:root { --font-family-hand: 'Caveat Swap', "Caveat", "Segoe Script", cursive; }
+
+/* ── 1. Hero: scale contrast ────────────────────────────────────────── */
+/* The headline is the whole pitch, so it gets poster scale. Tight
+   leading and tracking keep the big size from looking loose. */
+html #Hero-Section h1 {
+  font-size: clamp(2.6rem, 4.3vw, 3.9rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+html #Hero-Section h1 * { text-wrap: balance; }
+html #Hero-Section { padding-bottom: 120px; }
+
+/* The portrait is pinned into the notebook: a slight tilt, one pin, and
+   it straightens when you reach for it. */
+html .taste-photo {
+  position: relative;
+  overflow: visible;
+  transform: rotate(2deg);
+  transition: transform .5s var(--timing-smooth);
+}
+html .taste-photo:hover { transform: rotate(0deg); }
+/* The pin. One drawn push-pin pins every photo and card on the site: a
+   brushed-silver head (a photo crop of the scratched steel ball Sanaz sent, public/assets/pin-silver.webp), a soft cast shadow to the lower right
+   where the needle meets the paper. The class keeps its old "tape" name so
+   the markup did not churn. */
+html .taste-tape {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  width: 22px;
+  height: 22px;
+  top: -11px;
+  left: 50%;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: url("/assets/pin-silver.webp") center / 100% 100% no-repeat;
+  box-shadow:
+    2px 3px 3px rgba(33, 29, 28, .3);
+  pointer-events: none;
+}
+/* The needle's shadow on the paper. */
+html .taste-tape::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 16px;
+  width: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(33, 29, 28, .25);
+  transform: rotate(35deg);
+  filter: blur(.5px);
+}
+html .taste-tape-b { display: none; }
+
+/* The caption becomes a margin note in coral ink with a drawn arrow
+   pointing up at the photo. */
+html .taste-note {
+  position: relative;
+  color: var(--primary-600);
+  font-family: 'Caveat Swap', var(--font-family-hand);
+  font-size: 1.75rem;
+  transform: rotate(-3deg);
+  margin-top: 28px;
+}
+
+/* ── 2. Section headings: an editor's numeral ───────────────────────── */
+/* The section number, already in the eyebrow, also sits behind the
+   heading at poster size as an outline — the page gets rhythm and a
+   sense of chapters without more words. */
+html .taste-heading { position: relative; }
+html .taste-numeral {
+  display: block;
+  position: absolute;
+  right: 0;
+  top: -0.38em;
+  z-index: -1;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(7rem, 13vw, 11rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(var(--primary-rgb) / 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+html .taste-heading h2 { font-size: clamp(2.2rem, 3.6vw, 3rem); letter-spacing: -0.03em; }
+html .taste-heading > p { position: relative; }
+/* The numeral needs its section to be a stacking context, or z-index:-1
+   drops it behind the band's own background. */
+html #AboutMe-Section,
+html #projects,
+html #contact { position: relative; isolation: isolate; }
+
+/* ── 3. Case studies: a scrapbook spread, not a list ───────────────── */
+@media (min-width: 768px) {
+  /* Alternate the picture side, so five cards read as a spread and not
+     as five copies of one row. */
+  html #projects article:nth-of-type(even) [data-card-figure] {
+    grid-column: 8 / span 5;
+    grid-row: 1;
+  }
+  html #projects article:nth-of-type(even) [data-card-body] {
+    grid-column: 1 / span 7;
+    grid-row: 1;
+  }
+}
+/* The figure tilts; the pin on .taste-card-figure itself stays put. */
+html .taste-card-figure { position: relative; }
+html .taste-card-figure > .card-figure {
+  transform: rotate(-1.4deg);
+  transition: transform .45s var(--timing-smooth);
+}
+html #projects article:nth-of-type(even) .taste-card-figure > .card-figure { transform: rotate(1.4deg); }
+html #projects article:hover .taste-card-figure > .card-figure { transform: rotate(0deg) translateY(-4px); }
+html .taste-card-figure .card-figure { box-shadow: 0 10px 24px rgba(60, 40, 30, .10); background: #fff; }
+html #projects article { border-top-color: transparent; }
+html #projects article::before { opacity: 0; }
+
+/* ── 4. Contact: one bold, dark ending ──────────────────────────────── */
+/* After a long paper page, the last section flips to ink. The dark-mode
+   tokens re-theme every child, so the links and focus rings keep their
+   contrast without per-element overrides. Light mode only: in dark mode
+   the page is already ink. */
+html:not([data-theme="dark"]) #contact {
+  --primary: var(--color-coral-400);
+  --primary-rgb: var(--color-coral-400-rgb);
+  --primary-600: var(--color-coral-300);
+  --primary-600-rgb: var(--color-coral-300-rgb);
+  --primary-500: var(--color-coral-200);
+  --text: var(--color-dark-text);
+  --text-rgb: var(--color-dark-text-rgb);
+  --text-display: var(--color-white);
+  --text-dim: var(--color-dark-text-muted);
+  --text-meta: var(--color-dark-text-muted);
+  --border: var(--color-dark-text-muted);
+  --line: var(--color-dark-line);
+  --surface-warm: var(--color-ink-900);
+  background: var(--color-ink-900);
+  color: var(--text);
+}
+html #contact a[href^="mailto:"] { font-size: clamp(1.6rem, 3.5vw, 3rem); letter-spacing: -0.03em; }
+html:not([data-theme="dark"]) #contact .taste-numeral { -webkit-text-stroke-color: rgb(var(--color-coral-300-rgb) / 0.35); }
+/* The Work heading sits in a 7-column cell; let it span the row so its
+   numeral lands on the right edge like the other two. */
+@media (min-width: 768px) {
+  html #projects > .grid-12 > div:first-child { grid-column: 1 / -1; }
+}
+html #contact .doodle-text { font-family: 'Caveat Swap', var(--font-family-hand); font-size: 1.9rem; color: var(--primary-600); }
+
+/* Phones: keep the character, lose the tilt that would crowd 390px. */
+@media (max-width: 767px) {
+  html .taste-photo { transform: rotate(1.2deg); }
+}
+
+/* ── 5. The same details on the other pages ─────────────────────────── */
+/* Projects list: thumbnails pinned, alternating tilt, straightened on
+   hover — the home cards' gesture at index size. */
+/* Only the picture moves; the pin on .taste-thumb stays put. */
+html .taste-thumb > .rule-frame-in { transform: rotate(-1.2deg); transition: transform .45s var(--timing-smooth); }
+html a:hover .taste-thumb > .rule-frame-in,
+html a:focus-visible .taste-thumb > .rule-frame-in { transform: rotate(0deg) translateY(-2px); }
+html .taste-thumb > .rule-frame-in { background: #fff; box-shadow: 0 8px 18px rgba(60, 40, 30, .10); }
+html div:nth-child(even) > a .taste-thumb > .rule-frame-in { transform: rotate(1.2deg); }
+html div:nth-child(even) > a:hover .taste-thumb > .rule-frame-in { transform: rotate(0deg) translateY(-2px); }
+
+/* Contact card: pinned to the page like the case-study cards. */
+
+/* 6. Portrait protection. Sanaz asked that visitors can't download her photo.
+   The portrait ignores the pointer, so a right-click or long-press lands on
+   the frame and the browser never offers "Save image"; dragging it out is off
+   too. This stops the casual save, not a screenshot or the network tab. */
+html .protect-photo {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}

@@ -1,7 +1,7 @@
 // Social-preview card (og:image / twitter:image), 1200×630.
 //
 // Why this exists: the old og:image was the raw square portrait
-// (assets/me-portrait.jpg, 880×880). Every unfurler that matters — LinkedIn, Slack,
+// (assets/me-portrait-v2.jpg, 880×880). Every unfurler that matters — LinkedIn, Slack,
 // X's summary_large_image — crops to ~1.91:1, and a centre crop of a
 // portrait that fills its frame takes the forehead and chin with it. This
 // composes the portrait uncropped onto a 1200×630 card in the site's own
@@ -59,7 +59,7 @@ const textLayer = `
 </svg>`;
 
 async function main() {
-  const portrait = await sharp(join(ROOT, "public/assets/me-portrait.jpg"))
+  const portrait = await sharp(join(ROOT, "public/assets/me-portrait-v2.jpg"))
     .resize(PORTRAIT, PORTRAIT)
     .toBuffer();
 

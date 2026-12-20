@@ -92,7 +92,8 @@ export function StackedProjectCard({ project, index }) {
           empty — an empty column reads as a missing image, which is the same
           defect a placeholder box was. */}
       {figure && (
-        <div className="md:col-span-5">
+        <div className="md:col-span-5 taste-card-figure" data-card-figure>
+          <span className="taste-tape taste-tape-card" aria-hidden="true" />
           <div className="card-figure rule-frame-in">
             <div className="relative w-full h-full">
               {illustrationSrc ? (
@@ -144,6 +145,7 @@ export function StackedProjectCard({ project, index }) {
       )}
 
       <div
+        data-card-body
         className={`flex flex-col gap-s16 ${
           figure ? "md:col-start-6 md:col-span-7 mt-s24 md:mt-0" : "md:col-span-12"
         }`}
