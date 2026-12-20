@@ -310,7 +310,7 @@
   height: 16px;
   translate: -50% 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, #f68a63 0 18%, #de2b00 42%, #892107 100%);
+  background: radial-gradient(circle at 35% 30%, #fff6d8 0 14%, #f2cf6b 32%, #d3a22e 58%, #8a6414 100%);
   box-shadow: 3px 4px 3px rgba(33, 29, 28, .28), inset -1px -2px 2px rgba(0, 0, 0, .25);
   z-index: 2;
   pointer-events: none;
