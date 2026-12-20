@@ -77,7 +77,9 @@ export function ProjectListRow({ project, index }) {
             layer because .bg-dots inverts itself in dark mode and would
             otherwise invert the artwork along with it. */}
         {hasImage && (
-          <div className="relative block w-full sm:w-[220px] md:w-[280px] aspect-[16/10] shrink-0 overflow-hidden bg-transparent border rule-frame-in">
+          <div className="relative w-full sm:w-[220px] md:w-[280px] shrink-0 taste-thumb">
+          <span className="taste-tape taste-tape-card" aria-hidden="true" />
+          <div className="relative block w-full aspect-[16/10] overflow-hidden bg-transparent border rule-frame-in">
             <div
               aria-hidden="true"
               className="bg-dots absolute inset-0"
@@ -93,6 +95,7 @@ export function ProjectListRow({ project, index }) {
               onError={() => setImgError(true)}
               className="relative w-full h-full object-cover transition-transform duration-200 ease-smooth group-hover:scale-[1.04]"
             />
+          </div>
           </div>
         )}
 

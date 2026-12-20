@@ -169,3 +169,17 @@ html #contact .doodle-text { font-family: 'Caveat Swap', var(--font-family-hand)
   html .taste-note-arrow { display: none; }
   html .taste-photo { transform: rotate(1.2deg); }
 }
+
+/* ── 5. The same details on the other pages ─────────────────────────── */
+/* Projects list: thumbnails taped in, alternating tilt, straightened on
+   hover — the home cards' gesture at index size. */
+html .taste-thumb { transform: rotate(-1.2deg); transition: transform .45s var(--timing-smooth); }
+html a:hover .taste-thumb,
+html a:focus-visible .taste-thumb { transform: rotate(0deg) translateY(-2px); }
+html .taste-thumb > .rule-frame-in { background: #fff; box-shadow: 0 8px 18px rgba(60, 40, 30, .10); }
+html div:nth-child(even) > a .taste-thumb { transform: rotate(1.2deg); }
+html div:nth-child(even) > a:hover .taste-thumb { transform: rotate(0deg) translateY(-2px); }
+html .taste-thumb .taste-tape-card { width: 72px; height: 20px; margin-left: -36px; top: -9px; }
+
+/* Contact card: taped to the page like the case-study cards. */
+html .paper-bg > .taste-tape-card { top: -13px; }
