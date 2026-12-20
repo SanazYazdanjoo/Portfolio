@@ -197,3 +197,15 @@ html div:nth-child(even) > a .taste-thumb { transform: rotate(1.2deg); }
 html div:nth-child(even) > a:hover .taste-thumb { transform: rotate(0deg) translateY(-2px); }
 
 /* Contact card: pinned to the page like the case-study cards. */
+
+/* 6. Portrait protection. Sanaz asked that visitors can't download her photo.
+   The portrait ignores the pointer, so a right-click or long-press lands on
+   the frame and the browser never offers "Save image"; dragging it out is off
+   too. This stops the casual save, not a screenshot or the network tab. */
+html .protect-photo {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}

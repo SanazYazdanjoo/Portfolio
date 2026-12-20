@@ -101,7 +101,8 @@ export function Hero({ data }) {
               alt={t("common.portraitAlt").replace("{name}", data.name)}
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover object-top
+              draggable={false}
+                    className="protect-photo w-full h-full object-cover object-top
                          transition-transform duration-[250ms] ease-smooth group-hover:scale-[1.04]"
             />
           </div>

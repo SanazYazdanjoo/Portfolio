@@ -63,7 +63,7 @@ for (const rel of THUMBNAILS) {
 
 // 2. Hero portrait: resize in place (og:image + aboutImage keep their URL).
 {
-  const src = join(ROOT, "public/assets/me-portrait.jpg");
+  const src = join(ROOT, "public/assets/me-portrait-v2.jpg");
   const buf = await readFile(src);
   const meta = await sharp(buf).metadata();
   if (meta.width > 880) {
@@ -71,9 +71,9 @@ for (const rel of THUMBNAILS) {
       .resize({ width: 880 })
       .jpeg({ quality: 82, mozjpeg: true })
       .toFile(src);
-    await report("public/assets/me-portrait.jpg", buf.length, src);
+    await report("public/assets/me-portrait-v2.jpg", buf.length, src);
   } else {
-    console.log("public/assets/me-portrait.jpg already ≤880px — skipped");
+    console.log("public/assets/me-portrait-v2.jpg already ≤880px — skipped");
   }
 }
 

@@ -101,7 +101,8 @@ export default function CV() {
                   <img
                     src={aboutImage}
                     alt={t("common.portraitAlt").replace("{name}", name)}
-                    className="h-24 w-24 rounded-full object-cover rule-disc lg:h-28 lg:w-28"
+                    draggable={false}
+                    className="protect-photo h-24 w-24 rounded-full object-cover rule-disc lg:h-28 lg:w-28"
                   />
                 )}
 
@@ -150,7 +151,8 @@ export default function CV() {
                   <img
                     src={aboutImage}
                     alt={t("common.portraitAlt").replace("{name}", name)}
-                    className="h-16 w-16 shrink-0 rounded-full object-cover rule-disc"
+                    draggable={false}
+                    className="protect-photo h-16 w-16 shrink-0 rounded-full object-cover rule-disc"
                   />
                 )}
                 <div className="min-w-0">
@@ -172,7 +174,8 @@ export default function CV() {
                 <img
                   src={aboutImage}
                   alt={t("common.portraitAlt").replace("{name}", name)}
-                  className="h-14 w-14 rounded-full object-cover rule-disc"
+                  draggable={false}
+                    className="protect-photo h-14 w-14 rounded-full object-cover rule-disc"
                 />
               )}
               <div>

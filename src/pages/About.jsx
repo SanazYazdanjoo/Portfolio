@@ -110,7 +110,8 @@ export default function About() {
                 <img
                   src={profileData.aboutImage}
                   alt={t("common.portraitAlt").replace("{name}", profileData.name)}
-                  className="h-auto w-full object-cover"
+                  draggable={false}
+                    className="protect-photo h-auto w-full object-cover"
                   style={{ aspectRatio: "4/5" }}
                 />
               </div>

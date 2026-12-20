@@ -178,7 +178,7 @@ async function main() {
       jobTitle: role,
       description: en(profileData.profileSummary),
       url: `${site}/`,
-      image: `${site}/assets/me-portrait.jpg`,
+      image: `${site}/assets/me-portrait-v2.jpg`,
       email: `mailto:${contact.email}`,
       address: {
         "@type": "PostalAddress",
