@@ -1,7 +1,7 @@
 /* ─────────────────────────────────────────────────────────────────────────
    The designer layer: the field notebook, edited. Keep the hand, add an
-   editor's confidence — poster-scale hero type, a portrait taped in with a
-   margin note, outline chapter numerals, taped case-study cards that
+   editor's confidence — poster-scale hero type, a portrait pinned in with a
+   margin note, outline chapter numerals, pinned case-study cards that
    alternate sides, and one dark ending. Home page only.
    ───────────────────────────────────────────────────────────────────────── */
 
@@ -17,6 +17,10 @@
   src: url('/fonts/caveat-latin.woff2') format('woff2');
 }
 
+/* Every hand-lettered element now uses it: dates, kickers and captions
+   were all falling back to a system serif on first visits. */
+:root { --font-family-hand: 'Caveat Swap', "Caveat", "Segoe Script", cursive; }
+
 /* ── 1. Hero: scale contrast ────────────────────────────────────────── */
 /* The headline is the whole pitch, so it gets poster scale. Tight
    leading and tracking keep the big size from looking loose. */
@@ -29,8 +33,8 @@ html #Hero-Section h1 {
 html #Hero-Section h1 * { text-wrap: balance; }
 html #Hero-Section { padding-bottom: 120px; }
 
-/* The portrait is taped into the notebook: a slight tilt, two strips of
-   washi tape, and it straightens when you reach for it. */
+/* The portrait is pinned into the notebook: a slight tilt, one pin, and
+   it straightens when you reach for it. */
 html .taste-photo {
   position: relative;
   overflow: visible;
@@ -38,21 +42,40 @@ html .taste-photo {
   transition: transform .5s var(--timing-smooth);
 }
 html .taste-photo:hover { transform: rotate(0deg); }
+/* The pin. One drawn push-pin pins every photo and card on the site: a
+   coral head lit from the top-left, a soft cast shadow to the lower right
+   where the needle meets the paper. The class keeps its old "tape" name so
+   the markup did not churn. */
 html .taste-tape {
   display: block;
   position: absolute;
   z-index: 3;
-  width: 96px;
-  height: 26px;
-  background: rgba(211, 162, 46, 0.55); /* gold-500, translucent like tape */
-  mix-blend-mode: multiply;
-  box-shadow: 0 1px 1px rgba(60, 40, 30, .08);
-  /* torn ends */
-  clip-path: polygon(3% 0, 97% 4%, 100% 30%, 96% 55%, 100% 80%, 97% 100%, 2% 96%, 0 70%, 4% 45%, 0 18%);
+  width: 18px;
+  height: 18px;
+  top: -9px;
+  left: 50%;
+  margin-left: -9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #f68a63 0 18%, #de2b00 42%, #892107 100%);
+  box-shadow:
+    3px 4px 3px rgba(33, 29, 28, .28),
+    inset -1px -2px 2px rgba(0, 0, 0, .25);
   pointer-events: none;
 }
-html .taste-tape-a { top: -12px; left: -22px; transform: rotate(-32deg); }
-html .taste-tape-b { bottom: -10px; right: -24px; transform: rotate(-28deg); background: rgba(225, 161, 154, 0.6); }
+/* The needle's shadow on the paper. */
+html .taste-tape::after {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 13px;
+  width: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(33, 29, 28, .25);
+  transform: rotate(35deg);
+  filter: blur(.5px);
+}
+html .taste-tape-b { display: none; }
 
 /* The caption becomes a margin note in coral ink with a drawn arrow
    pointing up at the photo. */
@@ -124,12 +147,6 @@ html .taste-card-figure {
 html #projects article:nth-of-type(even) .taste-card-figure { transform: rotate(1.4deg); }
 html #projects article:hover .taste-card-figure { transform: rotate(0deg) translateY(-4px); }
 html .taste-card-figure .card-figure { box-shadow: 0 10px 24px rgba(60, 40, 30, .10); background: #fff; }
-html .taste-tape-card {
-  top: -12px;
-  left: 50%;
-  margin-left: -48px;
-  transform: rotate(-3deg);
-}
 html #projects article { border-top-color: transparent; }
 html #projects article::before { opacity: 0; }
 
@@ -171,7 +188,7 @@ html #contact .doodle-text { font-family: 'Caveat Swap', var(--font-family-hand)
 }
 
 /* ── 5. The same details on the other pages ─────────────────────────── */
-/* Projects list: thumbnails taped in, alternating tilt, straightened on
+/* Projects list: thumbnails pinned, alternating tilt, straightened on
    hover — the home cards' gesture at index size. */
 html .taste-thumb { transform: rotate(-1.2deg); transition: transform .45s var(--timing-smooth); }
 html a:hover .taste-thumb,
@@ -179,7 +196,5 @@ html a:focus-visible .taste-thumb { transform: rotate(0deg) translateY(-2px); }
 html .taste-thumb > .rule-frame-in { background: #fff; box-shadow: 0 8px 18px rgba(60, 40, 30, .10); }
 html div:nth-child(even) > a .taste-thumb { transform: rotate(1.2deg); }
 html div:nth-child(even) > a:hover .taste-thumb { transform: rotate(0deg) translateY(-2px); }
-html .taste-thumb .taste-tape-card { width: 72px; height: 20px; margin-left: -36px; top: -9px; }
 
-/* Contact card: taped to the page like the case-study cards. */
-html .paper-bg > .taste-tape-card { top: -13px; }
+/* Contact card: pinned to the page like the case-study cards. */
