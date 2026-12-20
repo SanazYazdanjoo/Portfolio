@@ -50,7 +50,6 @@ function useAfterIdle() {
   return ready;
 }
 import { ShakeProbe } from "./components/ShakeProbe";
-import { TasteSwitch } from "./components/TasteSwitch";
 import { RouteSkeleton } from "./components/RouteSkeleton";
 import { useTranslation } from "./context/LanguageContext";
 import { Analytics } from "@vercel/analytics/react"
@@ -141,7 +140,6 @@ export default function App() {
         {/* On-device oscillation probe, mounted only when the URL carries
             ?probe. See components/ShakeProbe.jsx. */}
         {location.search.includes("probe") && <ShakeProbe scrollRef={scrollRef} />}
-        <TasteSwitch />
 
         <Analytics/>
       </div>

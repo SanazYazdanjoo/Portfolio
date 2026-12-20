@@ -28,7 +28,6 @@ import { useLocalizedProfile } from "../hooks/useLocalizedProfile";
 import { useInViewReveal, revealClass } from "../hooks/useReveal";
 import { useTranslation } from "../context/LanguageContext";
 import CareerArc from "../components/CareerArc";
-import { ProcessRibbon } from "../components/ProcessRibbon";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { EmptyState } from "../components/EmptyState";
 
@@ -102,8 +101,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <ProcessRibbon text={profileData.roleSub} />
 
       <section id="projects" className="section-pad scroll-mt-s56">
         <div className="grid-12 mb-s56">
