@@ -9,8 +9,12 @@
 // reported as observed counts or single-case measurements; no post-launch impact is
 // claimed before it is measured.
 import card from './card';
+import desktopOverview from './desktop-overview.webp';
+import desktopMonthDetail from './desktop-month-detail.webp';
+import desktopAttendance from './desktop-attendance.webp';
+import desktopDesignSystem from './desktop-design-system.webp';
+import desktopArchitecture from './desktop-architecture.svg';
 import thumbnailImg from './Project-4.png';
-import heroScreenshot from './hero-admin-overview.webp';
 import prototypeScreenshot from './Fahrtkostenerstattung-—-Prototyp-08-14-2026.jpg';
 import umlPreview from './UML-preview.png';
 import fiveW1HFrame from './5W1H.png';
@@ -30,10 +34,10 @@ export const projectData = {
   ...card,
   heroBelowHeader: true,
   // Real product first: the hero is the working app, not the illustration.
-  heroScreenshot,
+  heroScreenshot: desktopOverview,
   heroScreenshotAlt: {
-    en: 'Admin overview of the IBS reimbursement demo with claims, missing documents, amounts and status, on fictional data',
-    de: 'Admin-Übersicht der IBS-Demo mit Abrechnungen, fehlenden Dokumenten, Beträgen und Status, mit fiktiven Daten',
+    en: 'Desktop app, monthly overview with documents, attendance, amounts and status for invented demo participants',
+    de: 'Desktop-App, Monatsübersicht mit Belegen, Anwesenheit, Beträgen und Status für erfundene Demo-Teilnehmende',
   },
 
   stage: {
@@ -90,7 +94,7 @@ export const projectData = {
     results: {
       label: { en: 'Current status', de: 'Aktueller Stand' },
       kicker: { en: '09 · Evaluation', de: '09 · Evaluation' },
-      heading: { en: 'What the research measured', de: 'Was die Forschung gemessen hat' },
+      heading: { en: 'What has been checked so far', de: 'Was bisher geprüft ist' },
     },
     limitations: {
       label: { en: 'Scope & next steps', de: 'Stand & nächste Schritte' },
@@ -100,8 +104,8 @@ export const projectData = {
   },
 
   about: {
-    en: 'I spent more than a year administering this reimbursement process as a project assistant — collecting paper receipts, consolidating several Excel files, checking attendance, and calculating reimbursements. That gave me deep process knowledge, but I treated it as a set of assumptions to test rather than as research evidence on its own. I combined insider observation with expert interviews, an administration working meeting, an ongoing participant survey, and artefact analysis, then translated the verified problems into requirements and a working application. The web version showed that the approach worked; the app that goes into daily use is a Windows desktop app.',
-    de: 'Ich habe diesen Erstattungsprozess mehr als ein Jahr als Projektassistentin administriert — Papierbelege gesammelt, mehrere Excel-Dateien zusammengeführt, Anwesenheiten geprüft und Erstattungen berechnet. Dadurch kannte ich den Ablauf sehr genau, behandelte dieses Wissen aber als Annahmen, die überprüft werden müssen, nicht als alleinige Forschungsevidenz. Ich kombinierte die Insider-Beobachtung mit Experteninterviews, einem Arbeitstreffen mit der Verwaltung, einer laufenden Teilnehmenden-Umfrage und Artefaktanalyse und übersetzte die bestätigten Probleme anschließend in Anforderungen und eine funktionierende Anwendung. Die Web-Version zeigte, dass der Ansatz funktioniert; in den Alltag geht eine Windows-Desktop-App.',
+    en: 'I spent more than a year administering this reimbursement process as a project assistant, one day a week — collecting paper receipts, consolidating several Excel files, checking attendance, and calculating reimbursements. That gave me deep process knowledge, but I treated it as a set of assumptions to test rather than as research evidence on its own. I combined insider observation with expert interviews, an administration working meeting, an ongoing participant survey, and artefact analysis, then translated the verified problems into requirements and a working application. The web version showed that the approach worked; the app that goes into daily use is a Windows desktop app.',
+    de: 'Ich habe diesen Erstattungsprozess mehr als ein Jahr als Projektassistentin an einem Tag pro Woche administriert — Papierbelege gesammelt, mehrere Excel-Dateien zusammengeführt, Anwesenheiten geprüft und Erstattungen berechnet. Dadurch kannte ich den Ablauf sehr genau, behandelte dieses Wissen aber als Annahmen, die überprüft werden müssen, nicht als alleinige Forschungsevidenz. Ich kombinierte die Insider-Beobachtung mit Experteninterviews, einem Arbeitstreffen mit der Verwaltung, einer laufenden Teilnehmenden-Umfrage und Artefaktanalyse und übersetzte die bestätigten Probleme anschließend in Anforderungen und eine funktionierende Anwendung. Die Web-Version zeigte, dass der Ansatz funktioniert; in den Alltag geht eine Windows-Desktop-App.',
   },
 
   // A recruiter-scannable narrative near the top of the page.
@@ -242,9 +246,25 @@ export const projectData = {
     },
   ],
 
-  challengeQuote: {
+  glance: {
+    problem: {
     en: 'The problem was not the form. It was the fragmented system around it.',
     de: 'Das Problem war nicht das Formular. Es war das fragmentierte System darum herum.',
+  },
+    did: {
+    en: 'Research, design and code: first a role-based web app, then a Windows desktop app.',
+    de: 'Forschung, Design und Code: zuerst eine rollenbasierte Web-App, dann eine Windows-Desktop-App.',
+  },
+    stands: {
+    en: 'Tested with real data; daily use starts in January 2027.',
+    de: 'Mit echten Daten getestet; der Alltagsbetrieb beginnt im Januar 2027.',
+  },
+  },
+  // Sections whose full text is open without a click.
+  openProse: ['prototype', 'results'],
+  challengeQuote: {
+    en: 'Participants could not see how their amount was calculated or whether their documents had arrived.',
+    de: 'Teilnehmende sahen weder, wie ihr Betrag entsteht, noch ob ihre Unterlagen angekommen waren.',
   },
   challenge: {
     en: 'Travel reimbursement depended on paper attendance records, several Excel files, manual calculations, and hand-offs across nine actors. The same information was copied repeatedly, creating delays and opportunities for mistakes. Participants had no reliable confirmation after submitting documents, no visible calculation, and no claim status. In the ongoing survey, 4/6 respondents did not know how their amount was calculated; to check whether documents had arrived, 4/6 only waited for the money or did not check at all; and 3/6 named waiting or processing time as the hardest part. One traced claim remained unpaid after 43+ days. The failure was structural, not clerical.',
@@ -252,8 +272,8 @@ export const projectData = {
   },
 
   solutionQuote: {
-    en: 'One role-based application connects submission, attendance, calculation, approval, and claim status.',
-    de: 'Eine rollenbasierte Anwendung verbindet Einreichung, Anwesenheit, Berechnung, Freigabe und Antragsstatus.',
+    en: 'Every amount shows its own calculation: ticket price, working days, days present.',
+    de: 'Jeder Betrag zeigt seine Rechnung: Ticketpreis, Arbeitstage, Anwesenheitstage.',
   },
   solution: {
     en: 'I rebuilt the fragmented workflow as one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment. This describes the web version. Hosting was too expensive, so the daily-use app is a desktop app (see below).',
@@ -310,15 +330,15 @@ export const projectData = {
   },
 
   results: {
-    en: 'Tested with real data since November 2026; daily use starts in January 2027. For January to October 2026, 94 of 120 comparable amounts matched the old Excel to the cent, and attendance day counts matched in 104 of 114 cases; not every difference is explained yet. Time saved has not been measured, so I claim none. Colleagues liked the app when I showed it; a formal usability test is still to come.',
-    de: 'Seit November 2026 mit echten Daten getestet; der Alltagsbetrieb beginnt im Januar 2027. Für Januar bis Oktober 2026 stimmten 94 von 120 vergleichbaren Beträgen auf den Cent mit dem alten Excel überein, die Anwesenheitstage in 104 von 114 Fällen; noch nicht jede Abweichung ist erklärt. Eine Zeitersparnis ist nicht gemessen, deshalb behaupte ich keine. Den Kolleg:innen gefiel die App, als ich sie zeigte; ein formaler Usability-Test steht noch aus.',
+    en: 'I checked the desktop app against the old Excel files before relying on it. Not every difference is explained yet. Time saved has not been measured, so I claim none. Colleagues liked the app when I showed it; a formal usability test is still to come.',
+    de: 'Vor dem Einsatz habe ich die Desktop-App mit den alten Excel-Dateien verglichen. Noch nicht jede Abweichung ist erklärt. Eine Zeitersparnis ist nicht gemessen, deshalb behaupte ich keine. Den Kolleg:innen gefiel die App, als ich sie zeigte; ein formaler Usability-Test steht noch aus.',
   },
 
   // German labels carry soft hyphens (\u00AD) at compound joins: in a two-
   // column phone cell these words in spaced capitals are wider than the cell,
   // and a browser without a German hyphenation dictionary would otherwise
   // break them at an arbitrary letter (EXPERTENINTERVIE-WS).
-  resultsAtAGlance: {
+  researchAtAGlance: {
     title: {
       en: 'Research evidence so far',
       de: 'Forschungsevidenz bisher',
@@ -369,6 +389,43 @@ export const projectData = {
     ],
   },
 
+  resultsAtAGlance: {
+    title: {
+    en: 'Checked after building',
+    de: 'Nach dem Bau geprüft',
+  },
+    items: [
+      {
+        value: '94/120',
+        label: {
+          en: 'comparable amounts matched the old Excel to the cent (Jan–Oct 2026)',
+          de: 'vergleichbare Beträge auf den Cent gleich wie im alten Excel (Jan.–Okt. 2026)',
+        },
+      },
+      {
+        value: '104/114',
+        label: {
+          en: 'attendance day counts matched',
+          de: 'Anwesenheitstage stimmten überein',
+        },
+      },
+      {
+        value: '1,966',
+        label: {
+          en: 'automated tests in the desktop app',
+          de: 'automatisierte Tests in der Desktop-App',
+        },
+      },
+      {
+        value: '0',
+        label: {
+          en: 'violations in automated WCAG 2.2 A/AA checks, light and dark (not a full audit)',
+          de: 'Verstöße in automatisierten WCAG-2.2-A/AA-Prüfungen, hell und dunkel (kein vollständiges Audit)',
+        },
+      },
+    ],
+  },
+
   // Kept separate from the research-evidence strip above. These are baseline
   // process facts, not study-result or engineering metrics.
   metrics: [
@@ -377,7 +434,7 @@ export const projectData = {
     { value: '9', label: { en: 'actors across the end-to-end service', de: 'Akteure im End-to-End-Service' } },
     { value: '43+', label: { en: 'days in one traced claim · minimum for that case, not an average', de: 'Tage bei einem nachverfolgten Antrag · Minimum dieses Falls, kein Durchschnitt' } },
   ],
-  metricsIntro: {
+  researchIntro: {
     en: 'Survey findings are reported as counts because the sample is still small.',
     de: 'Umfragebefunde werden als Anzahlen berichtet, weil die Stichprobe noch klein ist.',
   },
@@ -440,6 +497,23 @@ export const projectData = {
   ],
 
   figures: {
+    prototype: [
+      {
+        type: 'image',
+        src: desktopArchitecture,
+        uncropped: true,
+        href: desktopArchitecture,
+        span: 2,
+        className: 'w-full h-auto block',
+        label: { en: 'Architecture', de: 'Architektur' },
+        title: { en: 'What the move changed, and what it kept', de: 'Was der Wechsel änderte und was blieb' },
+        description: { en: 'The calculation rules, the server with its access control, the database and the screens came over from the web app. New are the Windows shell, automatic updates and encrypted backups.', de: 'Berechnungsregeln, Server mit Zugriffskontrolle, Datenbank und Oberflächen kamen aus der Web-App mit. Neu sind die Windows-Hülle, automatische Updates und verschlüsselte Backups.' },
+        alt: { en: 'Four layers: Windows app, local server, shared rules, local data', de: 'Vier Schichten: Windows-App, lokaler Server, gemeinsame Regeln, lokale Daten' },
+        caption: { en: 'Desktop architecture', de: 'Desktop-Architektur' },
+        linkLabel: { en: 'Open full size', de: 'In voller Größe öffnen' },
+      },
+    ],
+
     challenge: [
       {
         type: 'image',
@@ -497,6 +571,36 @@ export const projectData = {
     ],
 
     solution: [
+      {
+        type: 'image',
+        keepOpen: true,
+        src: desktopMonthDetail,
+        uncropped: true,
+        href: desktopMonthDetail,
+        span: 2,
+        className: 'w-full h-auto block',
+        label: { en: 'Desktop app', de: 'Desktop-App' },
+        title: { en: 'One month, one screen, the calculation visible', de: 'Ein Monat, ein Bildschirm, die Rechnung sichtbar' },
+        description: { en: 'Six steps show what is done and what is missing. The amount appears as a formula, so nobody has to trust a number.', de: 'Sechs Schritte zeigen, was erledigt ist und was fehlt. Der Betrag steht als Formel da, niemand muss einer Zahl blind vertrauen.' },
+        alt: { en: 'Month details with a six-step bar, documents and the reimbursement formula, demo data', de: 'Monatsdetails mit Schrittleiste, Belegen und Erstattungsformel, Demodaten' },
+        caption: { en: 'Invented demo data', de: 'Erfundene Demodaten' },
+        linkLabel: { en: 'Open full size', de: 'In voller Größe öffnen' },
+      },
+      {
+        type: 'image',
+        keepOpen: true,
+        src: desktopAttendance,
+        uncropped: true,
+        href: desktopAttendance,
+        span: 2,
+        className: 'w-full h-auto block',
+        label: { en: 'Desktop app', de: 'Desktop-App' },
+        title: { en: 'A whole month without scrolling', de: 'Ein ganzer Monat ohne Scrollen' },
+        description: { en: 'Open days show a yellow question mark, never a zero. Calendar weeks group the days, and names can be hidden.', de: 'Offene Tage zeigen ein gelbes Fragezeichen, nie eine Null. Kalenderwochen gliedern die Tage, Namen lassen sich ausblenden.' },
+        alt: { en: 'Attendance for a whole month with participant IDs, calendar weeks and open days marked, demo data', de: 'Anwesenheit eines Monats mit TN-IDs, Kalenderwochen und markierten offenen Tagen, Demodaten' },
+        caption: { en: 'Invented demo data', de: 'Erfundene Demodaten' },
+        linkLabel: { en: 'Open full size', de: 'In voller Größe öffnen' },
+      },
       {
         type: 'image',
         src: beforeAfterArtefacts,
@@ -583,10 +687,24 @@ export const projectData = {
     design: [
       {
         type: 'image',
+        src: desktopDesignSystem,
+        uncropped: true,
+        href: desktopDesignSystem,
+        span: 2,
+        className: 'w-full h-auto block',
+        label: { en: 'Design system in code', de: 'Designsystem im Code' },
+        title: { en: 'The same parts in light and dark', de: 'Dieselben Bausteine in hell und dunkel' },
+        description: { en: 'States, badges and statuses from the design-system page inside the app. Screens are built from colour tokens, and automated checks run in both themes.', de: 'Zustände, Badges und Status von der Designsystem-Seite in der App. Die Oberflächen nutzen Farb-Tokens, automatische Prüfungen laufen in beiden Themes.' },
+        alt: { en: 'Buttons, badges and statuses of the app shown in light and dark theme', de: 'Knöpfe, Badges und Status der App im hellen und dunklen Theme' },
+        caption: { en: 'From the running app · demo data', de: 'Aus der laufenden App · Demodaten' },
+        linkLabel: { en: 'Open full size', de: 'In voller Größe öffnen' },
+      },
+      {
+        type: 'image',
         src: designSystemSheet,
         span: 2,
         className: 'w-full h-auto block',
-        label: { en: 'Design system', de: 'Designsystem' },
+        label: { en: 'Web version', de: 'Web-Version' },
         title: { en: 'The same role cues from map to screen', de: 'Dieselben Rollenhinweise von der Karte bis zum Screen' },
         description: {
           en: 'The design system carries the role palette from the AS-IS map into the interface and adds the typography, states, buttons, and form patterns needed for the working application.',

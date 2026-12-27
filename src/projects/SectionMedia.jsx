@@ -239,17 +239,21 @@ export default function SectionMedia({ items, flat = false }) {
   // wall of diagrams. Interactive embeds count as the lead when they come
   // first, since they are the most direct evidence.
   if (!flat && items && items.length > 1) {
-    const [lead, ...rest] = items;
+    // Usually one; a project may mark the first few `keepOpen`.
+    let open = 1;
+    while (items[open - 1].keepOpen && items[open]?.keepOpen) open += 1;
+    const lead = items.slice(0, open);
+    const rest = items.slice(open);
     return (
       <>
-        <div data-media-lead="" data-shape={leadShape(lead)}><SectionMediaGrid items={[lead]} /></div>
-        <Disclosure
+        <div data-media-lead="" data-shape={leadShape(lead[0])}><SectionMediaGrid items={lead} /></div>
+        {rest.length > 0 && <Disclosure
           className="mt-8 cs-more-figures"
           label={t("project.calm.moreFigures").replace("{n}", String(rest.length))}
           openLabel={t("project.calm.fewerFigures")}
         >
           <SectionMediaGrid items={rest} />
-        </Disclosure>
+        </Disclosure>}
       </>
     );
   }
@@ -411,7 +415,7 @@ function SectionMediaGrid({ items }) {
               )}
 
               <div
-                style={!isEmbed && !isVideo ? CALM_CROP : undefined}
+                style={!isEmbed && !isVideo && !f.uncropped ? CALM_CROP : undefined}
                 className={`border rule-frame-in [--rule-fill-color:rgb(var(--muted-rgb)/0.3)] overflow-hidden ${
                   isLink
                     ? "transition-colors duration-200 hover:[--rule-line-color:var(--primary-600)]"

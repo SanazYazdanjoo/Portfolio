@@ -78,10 +78,11 @@ describe("ProjectTemplate — at-a-glance strip renders from present fields, not
 // Glance" is a false label — stacking a caption under a wrong heading does
 // not make the heading right.
 describe("ProjectTemplate — metricsIntro", () => {
+  const withIntro = { ...ibsData, metricsIntro: ibsData.researchIntro, researchAtAGlance: undefined };
   it("renders above the grid and replaces the study-shaped eyebrow", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={withIntro} />);
 
-    const intro = screen.getByText(ibsData.metricsIntro.en);
+    const intro = screen.getByText(ibsData.researchIntro.en);
     expect(intro).toBeInTheDocument();
     expect(screen.queryByText("Study at a Glance")).not.toBeInTheDocument();
 
@@ -94,8 +95,8 @@ describe("ProjectTemplate — metricsIntro", () => {
   });
 
   it("renders in German too", () => {
-    renderInGerman(ibsData);
-    expect(screen.getByText(ibsData.metricsIntro.de)).toBeInTheDocument();
+    renderInGerman(withIntro);
+    expect(screen.getByText(ibsData.researchIntro.de)).toBeInTheDocument();
   });
 
   it("renders nothing for a project without the field", () => {

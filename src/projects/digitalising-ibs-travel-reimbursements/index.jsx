@@ -119,7 +119,7 @@ const projectDataWithInteractiveMedia = {
   ...projectData,
   figures: {
     ...projectData.figures,
-    design: [FIGMA_DESIGN_SYSTEM],
+    design: [projectData.figures.design[0], FIGMA_DESIGN_SYSTEM],
     wireframe: wireframeFigures,
   },
 };

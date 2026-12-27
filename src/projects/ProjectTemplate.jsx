@@ -382,6 +382,13 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                       {/* Participant voices argue the brief, so they sit
                           with the Challenge — see template/ParticipantVoices. */}
                       {id === "challenge" && <ParticipantVoices voices={meta.participantVoices} />}
+                      {/* Research numbers sit with the problem they
+                          describe, when a project keeps its results strip
+                          for checks made after building. */}
+                      {id === "challenge" && meta.researchAtAGlance && (
+                        <MetricsStrip metrics={meta.researchAtAGlance.items}
+                          title={meta.researchAtAGlance.title} intro={meta.researchIntro} />
+                      )}
                       <SectionMedia items={meta.figures?.[id]} />
                     </Prose>
                   </ContentSection>
@@ -443,7 +450,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   isOpen={openSections.has("prototype")} onToggle={() => toggleSection("prototype")}
                   staggerDelayMs={staggerDelayFor("prototype")}
                   kicker={kickerFor("prototype")} heading={headingFor("prototype")}>
-                  {meta.prototype && <CalmProse text={meta.prototype} />}
+                  {meta.prototype && <CalmProse text={meta.prototype} defaultOpen={meta.openProse?.includes("prototype")} />}
 
                   {meta.prototypeUrl && (
                     <PrototypeLink
@@ -528,7 +535,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                           {t("project.results.pendingNotice")}
                         </p>
                       )}
-                      {meta.results && <CalmProse text={meta.results} />}
+                      {meta.results && <CalmProse text={meta.results} defaultOpen={meta.openProse?.includes("results")} />}
                       <SectionMedia items={meta.figures?.results} />
 
                       <MetricsStrip metrics={glanceItems} title={glance?.title}

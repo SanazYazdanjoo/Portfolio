@@ -41,9 +41,9 @@ export function Disclosure({ label, openLabel, children, className = "" }) {
  * one click away. The key sentence is the section's pull-quote when it has
  * one (already written to summarise it), otherwise its own first sentence.
  */
-export function CalmProse({ text, quote, children }) {
+export function CalmProse({ text, quote, defaultOpen = false, children }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const restId = useId();
   if (!text) return children ?? null;
   const hasQuote = typeof quote === "string" && quote.length > 0;
@@ -96,12 +96,12 @@ export function CalmProse({ text, quote, children }) {
 export function AtAGlance({ meta }) {
   const { t } = useTranslation();
   const cells = [
-    { key: "problem", label: t("project.calm.problem"), text: meta.challengeQuote || firstSentence(meta.challenge) },
-    { key: "did", label: t("project.calm.did"), text: meta.solutionQuote || firstSentence(meta.solution) },
+    { key: "problem", label: t("project.calm.problem"), text: meta.glance?.problem || meta.challengeQuote || firstSentence(meta.challenge) },
+    { key: "did", label: t("project.calm.did"), text: meta.glance?.did || meta.solutionQuote || firstSentence(meta.solution) },
     {
       key: "stands",
       label: t("project.calm.stands"),
-      text: firstSentence(meta.results) || firstSentence(meta.outcome?.body),
+      text: meta.glance?.stands || firstSentence(meta.results) || firstSentence(meta.outcome?.body),
     },
   ].filter((c) => c.text);
   if (cells.length < 2) return null;

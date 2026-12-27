@@ -95,6 +95,9 @@ export const RENDERED_FIELDS = [
   "designSystemUrl",
   "prototype", "prototypeUrl", "prototypeUrlLabel", "accessibility", "methodology",
   "methodologyQuote", "methods", "techStack", "results", "resultsAtAGlance",
+  // Optional texts for the summary under the title, sections that open
+  // unclamped, and a research strip inside the Challenge section.
+  "glance", "openProse", "researchAtAGlance", "researchIntro",
   "metrics", "metricsIntro", "verbatims", "verbatimsIn", "outcome", "notBuilt",
   "implications", "limitations", "phases", "phasesIntro", "conclusion", "figures",
   // Per-project heading overrides, keyed by section id. Each entry may carry
