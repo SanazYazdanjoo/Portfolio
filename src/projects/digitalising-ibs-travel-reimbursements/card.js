@@ -42,11 +42,11 @@ export default {
   cardStats: [
     { value: '25', label: { en: 'evidence-graded problems', de: 'Probleme mit Evidenzgrad' } },
     { value: '9', label: { en: 'actors · 13 steps · 4 loops', de: 'Akteure · 13 Schritte · 4 Schleifen' } },
-    { value: { en: '1,810', de: '1.810' }, label: { en: 'automated tests', de: 'automatisierte Tests' } },
+    { value: { en: '1,966', de: '1.966' }, label: { en: 'automated tests', de: 'automatisierte Tests' } },
   ],
   cardOutcome: {
-    en: 'Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the demo.',
-    de: 'Research kartierte 13 Schritte, änderte eine Priorität, ergänzte 6 übersehene Probleme und übertrug das 9-Akteure-Farbmodell in die Demo.',
+    en: 'Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the app.',
+    de: 'Research kartierte 13 Schritte, änderte eine Priorität, ergänzte 6 übersehene Probleme und übertrug das 9-Akteure-Farbmodell in die App.',
   },
   cardImage: cardClaimTable,
   // Alt text for the real artefact the homepage card reveals on hover/focus.

@@ -32,15 +32,15 @@ export default {
     "date": "12/2024 – Present",
     "impactMetrics": [
      "13-step paper process, 4 return loops, 9 actors",
-     "1,810 automated tests, CI-enforced requirement traceability",
+     "1,966 automated tests, CI-enforced requirement traceability",
      "25 problems documented, each evidence-graded"
     ],
     "tasks": [
-     "Rebuilt a 13-step paper travel-reimbursement process as a web application, working alone from the process analysis through requirements, build and testing. Deployment for daily use is pending.",
+     "Rebuilt a 13-step paper travel-reimbursement process as a web application, working alone from the process analysis through requirements, build and testing. Then turned it into a Windows desktop app, because hosting was above budget. Daily use starts in January 2027.",
      "Mapped the as-is process across 9 actor roles, 13 steps and 4 return loops with UML swimlanes, 5W1H and stakeholder mapping, drawing on a year of running the process myself, 2 expert interviews, a session with the admin team and an open participant survey (n=6, self-selected). That produced 25 documented problems, each graded by strength of evidence and traced into numbered FR/NFR requirements. I wrote the survey to falsify my own assumptions; it reversed one of my priorities and surfaced 6 problems I had missed.",
      "Built it in React, TypeScript, Node.js/Fastify and SQLite. Five roles have their own scoped navigation and route guards, four of them a separate home screen, and a role-keyed transition table in the repository layer decides which status changes each role may make. Every screen calculates the reimbursement amount through the same pure domain package. I wireframed the screens and pulled the design system out before the high-fidelity screens, so the 9 lane colours of the process diagram carry through as the role palette.",
-     "Wrote 1,810 automated tests across 128 files and run all of them in CI. The build fails if code cites a requirement id with no row in the register, or if the CSS colour tokens and the Tailwind config drift apart. Security is session auth with argon2id, a timing-safe login, CSRF protection, rate limits and default-deny access control in the repository layer, and participant data stays in a local SQLite database.",
-     "Designed the summative task-based evaluation and built it into the app, with guided tasks per role, a pseudonymous event log and an end-of-session questionnaire. Running it on myself first caught three bugs in the instruments. The sessions are not yet run. Prototype: ibs-fktn.vercel.app (demo data)."
+     "Wrote 1,966 automated tests for the desktop app and run them in CI. The build fails if code cites a requirement id with no row in the register, or if the CSS colour tokens and the Tailwind config drift apart. Security is session auth with argon2id, a timing-safe login, CSRF protection, rate limits and default-deny access control in the repository layer, and participant data stays in a local SQLite database.",
+     "Designed the summative task-based evaluation and built it into the app, with guided tasks per role, a pseudonymous event log and an end-of-session questionnaire. Running it on myself first caught three bugs in the instruments. The sessions are not yet run."
     ],
     "arcNote": "The full chain in one project: research inside the process, evidence-graded problems, numbered requirements, a working application, and an instrumented evaluation."
    },
@@ -685,16 +685,16 @@ export default {
     },
     {
      "stage": "Implementation",
-     "note": "One React/TypeScript application with a Fastify backend: five role views, and an amount that is recomputed on every screen with its calculation trace visible."
+     "note": "One React/TypeScript code base: first a role-based web app, then a Windows desktop app (Electron, SQLite). The amount is calculated by shared rules, with the calculation visible."
     },
     {
      "stage": "Quality",
-     "note": "1,810 automated tests, session authentication, CSRF and rate limits, local-only participant data, and bundle scans for stray hostnames and real names."
+     "note": "1,966 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code."
     },
     {
      "stage": "Validation",
      "pending": true,
-     "note": "A summative usability evaluation is instrumented into the app — guided tasks, a pseudonymous event log, a questionnaire. Built into the app and ready for the pilot."
+     "note": "For January to October 2026, 94 of 120 comparable amounts matched the old Excel to the cent. A usability test with colleagues is still to come."
     }
    ],
    "techStack": [
@@ -738,19 +738,18 @@ export default {
      "label": "days in one traced claim · minimum for that case, not an average"
     }
    ],
-   "about": "I spent more than a year administering this reimbursement process as a project assistant — collecting paper receipts, consolidating several Excel files, checking attendance, and calculating reimbursements. That gave me deep process knowledge, but I treated it as a set of assumptions to test rather than as research evidence on its own. I combined insider observation with expert interviews, an administration working meeting, an ongoing participant survey, and artefact analysis, then translated the verified problems into requirements and a working application. The demo is deployed for team feedback.",
-   "challenge": "Travel reimbursement depended on paper attendance records, several Excel files, manual calculations, and hand-offs across nine actors. The same information was copied repeatedly, creating delays and opportunities for mistakes. Participants had no reliable confirmation after submitting documents, no visible calculation, and no claim status. In the ongoing survey, 4/6 respondents did not know how their amount was calculated, 5/6 had no reliable way to know whether their documents had arrived, and 4/6 named processing time as their main difficulty. One traced claim remained unpaid after 43+ days. The failure was structural, not clerical.",
-   "solution": "I rebuilt the fragmented workflow as one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment. It runs as a demo on fictional data; deployment for daily use is still pending.",
+   "about": "I spent more than a year administering this reimbursement process as a project assistant — collecting paper receipts, consolidating several Excel files, checking attendance, and calculating reimbursements. That gave me deep process knowledge, but I treated it as a set of assumptions to test rather than as research evidence on its own. I combined insider observation with expert interviews, an administration working meeting, an ongoing participant survey, and artefact analysis, then translated the verified problems into requirements and a working application. The web version showed that the approach worked; the app that goes into daily use is a Windows desktop app.",
+   "challenge": "Travel reimbursement depended on paper attendance records, several Excel files, manual calculations, and hand-offs across nine actors. The same information was copied repeatedly, creating delays and opportunities for mistakes. Participants had no reliable confirmation after submitting documents, no visible calculation, and no claim status. In the ongoing survey, 4/6 respondents did not know how their amount was calculated; to check whether documents had arrived, 4/6 only waited for the money or did not check at all; and 3/6 named waiting or processing time as the hardest part. One traced claim remained unpaid after 43+ days. The failure was structural, not clerical.",
+   "solution": "I rebuilt the fragmented workflow as one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment. This describes the web version. Hosting was too expensive, so the daily-use app is a desktop app (see below).",
    "design": "I carried the research model into the interface instead of inventing a separate visual language. The role colours from the AS-IS swimlane map became the application role palette, supported by a compact type scale, status chips, note states, buttons, and form states. This keeps the same actor cues visible from research artefact to working screen.",
    "wireframe": "I used low-fidelity wireframes to resolve information hierarchy and workflow logic against the numbered requirements before applying visual styling. The high-fidelity version kept the same structure and added the final attendance vocabulary, morning/afternoon states, role cues, exception highlighting, and completion feedback. The comparison below shows the same attendance-month screen from sketch to wireframe to deployed view.",
    "methodology": "The research-to-build chain is explicit. I treated insider observations as hypotheses, checked them through interviews, the administration working session, the ongoing participant survey, and artefact analysis, then clustered the evidence into a 25-problem register with evidence grades. Those problems became numbered requirements, information architecture, state rules, and wireframes. One example closes the loop: 4/6 respondents did not understand the reimbursement calculation → transparent calculation became a requirement → one shared calculation module now produces a visible formula trace → automated tests protect the requirement links. The same traceability also exposes gaps: confirmation after submission is only partially implemented, so the page does not present it as solved.",
-   "results": "The working demo is deployed for team feedback, and internal testing has already caught three instrumentation bugs. The instrumented usability evaluation is the next step; processing time, errors and adoption will be reported from it.",
+   "results": "Tested with real data since November 2026; daily use starts in January 2027. For January to October 2026, 94 of 120 comparable amounts matched the old Excel to the cent, and attendance day counts matched in 104 of 114 cases; not every difference is explained yet. Time saved has not been measured, so I claim none. Colleagues liked the app when I showed it; a formal usability test is still to come.",
    "limitations": [
     "Evidence base: a self-selected participant survey (n=6, blended/online cohort only) and two expert interviews (project management, accounting); lecturers’ steps are mapped from artefacts.",
     "The 43+ days are the minimum for one traced claim, not an average.",
-    "Next: run the instrumented usability evaluation with real users — guided tasks, event log and questionnaire.",
-    "Next: switch on the digital signature, which is built and waiting for finance and data-protection approval.",
-    "Next: extend phone support from the participant upload to the full signed-in app, and connect the payment step, which is still manual."
+    "Next: start daily use in January 2027 and measure how long a monthly cycle takes.",
+    "Next: a usability test with colleagues, and the same survey with the on-site course."
    ],
    "process": [
     {
@@ -784,8 +783,8 @@ export default {
     {
      "phase": "deliver",
      "type": "Evaluation",
-     "title": "Deploy first, measure the change next",
-     "annotation": "The demo is deployed for stakeholder feedback. Guided tasks, pseudonymous local event logging, and an end-of-session questionnaire are already built into the application for the formal usability evaluation."
+     "title": "Check against real data, then measure the change",
+     "annotation": "I tested the desktop app with real data and compared its results with the old Excel files. Daily use starts in January 2027. A formal usability test with colleagues has not run yet."
     }
    ],
    "verbatims": [
@@ -795,14 +794,14 @@ export default {
     },
     {
      "quote": "The processing time is the hardest part for me.",
-     "attribution": "Survey respondent · four of six named processing time as their main difficulty · translated from German"
+     "attribution": "Survey respondent · three of six named waiting or processing time as the hardest part · translated from German"
     },
     {
      "quote": "I don’t check it.",
      "attribution": "Survey respondent on knowing whether submitted documents arrived · translated from German"
     }
    ],
-   "cardOutcome": "Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the demo."
+   "cardOutcome": "Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the app."
   },
   {
    "title": "Encouraging Social Interactions in Hybrid Work",

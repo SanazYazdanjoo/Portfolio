@@ -4,7 +4,7 @@
 // document/artefact analysis, the AS-IS process map, the problem register, and the
 // implemented application verified against the project codebase.
 //
-// Status honesty: the deployed demo is used for stakeholder feedback, but formal
+// Status honesty: the desktop app is tested with real data, but formal
 // task-based usability evaluation has not run yet. Baseline/problem evidence is
 // reported as observed counts or single-case measurements; no post-launch impact is
 // claimed before it is measured.
@@ -37,8 +37,8 @@ export const projectData = {
   },
 
   stage: {
-    en: 'Working demo · pilot-ready',
-    de: 'Lauffähige Demo · bereit für den Pilotbetrieb',
+    en: 'Desktop app · tested with real data',
+    de: 'Desktop-App · mit echten Daten getestet',
   },
   timeline: {
     en: '2026 · ongoing',
@@ -78,9 +78,9 @@ export const projectData = {
       heading: { en: 'Structure first, visual detail second', de: 'Erst Struktur, dann visuelles Detail' },
     },
     prototype: {
-      label: { en: 'Prototype', de: 'Prototyp' },
-      kicker: { en: '07 · Working build', de: '07 · Funktionierender Build' },
-      heading: { en: 'A deployed demo the team can use', de: 'Eine bereitgestellte Demo für das Team' },
+      label: { en: 'Desktop app', de: 'Desktop-App' },
+      kicker: { en: '07 · A constraint changed the plan', de: '07 · Eine Vorgabe änderte den Plan' },
+      heading: { en: 'From web app to desktop app', de: 'Von der Web-App zur Desktop-App' },
     },
     methodology: {
       label: { en: 'Research → build', de: 'Research → Build' },
@@ -100,8 +100,8 @@ export const projectData = {
   },
 
   about: {
-    en: 'I spent more than a year administering this reimbursement process as a project assistant — collecting paper receipts, consolidating several Excel files, checking attendance, and calculating reimbursements. That gave me deep process knowledge, but I treated it as a set of assumptions to test rather than as research evidence on its own. I combined insider observation with expert interviews, an administration working meeting, an ongoing participant survey, and artefact analysis, then translated the verified problems into requirements and a working application. The demo is deployed for team feedback.',
-    de: 'Ich habe diesen Erstattungsprozess mehr als ein Jahr als Projektassistentin administriert — Papierbelege gesammelt, mehrere Excel-Dateien zusammengeführt, Anwesenheiten geprüft und Erstattungen berechnet. Dadurch kannte ich den Ablauf sehr genau, behandelte dieses Wissen aber als Annahmen, die überprüft werden müssen, nicht als alleinige Forschungsevidenz. Ich kombinierte die Insider-Beobachtung mit Experteninterviews, einem Arbeitstreffen mit der Verwaltung, einer laufenden Teilnehmenden-Umfrage und Artefaktanalyse und übersetzte die bestätigten Probleme anschließend in Anforderungen und eine funktionierende Anwendung. Die Demo ist für Team-Feedback bereitgestellt.',
+    en: 'I spent more than a year administering this reimbursement process as a project assistant — collecting paper receipts, consolidating several Excel files, checking attendance, and calculating reimbursements. That gave me deep process knowledge, but I treated it as a set of assumptions to test rather than as research evidence on its own. I combined insider observation with expert interviews, an administration working meeting, an ongoing participant survey, and artefact analysis, then translated the verified problems into requirements and a working application. The web version showed that the approach worked; the app that goes into daily use is a Windows desktop app.',
+    de: 'Ich habe diesen Erstattungsprozess mehr als ein Jahr als Projektassistentin administriert — Papierbelege gesammelt, mehrere Excel-Dateien zusammengeführt, Anwesenheiten geprüft und Erstattungen berechnet. Dadurch kannte ich den Ablauf sehr genau, behandelte dieses Wissen aber als Annahmen, die überprüft werden müssen, nicht als alleinige Forschungsevidenz. Ich kombinierte die Insider-Beobachtung mit Experteninterviews, einem Arbeitstreffen mit der Verwaltung, einer laufenden Teilnehmenden-Umfrage und Artefaktanalyse und übersetzte die bestätigten Probleme anschließend in Anforderungen und eine funktionierende Anwendung. Die Web-Version zeigte, dass der Ansatz funktioniert; in den Alltag geht eine Windows-Desktop-App.',
   },
 
   // A recruiter-scannable narrative near the top of the page.
@@ -174,12 +174,12 @@ export const projectData = {
       phase: 'deliver',
       type: { en: 'Evaluation', de: 'Evaluation' },
       title: {
-        en: 'Deploy first, measure the change next',
-        de: 'Erst bereitstellen, dann die Veränderung messen',
+        en: 'Check against real data, then measure the change',
+        de: 'Erst mit echten Daten prüfen, dann die Veränderung messen',
       },
       annotation: {
-        en: 'The demo is deployed for stakeholder feedback. Guided tasks, pseudonymous local event logging, and an end-of-session questionnaire are already built into the application for the formal usability evaluation.',
-        de: 'Die Demo ist für Stakeholder-Feedback bereitgestellt. Geführte Aufgaben, pseudonyme lokale Ereignisprotokolle und ein Abschlussfragebogen sind bereits für die formale Usability-Evaluation in die Anwendung integriert.',
+        en: 'I tested the desktop app with real data and compared its results with the old Excel files. Daily use starts in January 2027. A formal usability test with colleagues has not run yet.',
+        de: 'Ich testete die Desktop-App mit echten Daten und verglich ihre Ergebnisse mit den alten Excel-Dateien. Der Alltagsbetrieb beginnt im Januar 2027. Ein formaler Usability-Test mit Kolleg:innen steht noch aus.',
       },
     },
   ],
@@ -221,23 +221,23 @@ export const projectData = {
     {
       stage: { en: 'Implementation', de: 'Implementierung' },
       note: {
-        en: 'One React/TypeScript application with a Fastify backend: five role views, and an amount that is recomputed on every screen with its calculation trace visible.',
-        de: 'Eine React/TypeScript-Anwendung mit Fastify-Backend: fünf Rollenansichten und ein Betrag, der auf jedem Screen neu berechnet wird, mit sichtbarem Rechenweg.',
+        en: 'One React/TypeScript code base: first a role-based web app, then a Windows desktop app (Electron, SQLite). The amount is calculated by shared rules, with the calculation visible.',
+        de: 'Eine React/TypeScript-Codebasis: zuerst eine rollenbasierte Web-App, dann eine Windows-Desktop-App (Electron, SQLite). Der Betrag entsteht aus gemeinsamen Regeln, mit sichtbarem Rechenweg.',
       },
     },
     {
       stage: { en: 'Quality', de: 'Qualität' },
       note: {
-        en: '1,810 automated tests, session authentication, CSRF and rate limits, local-only participant data, and bundle scans for stray hostnames and real names.',
-        de: '1.810 automatisierte Tests, Session-Authentifizierung, CSRF und Rate-Limits, nur lokal gehaltene Teilnehmendendaten und Bundle-Scans auf fremde Hostnamen und echte Namen.',
+        en: '1,966 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code.',
+        de: '1.966 automatisierte Tests plus End-to-End-Test bei jedem Build, automatisierte Barrierefreiheitsprüfungen, verschlüsselte Backups, nur lokal gehaltene Teilnehmendendaten und Privacy-Scans auf echte Daten im Code.',
       },
     },
     {
       stage: { en: 'Validation', de: 'Validierung' },
       pending: true,
       note: {
-        en: 'A summative usability evaluation is instrumented into the app — guided tasks, a pseudonymous event log, a questionnaire. Built into the app and ready for the pilot.',
-        de: 'Eine summative Usability-Evaluation ist in die App instrumentiert — geführte Aufgaben, ein pseudonymes Ereignisprotokoll, ein Fragebogen. In die App eingebaut und bereit für den Pilotbetrieb.',
+        en: 'For January to October 2026, 94 of 120 comparable amounts matched the old Excel to the cent. A usability test with colleagues is still to come.',
+        de: 'Für Januar bis Oktober 2026 stimmten 94 von 120 vergleichbaren Beträgen auf den Cent mit dem alten Excel überein. Ein Usability-Test mit Kolleg:innen steht noch aus.',
       },
     },
   ],
@@ -247,8 +247,8 @@ export const projectData = {
     de: 'Das Problem war nicht das Formular. Es war das fragmentierte System darum herum.',
   },
   challenge: {
-    en: 'Travel reimbursement depended on paper attendance records, several Excel files, manual calculations, and hand-offs across nine actors. The same information was copied repeatedly, creating delays and opportunities for mistakes. Participants had no reliable confirmation after submitting documents, no visible calculation, and no claim status. In the ongoing survey, 4/6 respondents did not know how their amount was calculated, 5/6 had no reliable way to know whether their documents had arrived, and 4/6 named processing time as their main difficulty. One traced claim remained unpaid after 43+ days. The failure was structural, not clerical.',
-    de: 'Die Fahrtkostenerstattung hing von Anwesenheitslisten auf Papier, mehreren Excel-Dateien, manuellen Berechnungen und Übergaben zwischen neun Akteuren ab. Dieselben Informationen wurden mehrfach übertragen, wodurch Verzögerungen und Fehlerquellen entstanden. Teilnehmende erhielten nach der Einreichung keine verlässliche Bestätigung, sahen die Berechnung nicht und hatten keinen sichtbaren Antragsstatus. In der laufenden Umfrage wussten 4/6 Befragte nicht, wie ihr Betrag berechnet wird, 5/6 hatten keine verlässliche Möglichkeit zu erkennen, ob ihre Unterlagen angekommen waren, und 4/6 nannten die Bearbeitungszeit als größte Schwierigkeit. Ein nachverfolgter Antrag war nach 43+ Tagen noch nicht ausgezahlt. Das Problem war strukturell, nicht nur administrativ.',
+    en: 'Travel reimbursement depended on paper attendance records, several Excel files, manual calculations, and hand-offs across nine actors. The same information was copied repeatedly, creating delays and opportunities for mistakes. Participants had no reliable confirmation after submitting documents, no visible calculation, and no claim status. In the ongoing survey, 4/6 respondents did not know how their amount was calculated; to check whether documents had arrived, 4/6 only waited for the money or did not check at all; and 3/6 named waiting or processing time as the hardest part. One traced claim remained unpaid after 43+ days. The failure was structural, not clerical.',
+    de: 'Die Fahrtkostenerstattung hing von Anwesenheitslisten auf Papier, mehreren Excel-Dateien, manuellen Berechnungen und Übergaben zwischen neun Akteuren ab. Dieselben Informationen wurden mehrfach übertragen, wodurch Verzögerungen und Fehlerquellen entstanden. Teilnehmende erhielten nach der Einreichung keine verlässliche Bestätigung, sahen die Berechnung nicht und hatten keinen sichtbaren Antragsstatus. In der laufenden Umfrage wussten 4/6 Befragte nicht, wie ihr Betrag berechnet wird; ob Unterlagen angekommen waren, erfuhren 4/6 nur durch Warten auf das Geld oder prüften es gar nicht; und 3/6 nannten Warte- bzw. Bearbeitungszeit als größte Schwierigkeit. Ein nachverfolgter Antrag war nach 43+ Tagen noch nicht ausgezahlt. Das Problem war strukturell, nicht nur administrativ.',
   },
 
   solutionQuote: {
@@ -256,8 +256,8 @@ export const projectData = {
     de: 'Eine rollenbasierte Anwendung verbindet Einreichung, Anwesenheit, Berechnung, Freigabe und Antragsstatus.',
   },
   solution: {
-    en: 'I rebuilt the fragmented workflow as one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment. It runs as a demo on fictional data; deployment for daily use is still pending.',
-    de: 'Ich habe den fragmentierten Ablauf als eine rollenbasierte Anwendung neu aufgebaut: für Anwesenheit, das Einreichen von Nachweisen, Erstattungsberechnung, Freigabe und Statusverfolgung. Teilnehmende können Dokumente hochladen und den Zustand ihres Antrags sehen; Mitarbeitende arbeiten mit denselben Anwesenheits- und Erstattungsdaten, statt Informationen zwischen Tabellen zu kopieren. Berechnungen werden aus gemeinsamen Regeln neu erzeugt und die Formel bleibt für Prüfende nachvollziehbar. Der Upload-Pfad für Teilnehmende ist für die Smartphone-Nutzung ausgelegt, und das System deckt den Ablauf bis zur Auszahlung ab. Es läuft als Demo mit fiktiven Daten; der Produktivbetrieb steht noch aus.',
+    en: 'I rebuilt the fragmented workflow as one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment. This describes the web version. Hosting was too expensive, so the daily-use app is a desktop app (see below).',
+    de: 'Ich habe den fragmentierten Ablauf als eine rollenbasierte Anwendung neu aufgebaut: für Anwesenheit, das Einreichen von Nachweisen, Erstattungsberechnung, Freigabe und Statusverfolgung. Teilnehmende können Dokumente hochladen und den Zustand ihres Antrags sehen; Mitarbeitende arbeiten mit denselben Anwesenheits- und Erstattungsdaten, statt Informationen zwischen Tabellen zu kopieren. Berechnungen werden aus gemeinsamen Regeln neu erzeugt und die Formel bleibt für Prüfende nachvollziehbar. Der Upload-Pfad für Teilnehmende ist für die Smartphone-Nutzung ausgelegt, und das System deckt den Ablauf bis zur Auszahlung ab. Dies beschreibt die Web-Version. Hosting war zu teuer, deshalb ist die App für den Alltag eine Desktop-App (siehe unten).',
   },
 
   design: {
@@ -305,18 +305,13 @@ export const projectData = {
   ],
 
   prototype: {
-    en: 'The demo interface is in German. No login is needed: pick a role button on the start page, for example Admin. The Vercel demo runs in the browser on fictional data so it can be shared safely with the team and portfolio visitors. It exposes the working role views and the current claim-state logic rather than simulating a finished production system. The participant upload path supports phone-oriented use. Guided evaluation tasks, local pseudonymous event logging, and an end-of-session questionnaire are already integrated, ready for formal sessions once the application is used in daily work.',
-    de: 'Eine Anmeldung ist nicht nötig: einfach auf der Startseite eine Rolle wählen, zum Beispiel Admin. Die Vercel-Demo läuft im Browser mit fiktiven Daten und kann deshalb sicher mit dem Team und Portfolio-Besuchenden geteilt werden. Sie zeigt die funktionierenden Rollenansichten und die aktuelle Statuslogik, statt ein fertiges Produktivsystem zu simulieren. Der Upload-Pfad für Teilnehmende unterstützt die Smartphone-orientierte Nutzung. Geführte Evaluationsaufgaben, lokale pseudonyme Ereignisprotokolle und ein Abschlussfragebogen sind bereits integriert und für formale Sitzungen vorbereitet, sobald die Anwendung im Arbeitsalltag eingesetzt wird.',
-  },
-  prototypeUrl: 'https://ibs-fktn.vercel.app/',
-  prototypeUrlLabel: {
-    en: 'Open live demo',
-    de: 'Live-Demo öffnen',
+    en: 'The web app, shown as a Vercel demo on fictional data, covered most of the work and the team liked it, but IT’s quote for hosting, domain and maintenance was above the budget. I turned it into a Windows desktop app with almost no running cost. It works offline, updates itself and makes encrypted backups. The trade-off: it is installed on each computer, only one person can change data at a time, and participants no longer log in; staff record their documents.\n\nIn December 2026 I improved it on real data: the most urgent cases come first on the start page, a follow-up message to a participant takes one click, unknown values show as “?” instead of zero, attendance can be entered on weekends with a warning, and a whole month fits on one screen.',
+    de: 'Die Web-App, als Vercel-Demo mit fiktiven Daten gezeigt, deckte den Großteil der Arbeit ab und das Team mochte sie, aber das Angebot der IT für Hosting, Domain und Wartung lag über dem Budget. Ich machte daraus eine Windows-Desktop-App mit fast keinen laufenden Kosten. Sie funktioniert offline, aktualisiert sich selbst und erstellt verschlüsselte Backups. Der Preis: Sie wird auf jedem Rechner installiert, nur eine Person kann gleichzeitig Daten ändern, und Teilnehmende melden sich nicht mehr an; die Mitarbeitenden erfassen ihre Unterlagen.\n\nIm Dezember 2026 verbesserte ich sie an echten Daten: Die dringendsten Fälle stehen auf der Startseite oben, eine Nachfrage an Teilnehmende braucht einen Klick, unbekannte Werte erscheinen als „?“ statt als Null, Anwesenheit lässt sich mit Warnhinweis auch am Wochenende eintragen, und ein ganzer Monat passt auf einen Bildschirm.',
   },
 
   results: {
-    en: 'The working demo is deployed for team feedback, and internal testing has already caught three instrumentation bugs. The instrumented usability evaluation is the next step; processing time, errors and adoption will be reported from it.',
-    de: 'Die funktionierende Demo ist für Team-Feedback bereitgestellt, und interne Tests haben bereits drei Fehler in der Evaluationsinstrumentierung aufgedeckt. Die instrumentierte Usability-Evaluation ist der nächste Schritt; Bearbeitungszeit, Fehler und Adoption werden daraus berichtet.',
+    en: 'Tested with real data since November 2026; daily use starts in January 2027. For January to October 2026, 94 of 120 comparable amounts matched the old Excel to the cent, and attendance day counts matched in 104 of 114 cases; not every difference is explained yet. Time saved has not been measured, so I claim none. Colleagues liked the app when I showed it; a formal usability test is still to come.',
+    de: 'Seit November 2026 mit echten Daten getestet; der Alltagsbetrieb beginnt im Januar 2027. Für Januar bis Oktober 2026 stimmten 94 von 120 vergleichbaren Beträgen auf den Cent mit dem alten Excel überein, die Anwesenheitstage in 104 von 114 Fällen; noch nicht jede Abweichung ist erklärt. Eine Zeitersparnis ist nicht gemessen, deshalb behaupte ich keine. Den Kolleg:innen gefiel die App, als ich sie zeigte; ein formaler Usability-Test steht noch aus.',
   },
 
   // German labels carry soft hyphens (\u00AD) at compound joins: in a two-
@@ -358,10 +353,10 @@ export const projectData = {
         },
       },
       {
-        value: '5/6',
+        value: '4/6',
         label: {
-          en: 'had no reliable way to know whether documents had arrived',
-          de: 'hatten keine verlässliche Möglichkeit zu wissen, ob Unter\u00ADlagen angekommen waren',
+          en: 'only waited or did not check whether documents had arrived',
+          de: 'warteten nur oder prüften nicht, ob Unter­lagen angekommen waren',
         },
       },
       {
@@ -401,16 +396,12 @@ export const projectData = {
       de: 'Die 43+ Tage sind das Minimum für einen nachverfolgten Antrag, kein Durchschnitt.',
     },
     {
-      en: 'Next: run the instrumented usability evaluation with real users — guided tasks, event log and questionnaire.',
-      de: 'Als Nächstes: die instrumentierte Usability-Evaluation mit echten Nutzenden durchführen — geführte Aufgaben, Ereignisprotokoll und Fragebogen.',
+      en: 'Next: start daily use in January 2027 and measure how long a monthly cycle takes.',
+      de: 'Als Nächstes: im Januar 2027 den Alltagsbetrieb starten und messen, wie lange ein Monatsdurchlauf dauert.',
     },
     {
-      en: 'Next: switch on the digital signature, which is built and waiting for finance and data-protection approval.',
-      de: 'Als Nächstes: die digitale Unterschrift aktivieren, die gebaut ist und auf die Freigabe durch Finanzen und Datenschutz wartet.',
-    },
-    {
-      en: 'Next: extend phone support from the participant upload to the full signed-in app, and connect the payment step, which is still manual.',
-      de: 'Als Nächstes: die Smartphone-Unterstützung vom Upload für Teilnehmende auf die gesamte angemeldete App ausweiten und den noch manuellen Auszahlungsschritt anbinden.',
+      en: 'Next: a usability test with colleagues, and the same survey with the on-site course.',
+      de: 'Als Nächstes: ein Usability-Test mit Kolleg:innen und dieselbe Umfrage im Präsenzkurs.',
     },
   ],
 
@@ -432,8 +423,8 @@ export const projectData = {
         de: 'Die Bearbeitungszeit ist für mich am schwierigsten.',
       },
       attribution: {
-        en: 'Survey respondent · four of six named processing time as their main difficulty · translated from German',
-        de: 'Umfrageteilnehmende:r · vier von sechs nannten die Bearbeitungszeit als größte Schwierigkeit',
+        en: 'Survey respondent · three of six named waiting or processing time as the hardest part · translated from German',
+        de: 'Umfrageteilnehmende:r · drei von sechs nannten Warte- oder Bearbeitungszeit als größte Schwierigkeit',
       },
     },
     {
@@ -536,10 +527,9 @@ export const projectData = {
       {
         type: 'image',
         src: prototypeScreenshot,
-        href: 'https://ibs-fktn.vercel.app/#/admin',
         span: 2,
         className: 'w-full h-auto block',
-        label: { en: 'Working demo · Admin view', de: 'Funktionierende Demo · Admin-Ansicht' },
+        label: { en: 'Web version · Admin view', de: 'Web-Version · Admin-Ansicht' },
         title: { en: 'Missing information and claim state in one view', de: 'Fehlende Informationen und Antragsstatus in einer Ansicht' },
         description: {
           en: 'The admin table brings receipts, attendance, calculated amount, and claim state together so staff no longer have to assemble the same picture across separate spreadsheets.',
@@ -549,8 +539,7 @@ export const projectData = {
           en: 'Admin dashboard showing participants, transport method, missing documents, calculated amounts, and claim states',
           de: 'Admin-Dashboard mit Teilnehmenden, Verkehrsmittel, fehlenden Dokumenten, berechneten Beträgen und Antragsstatus',
         },
-        caption: { en: 'Admin table in the deployed demo', de: 'Admin-Tabelle in der bereitgestellten Demo' },
-        linkLabel: { en: 'Open the table view', de: 'Tabellenansicht öffnen' },
+        caption: { en: 'Admin table in the web version, fictional data', de: 'Admin-Tabelle der Web-Version, fiktive Daten' },
       },
       {
         type: 'image',
@@ -560,8 +549,8 @@ export const projectData = {
         label: { en: 'Technical implementation', de: 'Technische Umsetzung' },
         title: { en: 'Shared calculation rules instead of stored amounts', de: 'Gemeinsame Berechnungsregeln statt gespeicherter Beträge' },
         description: {
-          en: 'Amounts are recalculated from stored inputs instead of saved as fixed values. The same rule module is used across roles, while access controls protect records and supporting files remain inside institute-controlled storage. The public demo uses fictional browser-only data.',
-          de: 'Beträge werden aus gespeicherten Eingaben neu berechnet, statt als feste Werte gespeichert zu werden. Dasselbe Regelmodul wird rollenübergreifend genutzt, Zugriffskontrollen schützen Datensätze und Nachweise bleiben in institutskontrolliertem Speicher. Die öffentliche Demo nutzt ausschließlich fiktive Browser-Daten.',
+          en: 'Amounts are recalculated from stored inputs instead of saved as fixed values. The same rule module is used across roles, while access controls protect records and supporting files remain inside institute-controlled storage.',
+          de: 'Beträge werden aus gespeicherten Eingaben neu berechnet, statt als feste Werte gespeichert zu werden. Dasselbe Regelmodul wird rollenübergreifend genutzt, Zugriffskontrollen schützen Datensätze und Nachweise bleiben in institutskontrolliertem Speicher.',
         },
         alt: {
           en: 'Application architecture showing shared calculation rules, browser screens, storage adapters, server access controls, SQLite, Nextcloud, and one route lookup',
@@ -580,8 +569,8 @@ export const projectData = {
         label: { en: 'Engineering quality', de: 'Engineering-Qualität' },
         title: { en: 'Which boundaries are enforced by tests', de: 'Welche Grenzen durch Tests abgesichert sind' },
         description: {
-          en: 'The implementation has 1,810 automated tests/checks across business rules and architecture constraints. The enforcement table distinguishes boundaries that fail the build when crossed from conventions that still rely on developer discipline.',
-          de: 'Die Umsetzung verfügt über 1.810 automatisierte Tests/Prüfungen für Geschäftsregeln und Architekturgrenzen. Die Tabelle unterscheidet Grenzen, bei deren Verletzung der Build fehlschlägt, von Konventionen, die weiterhin Entwicklerdisziplin erfordern.',
+          en: 'The web version has 1,810 automated tests/checks across business rules and architecture constraints. The enforcement table distinguishes boundaries that fail the build when crossed from conventions that still rely on developer discipline.',
+          de: 'Die Web-Version verfügt über 1.810 automatisierte Tests/Prüfungen für Geschäftsregeln und Architekturgrenzen. Die Tabelle unterscheidet Grenzen, bei deren Verletzung der Build fehlschlägt, von Konventionen, die weiterhin Entwicklerdisziplin erfordern.',
         },
         alt: {
           en: 'Engineering enforcement table listing tested architecture boundaries and one convention-only boundary',
@@ -700,7 +689,7 @@ export const projectData = {
     { tag: 'State Machine Modelling', evidence: 'evidenceChain.design + solution: explicit claim state machine', status: 'evidenced' },
     { tag: 'Wireframing', evidence: 'wireframe + figures.wireframe: sketch, low-fidelity and high-fidelity versions of the attendance-month screen', status: 'evidenced' },
     { tag: 'Design Systems', evidence: 'design + figures.design: AS-IS role palette carried into the UI design system', status: 'evidenced' },
-    { tag: 'Prototyping', evidence: 'prototype + prototypeUrl: deployed browser demo on fictional data', status: 'evidenced' },
+    { tag: 'Prototyping', evidence: 'prototype: working web version, then the desktop app', status: 'evidenced' },
     { tag: 'Usability Evaluation (instrumented)', evidence: 'process/prototype/results: guided tasks, local pseudonymous event log and end-of-session questionnaire are implemented; formal sessions pending', status: 'evidenced' },
     { tag: 'React', evidence: 'techStack + solution: working role-based application', status: 'evidenced' },
     { tag: 'TypeScript', evidence: 'techStack + methodology: shared calculation rules and state logic', status: 'evidenced' },
