@@ -190,11 +190,14 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
   // live in this tree: the header row the pills leave, and the rail track
   // they land in.
   const orbit = useSkillOrbit({
-    // The numbered layout lists every skill once, in its own section.
-    tags: numbered ? undefined : meta.tags,
+    tags: meta.tags,
     tagEvidence: meta.tagEvidence,
     activeId,
     activeSections,
+    // The numbered layout opens straight into a section with evidence of its
+    // own and its hero pills stay put, so there the first section floats too.
+    floatInFirst: numbered,
+    scrollY,
   });
 
   const orderedProjects = useMemo(
