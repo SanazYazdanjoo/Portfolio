@@ -39,14 +39,13 @@ const PLATE_WIDE = 457;
 const CROPS = [
   {
     // Plate 01: "claim table — 2-3 columns and 4-5 rows at native
-    // resolution". Teilnehmer:in and Verkehrsmittel in full, header plus six
-    // rows. The right edge is at 1150: past the Verkehrsmittel header, which
-    // runs to 1132 and is the widest thing in that column, and short of the
-    // Belege column's text at 1265. Everything between is cell padding.
-    from: "src/projects/digitalising-ibs-travel-reimbursements/Fahrtkostenerstattung-—-Prototyp-08-14-2026.jpg",
+    // resolution". Teilnehmer:in and Verkehrsmittel in full, header (with its
+    // column filters) plus four rows. The right edge is at 1212, the column
+    // boundary before Belege; the bottom edge at 1083 is the line under PK01.
+    from: "src/projects/digitalising-ibs-travel-reimbursements/web-overview.webp",
     to: "src/projects/digitalising-ibs-travel-reimbursements/card-claim-table.webp",
-    rect: { left: 505, top: 520, width: 645, height: 368 },
-    sourceTextPx: 20,
+    rect: { left: 563, top: 609, width: 648, height: 474 },
+    sourceTextPx: 26,
   },
   {
     // Plate 02: "interest-picker panel — chips and selected state only".

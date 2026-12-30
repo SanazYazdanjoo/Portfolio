@@ -184,8 +184,8 @@
             "de": "13-stufiger Papierprozess, 4 Rückschleifen, 9 Akteure"
           },
           {
-            "en": "1,966 automated tests, CI-enforced requirement traceability",
-            "de": "1.966 automatisierte Tests, CI-erzwungene Anforderungs-Traceability"
+            "en": "1,977 automated tests, CI-enforced requirement traceability",
+            "de": "1.977 automatisierte Tests, CI-erzwungene Anforderungs-Traceability"
           },
           {
             "en": "25 problems documented, each evidence-graded",
@@ -206,8 +206,8 @@
             "de": "Setzte sie in React, TypeScript, Node.js/Fastify und SQLite um. Fünf Rollen haben eigene, zugeschnittene Navigation und Route Guards, vier davon einen eigenen Startbildschirm, und eine rollenbezogene Statusübergangstabelle im Repository-Layer entscheidet, welche Statuswechsel eine Rolle vornehmen darf. Jeder Bildschirm berechnet den Erstattungsbetrag über dasselbe reine Domänenpaket. Auf Wireframes folgte das Designsystem, noch vor den High-Fidelity-Screens, sodass die 9 Spurfarben des Prozessdiagramms unverändert die Rollenpalette bilden."
           },
           {
-            "en": "Wrote 1,966 automated tests for the desktop app and run them in CI. The build fails if code cites a requirement id with no row in the register, or if the CSS colour tokens and the Tailwind config drift apart. Security is session auth with argon2id, a timing-safe login, CSRF protection, rate limits and default-deny access control in the repository layer, and participant data stays in a local SQLite database.",
-            "de": "Schrieb 1.966 automatisierte Tests für die Desktop-App, alle in der CI. Der Build schlägt fehl, wenn im Code eine Anforderungs-ID ohne Eintrag im Register zitiert wird oder wenn CSS-Farbtokens und Tailwind-Konfiguration auseinanderlaufen. Sicherheit: Session-Auth mit argon2id, zeitkonstante Anmeldeprüfung, CSRF-Schutz, Rate Limits und Default-Deny-Zugriffskontrolle im Repository-Layer; Teilnehmendendaten bleiben in einer lokalen SQLite-Datenbank."
+            "en": "Wrote 1,977 automated tests for the desktop app and run them in CI. The build fails if code cites a requirement id with no row in the register, or if the CSS colour tokens and the Tailwind config drift apart. Security is session auth with argon2id, a timing-safe login, CSRF protection, rate limits and default-deny access control in the repository layer, and participant data stays in a local SQLite database.",
+            "de": "Schrieb 1.977 automatisierte Tests für die Desktop-App, alle in der CI. Der Build schlägt fehl, wenn im Code eine Anforderungs-ID ohne Eintrag im Register zitiert wird oder wenn CSS-Farbtokens und Tailwind-Konfiguration auseinanderlaufen. Sicherheit: Session-Auth mit argon2id, zeitkonstante Anmeldeprüfung, CSRF-Schutz, Rate Limits und Default-Deny-Zugriffskontrolle im Repository-Layer; Teilnehmendendaten bleiben in einer lokalen SQLite-Datenbank."
           },
           {
             "en": "Designed the summative task-based evaluation and built it into the app, with guided tasks per role, a pseudonymous event log and an end-of-session questionnaire. Running it on myself first caught three bugs in the instruments. The sessions are not yet run.",
@@ -463,8 +463,8 @@
         "metrics": [
           {
             "value": {
-              "en": "1,966",
-              "de": "1.966"
+              "en": "1,977",
+              "de": "1.977"
             },
             "label": {
               "en": "automated tests, including build-failing traceability guards",
