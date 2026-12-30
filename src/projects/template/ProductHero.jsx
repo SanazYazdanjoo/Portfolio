@@ -1,5 +1,5 @@
-// The product itself, directly under the header: one real screenshot at full
-// column width with two or three callouts pinned to it. Used instead of
+// The product itself, inside the header under the call to action: one real
+// screenshot at full column width with two or three callouts pinned to it. Used instead of
 // ProjectHero by a project that writes `heroCallouts`.
 //
 // The pins carry letters, not numbers, because the page's sections are
@@ -21,30 +21,32 @@ export function ProductHero({ meta }) {
   const callouts = meta.heroCallouts || [];
   return (
     <figure className="cs-product-hero m-0 mb-12">
-      <div
-        className="cs-product-frame cs-frame overflow-x-auto focus-ring"
-        role="region"
-        aria-label={t("project.hero.scrollRegion")}
-        tabIndex={0}
-      >
-        <div className="relative min-w-[820px] md:min-w-0">
-          <img
-            src={meta.heroScreenshot}
-            alt={meta.heroScreenshotAlt || ""}
-            {...imageDims(meta.heroScreenshot)}
-            decoding="async"
-            className="block h-auto w-full"
-          />
-          {callouts.map((c, i) => (
-            <span
-              key={c.title}
-              aria-hidden="true"
-              className="cs-pin-letter"
-              style={{ left: `${c.x}%`, top: `${c.y}%` }}
-            >
-              {LETTERS[i]}
-            </span>
-          ))}
+      <div className="cs-stage">
+        <div
+          className="cs-product-frame cs-frame overflow-x-auto focus-ring"
+          role="region"
+          aria-label={t("project.hero.scrollRegion")}
+          tabIndex={0}
+        >
+          <div className="relative min-w-[820px] md:min-w-0">
+            <img
+              src={meta.heroScreenshot}
+              alt={meta.heroScreenshotAlt || ""}
+              {...imageDims(meta.heroScreenshot)}
+              decoding="async"
+              className="block h-auto w-full"
+            />
+            {callouts.map((c, i) => (
+              <span
+                key={c.title}
+                aria-hidden="true"
+                className="cs-pin-letter"
+                style={{ left: `${c.x}%`, top: `${c.y}%` }}
+              >
+                {LETTERS[i]}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
       <figcaption>

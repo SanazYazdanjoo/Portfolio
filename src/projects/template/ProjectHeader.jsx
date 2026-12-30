@@ -32,7 +32,9 @@ import { useFlownTags } from "./SkillOrbit";
 // 1,864px tall was the bug.
 const MOBILE_TAG_CAP = 8;
 
-export function ProjectHeader({ meta, tags }) {
+// `hero` (the numbered layout): the product screenshot, placed right after the
+// call to action so it is on the first screen; numbers and details follow it.
+export function ProjectHeader({ meta, tags, hero = null }) {
   // Tags currently orbiting a section below leave a gap here on purpose:
   // one element per tag, so the pill in the rail IS this pill, moved.
   const flownTags = useFlownTags();
@@ -110,12 +112,14 @@ export function ProjectHeader({ meta, tags }) {
 
       {/* The one thing to open from the hero, e.g. a live demo. */}
       {meta.heroCta && (
-        <InkCtaButton href={meta.heroCta.href} target="_blank" rel="noopener noreferrer" className="no-print mb-8">
+        <InkCtaButton href={meta.heroCta.href} target="_blank" rel="noopener noreferrer" className="cs-hero-cta no-print mb-8">
           {meta.heroCta.label}
           <HandArrow direction="up-right" className="h-3.5 w-3.5" />
           <NewTabHint />
         </InkCtaButton>
       )}
+
+      {hero}
 
       {/* Recruiter-first proof points. Reuse the same compact, evidence-backed
           numbers as the project card so the detail page answers “scale, rigour,

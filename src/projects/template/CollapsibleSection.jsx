@@ -12,7 +12,7 @@ import { EARLY_VIEWPORT, SETTLED, settleFrom } from "../../utils/reveal";
 // <button> nests inside the <h2> rather than the reverse: <h2> is not
 // permitted content inside <button>, and this matches the ARIA Authoring
 // Practices accordion example.
-export function CollapsibleSectionHead({ id, kicker, heading, isOpen, onToggle, keepNumber = false }) {
+export function CollapsibleSectionHead({ id, number, kicker, heading, isOpen, onToggle, keepNumber = false }) {
   // Most sections provide an unnumbered kicker and let the template prepend
   // the live section number. A project may also provide a deliberately
   // pre-numbered kicker when its editorial sequence needs custom wording.
@@ -29,6 +29,8 @@ export function CollapsibleSectionHead({ id, kicker, heading, isOpen, onToggle, 
         {displayKicker}
       </p>
       <h2 className="cs-heading mb-8">
+        {/* The home page's outlined numeral (designer-layer.css). The kicker already says the number. */}
+        {keepNumber && number && <span className="taste-numeral" aria-hidden="true">{number}</span>}
         <button
           type="button"
           onClick={onToggle}

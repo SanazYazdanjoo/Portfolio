@@ -533,13 +533,6 @@ html:not([data-theme="dark"]) .cs-page {
   font-size: clamp(18px, 1.4vw, 20px);
 }
 
-.cs-page[data-layout="numbered"] blockquote > p {
-  font-family: var(--font-family-sans);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--text);
-}
 
 /* One left edge from the badge down to the page body. */
 .cs-page[data-layout="numbered"] .cs-header {
@@ -840,5 +833,237 @@ html:not([data-theme="dark"]) .cs-page {
   .cs-page[data-layout="numbered"],
   .cs-page[data-layout="numbered"] > .bg-bg {
     background-color: transparent;
+  }
+}
+
+/* ── Editorial contrast on the numbered layout ─────────────────────────────
+   Reading text stays in a 700px column, the flagship pictures use the full
+   column on a tinted stage, and two full-width bands split the page into
+   chapters. The accent is the site's own coral; in dark mode the text and
+   the fill need different steps (see theme.css, --color-coral-300). */
+.cs-page[data-layout="numbered"] {
+  --text-width: 700px;
+  --cs-accent: var(--color-coral-500);
+  --cs-accent-fill: var(--color-coral-500);
+  --cs-band: color-mix(in srgb, var(--color-paper-100) 80%, var(--color-white));
+  /* The column is not centred in the window once the skill tags have their
+     own track, so the rule between sections overshoots both edges. */
+  --cs-bleed: 300vw;
+}
+
+[data-theme="dark"] .cs-page[data-layout="numbered"] {
+  --cs-accent: var(--color-coral-300);
+  --cs-accent-fill: var(--color-coral-400);
+  --cs-band: #211d1a;
+}
+
+.cs-page[data-layout="numbered"] .cs-meta,
+.cs-page[data-layout="numbered"] .cs-block[data-block="facts"],
+.cs-page[data-layout="numbered"] .cs-block[data-block="skills"],
+.cs-page[data-layout="numbered"] .cs-block[data-block="columns"] {
+  max-width: var(--text-width);
+}
+
+.cs-page[data-layout="numbered"] [data-block="columns"] > div > .grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .cs-page[data-layout="numbered"] .cs-fact,
+  .cs-page[data-layout="numbered"] .cs-list-rows > div {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+}
+
+/* Stage: the tinted mat under a flagship picture. */
+.cs-page .cs-stage {
+  border: 1px solid var(--frame-line);
+  border-radius: 14px;
+  background: var(--cs-band);
+  padding: 1.5rem;
+  box-shadow: 0 18px 40px -18px rgb(60 40 30 / 0.22);
+}
+
+/* Accent: main button, section labels, key numbers. */
+.cs-page[data-layout="numbered"] .cs-hero-cta {
+  background-color: var(--cs-accent-fill);
+  color: var(--color-white);
+}
+
+.cs-page[data-layout="numbered"] .cs-hero-cta:hover {
+  background-color: var(--primary-600);
+  color: var(--on-primary-600);
+  opacity: 1;
+}
+
+.cs-page[data-layout="numbered"] .cs-kicker,
+.cs-page[data-layout="numbered"] .cs-index ol button > span {
+  color: var(--cs-accent);
+}
+
+.cs-page[data-layout="numbered"] .cs-section {
+  isolation: isolate;
+}
+
+.cs-page[data-layout="numbered"] .cs-heading {
+  position: relative;
+}
+
+/* On a phone the numeral would sit behind the heading's own words. */
+@media (max-width: 767px) {
+  .cs-page[data-layout="numbered"] .taste-numeral {
+    display: none;
+  }
+}
+
+.cs-page[data-layout="numbered"] [data-block="stats"] > div > p {
+  max-width: var(--text-width);
+}
+
+.cs-page[data-layout="numbered"] .cs-metrics {
+  margin-block: 0 4rem;
+  column-gap: 2.5rem;
+}
+
+.cs-page[data-layout="numbered"] .cs-metrics > div,
+.cs-page[data-layout="numbered"] .cs-stat-cards > div {
+  border: 0;
+  border-top: 3px solid var(--cs-accent);
+  border-radius: 0;
+  background: none;
+  padding: 1.25rem 0 0;
+}
+
+.cs-page[data-layout="numbered"] .cs-stat-cards {
+  gap: 2rem 2.5rem;
+}
+
+.cs-page[data-layout="numbered"] .cs-metrics > div > div:first-child,
+.cs-page[data-layout="numbered"] .cs-stat-cards > div > p:first-child {
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+/* Quiet details block: hairlines on the page ground. */
+.cs-page[data-layout="numbered"] .cs-meta {
+  border-block: 1px solid var(--frame-line);
+  border-radius: 0;
+  background: none;
+  padding: 0.5rem 0;
+}
+
+.cs-page[data-layout="numbered"] .cs-meta > div {
+  padding-block: 0.5rem;
+}
+
+.cs-page[data-layout="numbered"] .cs-meta dt {
+  font-size: 14px;
+  color: var(--text-meta);
+}
+
+/* Pull quotes. The system serif, so three quotes do not cost a font file. */
+.cs-page[data-layout="numbered"] blockquote {
+  border-left: 3px solid var(--cs-accent);
+  padding: 0.25rem 0 0.25rem 1.75rem;
+}
+
+.cs-page[data-layout="numbered"] blockquote::after {
+  display: none;
+}
+
+.cs-page[data-layout="numbered"] blockquote > p {
+  font-family: Georgia, "Iowan Old Style", "Noto Serif", "Times New Roman", serif;
+  font-size: 22px;
+  line-height: 1.45;
+  text-wrap: pretty;
+  color: var(--text);
+}
+
+.cs-page[data-layout="numbered"] [data-block="quotes"] blockquote > p {
+  font-size: 24px;
+}
+
+.cs-page[data-layout="numbered"] blockquote > cite {
+  margin-top: 0.75rem;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Full-width bands. The clipped shadow reaches both window edges wherever
+   the column sits; .cs-page clips it, so nothing scrolls sideways. */
+@media screen {
+  .cs-page[data-layout="numbered"] #design,
+  .cs-page .cs-showcase {
+    clip-path: inset(0 -100vmax);
+  }
+
+  .cs-page[data-layout="numbered"] #design {
+    margin-top: clamp(56px, 7vw, 104px);
+    padding-block: 0 clamp(56px, 7vw, 104px);
+    background: var(--cs-band);
+    box-shadow: 0 0 0 100vmax var(--cs-band);
+  }
+
+  /* Its rule closes the warm band. */
+  .cs-page[data-layout="numbered"] #design + .cs-section {
+    padding-top: 0;
+  }
+
+  .cs-page .cs-showcase {
+    --bg: var(--color-ink-900);
+    --surface: var(--color-ink-900);
+    --frame-line: #5c534d;
+    --on-primary-600: var(--color-dark-bg);
+    padding-block: clamp(48px, 6vw, 88px);
+    background: var(--color-ink-900);
+    box-shadow: 0 0 0 100vmax var(--color-ink-900);
+    color: var(--text);
+  }
+
+  /* The page itself is dark here, so the band steps lighter. */
+  [data-theme="dark"] .cs-page .cs-showcase {
+    --bg: #2e2723;
+    --surface: #2e2723;
+    --surface-warm: #2e2723;
+    background: #2e2723;
+    box-shadow: 0 0 0 100vmax #2e2723;
+  }
+}
+
+.cs-page .cs-showcase > [data-section-media] {
+  margin-top: 0;
+}
+
+.cs-page .cs-showcase figure h3 {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  letter-spacing: -0.025em;
+}
+
+.cs-page .cs-showcase .cs-frame {
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.6);
+}
+
+/* The skill tags float past both bands, so they carry their own ground. */
+.cs-page[data-layout="numbered"] .cs-orbit a,
+.cs-page[data-layout="numbered"] .cs-orbit span {
+  background-color: var(--bg);
+}
+
+@media (max-width: 767px) {
+  .cs-page[data-layout="numbered"] .cs-metrics {
+    row-gap: 1.75rem;
+  }
+
+  /* Out to the window's edges, so the picture keeps its width. */
+  .cs-page .cs-stage {
+    margin-inline: -1rem;
+    border-inline: 0;
+    border-radius: 0;
+    padding: 1rem;
   }
 }
