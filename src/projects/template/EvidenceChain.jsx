@@ -11,7 +11,7 @@
 
 import { useTranslation } from "../../context/LanguageContext";
 
-export function EvidenceChain({ items }) {
+export function EvidenceChain({ items, numbered = true }) {
   const { t } = useTranslation();
   if (!Array.isArray(items) || items.length === 0) return null;
 
@@ -29,7 +29,7 @@ export function EvidenceChain({ items }) {
             }`}
           >
             <span className="font-mono text-2xs text-primary-600" aria-hidden="true">
-              {String(i + 1).padStart(2, "0")}
+              {numbered ? String(i + 1).padStart(2, "0") : "·"}
             </span>
             <span className="text-sm font-bold">
               {item.stage}

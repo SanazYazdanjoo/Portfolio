@@ -19,9 +19,12 @@ describe("About section", () => {
     expect(screen.getByText(proseText(projectData.about.en))).toBeInTheDocument();
   });
 
-  it("is present in every project's data, in both languages", () => {
-    expect(projects.length).toBeGreaterThan(0);
-    for (const project of projects) {
+  // A project in the numbered layout (`sectionBlocks`) opens on section 01
+  // instead; numbered-layout.test.jsx covers that page.
+  it("is present in every classic-layout project's data, in both languages", () => {
+    const classic = projects.filter((p) => !p.sectionBlocks);
+    expect(classic.length).toBeGreaterThan(0);
+    for (const project of classic) {
       expect(project.about, `${project.slug} is missing \`about\``).toBeTruthy();
       expect(typeof project.about.en).toBe("string");
       expect(typeof project.about.de).toBe("string");

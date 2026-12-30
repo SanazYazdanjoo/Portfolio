@@ -156,7 +156,7 @@ export function SidebarNav({
 // contract the bar honoured, kept because two stacked tap targets is a real
 // tap-swallowing bug a reader recorded, and the parking observer is rooted
 // at the scroller and fires only on real band crossings.
-export function MobileSectionIndex({ sections, onNavigate }) {
+export function MobileSectionIndex({ sections, onNavigate, numbered = false }) {
   const { t } = useTranslation();
   if (!sections || sections.length === 0) return null;
 
@@ -168,6 +168,7 @@ export function MobileSectionIndex({ sections, onNavigate }) {
       aria-label={t("project.sidebar.onThisPage")}
       className="cs-index md:hidden no-print mb-10 border-t rule-t pt-4"
       data-corner-cta=""
+      data-numbered={numbered ? "" : undefined}
     >
       <p className="mb-3 text-2xs font-black uppercase text-primary-600">
         {t("project.sidebar.onThisPage")}

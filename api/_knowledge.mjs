@@ -720,78 +720,11 @@ export default {
     "Requirements traceability",
     "Built-in usability evaluation instrumentation"
    ],
-   "metrics": [
-    {
-     "value": "13",
-     "label": "steps in the AS-IS reimbursement process"
-    },
-    {
-     "value": "4",
-     "label": "return loops in the mapped process"
-    },
-    {
-     "value": "9",
-     "label": "actors across the end-to-end service"
-    },
-    {
-     "value": "43+",
-     "label": "days in one traced claim · minimum for that case, not an average"
-    }
-   ],
-   "about": "I spent more than a year administering this reimbursement process as a project assistant, one day a week — collecting paper receipts, consolidating several Excel files, checking attendance, and calculating reimbursements. That gave me deep process knowledge, but I treated it as a set of assumptions to test rather than as research evidence on its own. I combined insider observation with expert interviews, an administration working meeting, an ongoing participant survey, and artefact analysis, then translated the verified problems into requirements and a working application. The web version showed that the approach worked; the app that goes into daily use is a Windows desktop app.",
-   "challenge": "Travel reimbursement depended on paper attendance records, several Excel files, manual calculations, and hand-offs across nine actors. The same information was copied repeatedly, creating delays and opportunities for mistakes. Participants had no reliable confirmation after submitting documents, no visible calculation, and no claim status. In the ongoing survey, 4/6 respondents did not know how their amount was calculated; to check whether documents had arrived, 4/6 only waited for the money or did not check at all; and 3/6 named waiting or processing time as the hardest part. One traced claim remained unpaid after 43+ days. The failure was structural, not clerical.",
-   "solution": "I rebuilt the fragmented workflow as one role-based application for attendance, supporting-document submission, reimbursement calculation, approval, and claim tracking. Participants can upload documents and see the state of their claim; staff work from the same attendance and reimbursement data instead of copying information between spreadsheets. Calculations are rebuilt from shared rules and the formula trace remains visible to reviewers. The participant upload flow is designed for phone use, and the system covers the workflow up to payment. This describes the web version. Hosting was too expensive, so the daily-use app is a desktop app (see below).",
-   "design": "I carried the research model into the interface instead of inventing a separate visual language. The role colours from the AS-IS swimlane map became the application role palette, supported by a compact type scale, status chips, note states, buttons, and form states. This keeps the same actor cues visible from research artefact to working screen.",
-   "wireframe": "I used low-fidelity wireframes to resolve information hierarchy and workflow logic against the numbered requirements before applying visual styling. The high-fidelity version kept the same structure and added the final attendance vocabulary, morning/afternoon states, role cues, exception highlighting, and completion feedback. The comparison below shows the same attendance-month screen from sketch to wireframe to deployed view.",
-   "methodology": "The research-to-build chain is explicit. I treated insider observations as hypotheses, checked them through interviews, the administration working session, the ongoing participant survey, and artefact analysis, then clustered the evidence into a 25-problem register with evidence grades. Those problems became numbered requirements, information architecture, state rules, and wireframes. One example closes the loop: 4/6 respondents did not understand the reimbursement calculation → transparent calculation became a requirement → one shared calculation module now produces a visible formula trace → automated tests protect the requirement links. The same traceability also exposes gaps: confirmation after submission is only partially implemented, so the page does not present it as solved.",
-   "results": "I checked the desktop app against the old Excel files before relying on it. Not every difference is explained yet. Time saved has not been measured, so I claim none. Colleagues liked the app when I showed it; a formal usability test is still to come.",
-   "limitations": [
-    "Evidence base: a self-selected participant survey (n=6, blended/online cohort only) and two expert interviews (project management, accounting); lecturers’ steps are mapped from artefacts.",
-    "The 43+ days are the minimum for one traced claim, not an average.",
-    "Next: start daily use in January 2027 and measure how long a monthly cycle takes.",
-    "Next: a usability test with colleagues, and the same survey with the on-site course."
-   ],
-   "process": [
-    {
-     "phase": "discover",
-     "type": "Research",
-     "title": "Turn insider knowledge into testable questions",
-     "annotation": "I combined more than a year of process observation with two expert interviews, one administration working meeting, an ongoing anonymous participant survey (n=6), and document analysis.",
-     "insight": "Because I already knew the workflow, the research goal was to challenge my assumptions, not to confirm them."
-    },
-    {
-     "phase": "define",
-     "type": "Evidence",
-     "title": "Map the failure and grade the evidence",
-     "annotation": "The AS-IS map exposed 13 steps, four return loops, and nine actors. Thematic clustering produced a register of 25 documented problems, each linked to its evidence source.",
-     "insight": "Survey findings also changed the roadmap: I had treated phone-width support as secondary, but participants reported that phone submission mattered. Responsive participant use moved up the priority list."
-    },
-    {
-     "phase": "design",
-     "type": "Requirements & design",
-     "title": "Translate findings into explicit product rules",
-     "annotation": "The problem register became numbered requirements, a role-based information architecture, an explicit claim state model, and low- and high-fidelity wireframes.",
-     "insight": "The service map covers nine actors. Seven composite, evidence-backed role profiles document the perspectives used during design; five roles directly work through dedicated application views."
-    },
-    {
-     "phase": "deliver",
-     "type": "Implementation",
-     "title": "Carry the same requirements into working code",
-     "annotation": "I built the role-based application in React and TypeScript with shared calculation rules, an explicit claim state machine, access controls, local data adapters, and automated tests.",
-     "insight": "Example: 4/6 survey respondents did not understand the reimbursement calculation. That became a requirement for transparent amounts, implemented as one shared calculation with a visible formula trace and protected by automated checks."
-    },
-    {
-     "phase": "deliver",
-     "type": "Evaluation",
-     "title": "Check against real data, then measure the change",
-     "annotation": "I tested the desktop app with real data and compared its results with the old Excel files. Daily use starts in January 2027. A formal usability test with colleagues has not run yet."
-    }
-   ],
+   "challenge": "I ran this process myself, one day a week, for more than a year. I treated what I knew as hypotheses to test, not as evidence. The research showed a structural failure: nine actors passed on the same information by hand, and participants saw neither the calculation nor the status of their claim.",
+   "solution": "Each decision starts with a finding and ends in a screen. What is not solved yet is named next to it.",
+   "design": "An actor looks the same in the process map and in the app. The lane colours of the map became the role colours of the interface. Layout was settled in wireframes before any styling.",
+   "results": "The desktop app is tested with real data and goes into daily use in January 2027. Colleagues liked it when I showed it, but a formal usability test has not run yet. I therefore claim no effect on time, errors or adoption.",
    "verbatims": [
-    {
-     "quote": "No, I just take the amount as it comes.",
-     "attribution": "Survey respondent on checking the reimbursement calculation · translated from German"
-    },
     {
      "quote": "The processing time is the hardest part for me.",
      "attribution": "Survey respondent · three of six named waiting or processing time as the hardest part · translated from German"
@@ -801,7 +734,203 @@ export default {
      "attribution": "Survey respondent on knowing whether submitted documents arrived · translated from German"
     }
    ],
-   "cardOutcome": "Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the app."
+   "cardOutcome": "Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the app.",
+   "heroStats": [
+    {
+     "value": "43+ days",
+     "label": "one traced claim, still unpaid when observation ended"
+    },
+    {
+     "value": "9 → 5",
+     "label": "actors in the old process, role views in the web version"
+    },
+    {
+     "value": "1",
+     "label": "shared rule engine: live calculation with a visible formula"
+    }
+   ],
+   "pageSections": [
+    {
+     "section": "The problem was structural, not clerical",
+     "blocks": [
+      {
+       "type": "stats",
+       "intro": "What this rests on. Survey findings are counts, because six answers are too few for percentages.",
+       "items": [
+        {
+         "value": "n=6",
+         "label": "participant survey, still open"
+        },
+        {
+         "value": "n=2 + 1",
+         "label": "expert interviews + one working meeting with administration"
+        },
+        {
+         "value": "25",
+         "label": "documented problems, each with an evidence grade"
+        },
+        {
+         "value": "4/6",
+         "label": "only waited for the money or did not check whether documents had arrived"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "section": "Three findings, three interface decisions",
+     "blocks": [
+      {
+       "type": "decision",
+       "title": "Show the formula, not just the amount",
+       "finding": {
+        "count": "4/6",
+        "text": "survey respondents did not know how their amount is calculated."
+       },
+       "quote": {
+        "quote": "No, I just take the amount as it comes.",
+        "attribution": "Survey respondent on checking the calculation · translated from German"
+       },
+       "decision": "One shared calculation produces every amount and shows its steps: ticket price ÷ working days × days present. Nobody has to trust a bare number."
+      },
+      {
+       "type": "decision",
+       "title": "Put the participant’s phone first",
+       "finding": {
+        "text": "I had ranked phone support as secondary. The survey showed that submitting by phone mattered to participants, so it moved up the roadmap."
+       },
+       "decision": "Participants choose their ticket type, upload the proof and follow the claim step by step at phone width.",
+       "open": "This flow exists in the web version. In the desktop app participants do not log in; staff record their documents. Confirmation after submitting is only partly built."
+      },
+      {
+       "type": "decision",
+       "title": "Give administration one workspace",
+       "finding": {
+        "text": "Every month, administration pieced the same picture together from paper lists, a master tracker and several Excel files."
+       },
+       "decision": "Documents, attendance, amount and claim status now sit in one row per person. Four real artefacts were replaced, each for a documented problem.",
+       "open": "The final payment step is still manual, and confirmation after submission is only partly built."
+      }
+     ]
+    },
+    {
+     "section": "The research colours became the interface",
+     "blocks": []
+    },
+    {
+     "section": "One set of rules, guarded by tests",
+     "text": "Amounts are never stored as fixed values; one shared module recalculates them from the inputs. When IT’s hosting quote came in above the budget, I turned the web app into a Windows desktop app and kept the same rules, server and screens.",
+     "blocks": [
+      {
+       "type": "columns",
+       "title": "What the automated tests enforce",
+       "text": "The web version has 1,810 automated tests, the desktop app built from it 1,966. The number matters less than what makes the build fail.",
+       "columns": [
+        {
+         "title": "Rules and requirements",
+         "items": [
+          "Calculation rules are shared and may not depend on a screen or a database.",
+          "Code that cites a requirement without a source fails the CI check."
+         ]
+        },
+        {
+         "title": "Access and privacy",
+         "items": [
+          "A participant who asks for another person’s record is refused below the interface; access is denied by default.",
+          "Participant data stays local. Scans look for stray hostnames in the bundle and for real names in the code."
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "section": "What is ready, and what is still open",
+     "blocks": [
+      {
+       "type": "columns",
+       "columns": [
+        {
+         "title": "Built for the evaluation",
+         "items": [
+          "Guided tasks for each role",
+          "A pseudonymous event log that stays local",
+          "A questionnaire at the end of each session",
+          "An internal self-test, which caught three bugs in this instrumentation"
+         ]
+        },
+        {
+         "title": "What the pilot will measure",
+         "items": [
+          "Processing time for a monthly cycle",
+          "Error rate",
+          "Adoption"
+         ]
+        },
+        {
+         "title": "Next milestones",
+         "items": [
+          "Daily use from January 2027, then a usability test with colleagues",
+          "Digital signature: built but switched off until finance and data protection approve it",
+          "Connecting the payment step, which is still manual",
+          "Full signed-in phone support beyond the upload (web version)"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "stats",
+       "intro": "Checked after building, against the old Excel files. This shows that the app calculates as intended, not that it saves time. Not every difference is explained yet.",
+       "items": [
+        {
+         "value": "94/120",
+         "label": "comparable amounts matched to the cent (Jan–Oct 2026)"
+        },
+        {
+         "value": "104/114",
+         "label": "attendance day counts matched"
+        },
+        {
+         "value": "0",
+         "label": "violations in automated WCAG 2.2 A/AA checks (not a full audit)"
+        }
+       ]
+      },
+      {
+       "type": "columns",
+       "columns": [
+        {
+         "title": "Limits of the evidence",
+         "items": [
+          "The survey is small and self-selected (n=6) and covers only the blended/online course. The same survey with the on-site course is planned.",
+          "The 43+ days are the minimum for one traced claim, not an average.",
+          "The interviews cover project management and accounting. Lecturers’ steps are mapped from artefacts."
+         ]
+        },
+        {
+         "title": "Limits of the product",
+         "items": [
+          "The desktop app is installed on each computer, and only one person can change data at a time.",
+          "The public demo runs on fictional data and shows the web version."
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "appendix": [
+    {
+     "type": "prose",
+     "title": "How the evidence was built",
+     "text": "I checked my insider observations through two expert interviews, a working meeting with administration, an open participant survey and artefact analysis. Thematic clustering produced a register of 25 problems, each graded as confirmed, indicative, hypothesis or untested. Those problems became numbered requirements, state rules and wireframes."
+    },
+    {
+     "type": "prose",
+     "title": "From web app to desktop app",
+     "text": "The desktop app has almost no running cost, works offline, updates itself and makes encrypted backups. In December 2026 I improved it on real data: the most urgent cases come first on the start page, a follow-up message to a participant takes one click, and attendance can be entered on weekends with a warning."
+    }
+   ]
   },
   {
    "title": "Encouraging Social Interactions in Hybrid Work",

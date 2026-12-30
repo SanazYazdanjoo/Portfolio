@@ -3,7 +3,7 @@ import { screen, within, fireEvent } from "@testing-library/react";
 import { renderWithProviders } from "./renderWithProviders";
 import ProjectTemplate from "../projects/ProjectTemplate";
 import { projectData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
-import { projectData as ibsData } from "../projects/digitalising-ibs-travel-reimbursements/digitalising-ibs-travel-reimbursements.data";
+import { classicData } from "./classicFixture";
 import { proseText } from "./proseText";
 
 // Renders the page in German. The provider reads the stored preference on
@@ -33,9 +33,9 @@ describe("ProjectTemplate", () => {
 // more importantly — that a project omitting an optional field gets silence
 // rather than an empty heading or a stray label.
 describe("ProjectTemplate — header lead line", () => {
-  it("renders the tagline for the IBS case study", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
-    expect(screen.getByText(ibsData.tagline.en)).toBeInTheDocument();
+  it("renders the tagline", () => {
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
+    expect(screen.getByText(classicData.tagline.en)).toBeInTheDocument();
   });
 });
 
@@ -78,17 +78,18 @@ describe("ProjectTemplate — at-a-glance strip renders from present fields, not
 // Glance" is a false label — stacking a caption under a wrong heading does
 // not make the heading right.
 describe("ProjectTemplate — metricsIntro", () => {
-  const withIntro = { ...ibsData, metricsIntro: ibsData.researchIntro, researchAtAGlance: undefined };
+  const INTRO = { en: "Counts, because the sample is small.", de: "Anzahlen, weil die Stichprobe klein ist." };
+  const withIntro = { ...classicData, metricsIntro: INTRO };
   it("renders above the grid and replaces the study-shaped eyebrow", () => {
     renderWithProviders(<ProjectTemplate meta={withIntro} />);
 
-    const intro = screen.getByText(ibsData.researchIntro.en);
+    const intro = screen.getByText(INTRO.en);
     expect(intro).toBeInTheDocument();
     expect(screen.queryByText("Study at a Glance")).not.toBeInTheDocument();
 
     // Above the grid, not below it: compare against whichever metric source
     // the template actually renders for this project.
-    const firstMetricData = ibsData.resultsAtAGlance?.items?.[0] ?? ibsData.metrics[0];
+    const firstMetricData = classicData.resultsAtAGlance?.items?.[0] ?? classicData.metrics[0];
     const firstMetric = screen.getByText(firstMetricData.label.en);
     expect(intro.compareDocumentPosition(firstMetric))
       .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
@@ -96,7 +97,7 @@ describe("ProjectTemplate — metricsIntro", () => {
 
   it("renders in German too", () => {
     renderInGerman(withIntro);
-    expect(screen.getByText(ibsData.researchIntro.de)).toBeInTheDocument();
+    expect(screen.getByText(INTRO.de)).toBeInTheDocument();
   });
 
   it("renders nothing for a project without the field", () => {
@@ -109,22 +110,22 @@ describe("ProjectTemplate — metricsIntro", () => {
 // The section `figures.design` was written for and nothing rendered.
 describe("ProjectTemplate — design section", () => {
   it("renders its heading, prose and figures", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
 
     const section = document.getElementById("design");
     expect(section).toBeInTheDocument();
-    expect(within(section).getByText(ibsData.sectionTitles.design.kicker.en.replace(/^\d+\s*·\s*/, ""))).toBeInTheDocument();
+    expect(within(section).getByText(classicData.sectionTitles.design.kicker.en.replace(/^\d+\s*·\s*/, ""))).toBeInTheDocument();
     expect(
-      within(section).getByRole("heading", { name: ibsData.sectionTitles.design.heading.en })
+      within(section).getByRole("heading", { name: classicData.sectionTitles.design.heading.en })
     ).toBeInTheDocument();
-    expect(within(section).getByText(proseText(ibsData.design.en))).toBeInTheDocument();
+    expect(within(section).getByText(proseText(classicData.design.en))).toBeInTheDocument();
 
     // Every planned figure occupies a slot, whether or not its artwork has
     // been exported — a figure waiting on its image must still be visibly
     // present, not silently absent.
-    expect(section.querySelectorAll("figure")).toHaveLength(ibsData.figures.design.length);
+    expect(section.querySelectorAll("figure")).toHaveLength(classicData.figures.design.length);
 
-    for (const figure of ibsData.figures.design) {
+    for (const figure of classicData.figures.design) {
       if (typeof figure.src === "string") {
         expect(within(section).getByAltText(figure.alt.en)).toBeInTheDocument();
       }
@@ -134,7 +135,7 @@ describe("ProjectTemplate — design section", () => {
   });
 
   it("sits between Solution and Methodology", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
     const solution = document.getElementById("solution");
     const design = document.getElementById("design");
     const methodology = document.getElementById("methodology");
@@ -144,9 +145,9 @@ describe("ProjectTemplate — design section", () => {
   });
 
   it("renders in German too", () => {
-    renderInGerman(ibsData);
+    renderInGerman(classicData);
     const section = document.getElementById("design");
-    expect(within(section).getByText(proseText(ibsData.design.de))).toBeInTheDocument();
+    expect(within(section).getByText(proseText(classicData.design.de))).toBeInTheDocument();
   });
 
   it("renders nothing — not an empty section — for a project without the field", () => {
@@ -161,13 +162,13 @@ describe("ProjectTemplate — design section", () => {
 // per-project judgement in the data; presence alone decides whether they
 // render at all.
 describe("ProjectTemplate — verbatim placement", () => {
-  it("puts IBS's survey quotes in the Challenge section, not Results", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+  it("puts quotes marked `challenge` in the Challenge section, not Results", () => {
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
 
     const challenge = document.getElementById("challenge");
     const results = document.getElementById("results");
 
-    for (const v of ibsData.verbatims) {
+    for (const v of classicData.verbatims) {
       const quote = `“${v.quote.en}”`;
       expect(within(challenge).getAllByText(quote).length).toBeGreaterThan(0);
       expect(within(results).queryByText(quote)).not.toBeInTheDocument();
@@ -175,21 +176,21 @@ describe("ProjectTemplate — verbatim placement", () => {
   });
 
   it("renders them after the prose and before the figures", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
     const challenge = document.getElementById("challenge");
 
-    const prose = within(challenge).getByText(ibsData.challenge.en);
-    const quote = within(challenge).getAllByText(`“${ibsData.verbatims[0].quote.en}”`)[0];
-    const figure = within(challenge).getByAltText(ibsData.figures.challenge[0].alt.en);
+    const prose = within(challenge).getByText(classicData.challenge.en);
+    const quote = within(challenge).getAllByText(`“${classicData.verbatims[0].quote.en}”`)[0];
+    const figure = within(challenge).getByAltText(classicData.figures.challenge[0].alt.en);
 
     expect(prose.compareDocumentPosition(quote)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(quote.compareDocumentPosition(figure)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("renders in German too", () => {
-    renderInGerman(ibsData);
+    renderInGerman(classicData);
     const challenge = document.getElementById("challenge");
-    for (const v of ibsData.verbatims) {
+    for (const v of classicData.verbatims) {
       expect(within(challenge).getAllByText(`“${v.quote.de}”`).length).toBeGreaterThan(0);
     }
   });
@@ -211,7 +212,7 @@ describe("ProjectTemplate — verbatim placement", () => {
   });
 
   it("renders nothing for a project with no verbatims at all", () => {
-    const bare = { ...ibsData, verbatims: undefined };
+    const bare = { ...classicData, verbatims: undefined };
     renderWithProviders(<ProjectTemplate meta={bare} />);
     expect(screen.queryByLabelText("Participant quote")).not.toBeInTheDocument();
   });
@@ -228,7 +229,7 @@ describe("ProjectTemplate — deliberately-not-built block", () => {
       { en: "Payment is still a manual step.", de: "Die Auszahlung ist noch ein manueller Schritt." },
     ],
   };
-  const withNotBuilt = { ...ibsData, notBuilt };
+  const withNotBuilt = { ...classicData, notBuilt };
   it("renders its data-supplied title and every item", () => {
     renderWithProviders(<ProjectTemplate meta={withNotBuilt} />);
 
@@ -240,7 +241,7 @@ describe("ProjectTemplate — deliberately-not-built block", () => {
 
   it("renders after the Results prose", () => {
     renderWithProviders(<ProjectTemplate meta={withNotBuilt} />);
-    const results = screen.getByText(proseText(ibsData.results.en));
+    const results = screen.getByText(proseText(classicData.results.en));
     const boundaries = screen.getByText(notBuilt.title.en);
     expect(results.compareDocumentPosition(boundaries)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
@@ -263,9 +264,9 @@ describe("ProjectTemplate — deliberately-not-built block", () => {
 
 describe("ProjectTemplate — AI-assistance disclosure", () => {
   it("renders the disclosure as a labelled metadata row when present", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
     expect(screen.getByText("AI Assistance")).toBeInTheDocument();
-    expect(screen.getByText(ibsData.aiAssistance.en)).toBeInTheDocument();
+    expect(screen.getByText(classicData.aiAssistance.en)).toBeInTheDocument();
   });
 
   it("renders nothing — not an empty row — for a project without the field", () => {
@@ -284,7 +285,7 @@ describe("ProjectTemplate — collapsible section nav", () => {
   });
 
   it("starts collapsed with a labelled toggle wired to the list it controls", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
 
     const toggle = screen.getByRole("button", { name: "Show section list" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -295,7 +296,7 @@ describe("ProjectTemplate — collapsible section nav", () => {
   });
 
   it("opens the full section list on click", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
 
     const toggle = screen.getByRole("button", { name: "Show section list" });
     fireEvent.click(toggle);
@@ -305,10 +306,10 @@ describe("ProjectTemplate — collapsible section nav", () => {
 
     const list = document.getElementById(collapse.getAttribute("aria-controls"));
     expect(
-      within(list).getByText(ibsData.sectionTitles.challenge.label.en)
+      within(list).getByText(classicData.sectionTitles.challenge.label.en)
     ).toBeInTheDocument();
     expect(
-      within(list).getByText(ibsData.sectionTitles.design.label.en)
+      within(list).getByText(classicData.sectionTitles.design.label.en)
     ).toBeInTheDocument();
   });
 });

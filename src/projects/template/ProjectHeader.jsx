@@ -35,6 +35,13 @@ export function ProjectHeader({ meta, tags }) {
   const flownTags = useFlownTags();
   const prefersReducedMotion = useReducedMotion();
   const { t } = useTranslation();
+  // `heroStats` / `heroTags` let a detail page lead with other proof points
+  // and pills than its homepage card. Hero pills are a closed list with no
+  // "+N more"; the full skill list then lives in the page body, and so does
+  // the AI-assistance note.
+  const stats = meta.heroStats || meta.cardStats;
+  const heroTags = meta.heroTags;
+  const aiInHeader = meta.aiAssistance && !meta.sectionBlocks;
   const [allTagsShown, setAllTagsShown] = useState(false);
 
   // A project with curated `coreTags` (else `cardTags`) leads with them and keeps the rest behind "+N more" at every width, so
@@ -101,13 +108,13 @@ export function ProjectHeader({ meta, tags }) {
       {/* Recruiter-first proof points. Reuse the same compact, evidence-backed
           numbers as the project card so the detail page answers “scale, rigour,
           result” before the reader reaches the long-form case study. */}
-      {meta.cardStats?.length > 0 && (
-        <div className="cs-metrics mb-8 grid grid-cols-1 sm:grid-cols-3 border-y rule-tb">
-          {meta.cardStats.map((stat, index) => (
+      {stats?.length > 0 && (
+        <div data-hero={meta.heroStats ? "" : undefined} className="cs-metrics mb-8 grid grid-cols-1 sm:grid-cols-3 border-y rule-tb">
+          {stats.map((stat, index) => (
             <div
               key={`${stat.value}-${index}`}
               className={`py-4 sm:px-4 first:sm:pl-0 last:sm:pr-0 ${
-                index < meta.cardStats.length - 1
+                index < stats.length - 1
                   ? "border-b sm:border-b-0 sm:border-r rule-b sm:rule-r"
                   : ""
               }`}
@@ -138,7 +145,7 @@ export function ProjectHeader({ meta, tags }) {
           get the full column. Note this is a layout fix only — how many tags
           there are is an editorial question, and each one is pinned to a
           `tagEvidence` entry (enforced in data/projects.test.js). */}
-      {(meta.role || meta.timeline || tags.length > 0 || meta.aiAssistance) && (
+      {(meta.role || meta.timeline || tags.length > 0 || aiInHeader) && (
         <dl className="cs-meta border-t rule-t">
           {meta.role && (
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr] sm:gap-4 py-4 border-b rule-b">
@@ -158,12 +165,13 @@ export function ProjectHeader({ meta, tags }) {
             </div>
           )}
           {tags.length > 0 && (
-            <div className={`grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr] sm:gap-4 py-4 ${meta.aiAssistance ? "border-b rule-b" : ""}`}>
+            <div className={`grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr] sm:gap-4 py-4 ${aiInHeader ? "border-b rule-b" : ""}`}>
               <dt className="text-2xs font-black uppercase text-primary-600 pt-0.5">
                 {t("project.meta.skills")}
               </dt>
               <dd className="flex flex-wrap gap-2">
-                {orderedTags.map((tag, i) => {
+                {heroTags?.map((tag) => <Badge key={tag} tone="accent">{tag}</Badge>)}
+                {!heroTags && orderedTags.map((tag, i) => {
                   const skillHref = getSkillFilterHref(tag);
 
                   return (
@@ -198,7 +206,7 @@ export function ProjectHeader({ meta, tags }) {
                   );
                 })}
 
-                {hiddenTagCount > 0 && (
+                {!heroTags && hiddenTagCount > 0 && (
                   <button
                     type="button"
                     onClick={() => setAllTagsShown((shown) => !shown)}
@@ -236,7 +244,7 @@ export function ProjectHeader({ meta, tags }) {
               long-form value keeps its own reading measure, following the
               ContributionRow precedent in this same list. Optional: projects
               without the field render nothing and get no empty row. */}
-          {meta.aiAssistance && (
+          {aiInHeader && (
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[140px_1fr] sm:gap-4 py-4"
                  style={{ breakInside: "avoid" }}>
               <dt className="text-2xs font-black uppercase text-primary-600 pt-0.5">

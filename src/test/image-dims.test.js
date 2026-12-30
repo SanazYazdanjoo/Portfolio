@@ -50,7 +50,14 @@ describe("every case-study figure has a registered size", () => {
   for (const project of fullProjects) {
     it(project.slug, () => {
       const missing = [];
-      for (const [section, items] of Object.entries(project.figures ?? {})) {
+      const blocks = [...Object.values(project.sectionBlocks ?? {}).flat(), ...(project.appendix?.blocks ?? [])];
+      const groups = [
+        ...Object.entries(project.figures ?? {}),
+        ...blocks.map((b, i) => [`block ${i} (${b.type})`, (b.figures ?? []).filter((f) => f.type !== "embed")]),
+        // Static images shown above a consent gate.
+        ["previews", blocks.flatMap((b) => b.figures ?? []).map((f) => f.preview).filter(Boolean)],
+      ];
+      for (const [section, items] of groups) {
         items.forEach((f, i) => {
           const src = f.type === "video" ? f.poster : f.src;
           if (typeof src !== "string") return; // pending / NEEDS_INPUT figures
