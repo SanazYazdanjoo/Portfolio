@@ -910,10 +910,6 @@ html:not([data-theme="dark"]) .cs-page {
   position: relative;
 }
 
-.cs-page[data-layout="numbered"] .taste-numeral {
-  -webkit-text-stroke-color: color-mix(in srgb, var(--cs-accent) 32%, transparent);
-}
-
 /* On a phone the numeral would sit behind the heading's own words. */
 @media (max-width: 767px) {
   .cs-page[data-layout="numbered"] .taste-numeral {
