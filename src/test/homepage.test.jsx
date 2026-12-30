@@ -17,9 +17,9 @@ describe("homepage", () => {
     const ids = [...container.querySelectorAll("section[id]")].map((s) => s.id);
     expect(ids).toEqual(["Hero-Section", "projects", "about", "contact"]);
     for (const dict of [en, de]) {
-      expect(dict["home.projects.kicker"]).toMatch(/^01 — /);
-      expect(dict["home.about.kicker"]).toMatch(/^02 — /);
-      expect(dict["home.contact.kicker"]).toMatch(/^03 — /);
+      expect(dict["home.projects.kicker"]).toMatch(/^01 · /);
+      expect(dict["home.about.kicker"]).toMatch(/^02 · /);
+      expect(dict["home.contact.kicker"]).toMatch(/^03 · /);
     }
   });
 

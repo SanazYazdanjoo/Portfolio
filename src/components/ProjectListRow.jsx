@@ -78,7 +78,6 @@ export function ProjectListRow({ project, index }) {
             otherwise invert the artwork along with it. */}
         {hasImage && (
           <div className="relative w-full sm:w-[220px] md:w-[280px] shrink-0 taste-thumb">
-          <span className="taste-tape taste-tape-card" aria-hidden="true" />
           <div className="relative block w-full aspect-[16/10] overflow-hidden bg-transparent border rule-frame-in">
             <div
               aria-hidden="true"

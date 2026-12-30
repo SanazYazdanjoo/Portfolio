@@ -8,9 +8,6 @@ export function VoluntaryList({ items = [] }) {
     <div className="space-y-16">
       {items.map((item) => (
         <div key={item.id} className="relative">
-        {/* Pinned to the page, like every card on the site (designer-layer.css).
-            The pin sits outside the card so it stays put while the card moves. */}
-        <span className="taste-tape" aria-hidden="true" />
         <article
           className="bg-panel p-8 md:p-12 border rule-box shadow-sm relative rotate-1 hover:rotate-0 transition-transform duration-500"
         >

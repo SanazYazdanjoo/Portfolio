@@ -346,22 +346,8 @@ html:not([data-theme="dark"]) .cs-page {
   background-size: var(--rule-len, 360px) var(--rule-w, 5px);
 }
 
-/* The section's small-caps kicker becomes a hand-written note. */
-.cs-page .cs-kicker {
-  font-family: var(--font-family-hand);
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-  transform: rotate(-2deg);
-  transform-origin: left bottom;
-  display: inline-block;
-}
-
 /* ── Frames: one straight frame for every screenshot, wireframe and diagram ──
-   The tilted, pinned sheet is for hand-drawn illustrations and photos only
+   The tilted sheet is for hand-drawn illustrations and photos only
    (home cards, hero portrait: designer-layer.css). */
 .cs-page .cs-frame {
   overflow: hidden;

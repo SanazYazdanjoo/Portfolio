@@ -77,7 +77,6 @@ export default function Contact() {
           transition={{ duration: 0.6, ease: EASE }}
           className="paper-bg relative grid grid-cols-1 md:grid-cols-[1.9fr_1fr] gap-8 md:gap-10 p-8 md:p-12"
         >
-          <span className="taste-tape taste-tape-card" aria-hidden="true" />
           {/* LEFT — the decision */}
           <div className="flex flex-col gap-6">
             <div className="flex flex-col sm:flex-row gap-3">
