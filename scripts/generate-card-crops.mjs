@@ -40,11 +40,11 @@ const CROPS = [
   {
     // Plate 01: "claim table — 2-3 columns and 4-5 rows at native
     // resolution". Teilnehmer:in and Verkehrsmittel in full, header (with its
-    // column filters) plus four rows. The right edge is at 1212, the column
-    // boundary before Belege; the bottom edge at 1083 is the line under PK01.
+    // column filters) plus four rows. The right edge is at 1257, the column
+    // boundary before Belege; the bottom edge at 1116 is the line under PK01.
     from: "src/projects/digitalising-ibs-travel-reimbursements/web-overview.webp",
     to: "src/projects/digitalising-ibs-travel-reimbursements/card-claim-table.webp",
-    rect: { left: 563, top: 609, width: 648, height: 474 },
+    rect: { left: 586, top: 624, width: 671, height: 493 },
     sourceTextPx: 26,
   },
   {
