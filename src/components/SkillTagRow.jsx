@@ -1,26 +1,17 @@
-// Tag chips: mono 12px at .08em, uppercase, the outline drawn in --text-meta
-// via the sitewide closed-outline default (theme.css section 6): a chip's
-// line is a UI component boundary, not a decorative hairline, so it carries
-// the same ≥3:1 ink the label text does (WCAG 1.4.11) — the border-token
-// tint it used before disappeared on washed-out monitors, exactly the
-// screens hiring managers read this page on. Capitals are legitimate here
-// because this is the label role — the only role in the system allowed them.
-//
-// Horizontal padding is 6px, not the reference's 12px. Four tags have to sit
-// on one line in a 649px column, and at 12px mono with .08em the text alone
-// is most of that: the padding is the only slack there is. Measured against
-// the three mono faces this stack can resolve to (Cascadia .586em, Consolas
-// .550em, Courier New .600em), 6px leaves the longest row the same headroom
-// the shortest one had at 12px.
+// Skill pills: the handwritten face (.pill-label) inside a drawn
+// outline, so the label and its line look like the same pen. Labels keep the
+// spelling the data gives them, which is Title Case. The outline is the
+// sitewide closed-outline default (theme.css section 6), at >=3:1, because a
+// pill's line is a UI boundary (WCAG 1.4.11).
 import React from "react";
 
 // `rule-pill` draws the outline instead of stroking it; --rule-cap tunes the
-// curvature of the drawn cap to this chip's radius. The box is the
-// reference's: 12px/5px padding, fully rounded, 1px border — transparent,
-// because the visible line is painted over it.
+// curvature of the drawn cap to this chip's radius. The box
+// is fully rounded with a 1px border — transparent, because the visible line
+// is painted over it.
 const CHIP =
-  "inline-block text-tag font-mono uppercase text-text-meta " +
-  "border rule-pill [--rule-cap:14px] rounded-full px-s6 py-s5 " +
+  "inline-block pill-label text-text " +
+  "border rule-pill [--rule-cap:16px] rounded-full px-s12 py-s3 " +
   "transition-colors duration-200 ease-smooth " +
   "hover:[--rule-line-color:var(--primary-600)] hover:text-primary-600";
 

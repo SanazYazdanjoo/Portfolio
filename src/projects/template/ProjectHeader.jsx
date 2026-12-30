@@ -228,8 +228,8 @@ export function ProjectHeader({ meta, tags, hero = null }) {
                     onClick={() => setAllTagsShown((shown) => !shown)}
                     aria-expanded={allTagsShown}
                     className={`${capAllWidths ? "" : "sm:hidden "}no-print inline-flex items-center rounded-full border-[1.5px]
- rule-pill [--rule-line-color:var(--text-meta)] bg-transparent px-3 py-1 text-xs
- font-semibold tracking-wide text-text-meta transition-colors
+ rule-pill [--rule-cap:17px] [--rule-line-color:var(--text-meta)] bg-transparent px-3 py-1 pill-label
+ text-text-meta transition-colors
  duration-200 ease-smooth hover:[--rule-line-color:var(--primary-600)] hover:text-primary-600 focus-ring`}
                   >
                     {/* Visible text stays first in the accessible name

@@ -161,6 +161,7 @@
 --fs-plate:        11px;   /* figure plate caption, card badge */
 --fs-label:        12px;   /* every mono label */
 --fs-small:        15px;   /* nav links, card CTA, colophon */
+--fs-pill:         17px;   /* skill pills: Caveat bold */
 --fs-body:         17px;   /* body copy, nav wordmark, buttons, links */
 --fs-lead:         19px;   /* lead paragraph, card outcome, availability */
 --fs-statement:    21px;   /* the hero's one-line positioning, the About bio */
@@ -1288,6 +1289,19 @@
      .btn-primary declaration still wins its cascade tie. */
   .rule-frame, .rule-frame-in, .rule-pill, .rule-frame-r, .rule-circle,
   .rule-bubble, .card { --rule-line-color: var(--text-meta); }
+
+  /* The label inside every drawn pill (SkillTagRow, Badge, TagChip, the
+     career arc): the handwritten face, so the text and its outline read as
+     one pen. Bold and a wider word space because Caveat's lowercase is only
+     .333em tall and its own space nearly closes up at this size. */
+  .pill-label {
+    font-family: var(--font-hand);
+    font-size: var(--fs-pill);
+    font-weight: 700;
+    line-height: var(--lh-125);
+    letter-spacing: .01em;
+    word-spacing: .12em;
+  }
 }
 
 @layer utilities {

@@ -19,12 +19,12 @@ export function Badge({ tone = "accent", children, className = "" }) {
     highlight: "text-text [--rule-line-color:var(--highlight)] hover:[--rule-fill-color:var(--highlight)] hover:text-text",
     success:   "text-success [--rule-line-color:var(--success)] hover:[--rule-fill-color:var(--success)] hover:text-white",
     danger:    "text-danger [--rule-line-color:var(--danger)] hover:[--rule-fill-color:var(--danger)] hover:text-white",
-    muted:     "text-dim [--rule-line-color:var(--text-dim)] hover:[--rule-fill-color:var(--text-dim)] hover:text-bg",
+    muted:     "text-text [--rule-line-color:var(--text-dim)] hover:[--rule-fill-color:var(--text-dim)] hover:text-bg",
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border-[1.5px] rule-pill bg-transparent px-3 py-1
-                  text-xs font-semibold tracking-wide transition-colors duration-200 ease-smooth
+      className={`inline-flex items-center rounded-full border-[1.5px] rule-pill [--rule-cap:17px] bg-transparent px-3 py-1
+                  pill-label transition-colors duration-200 ease-smooth
                   ${tones[tone] || tones.accent} ${className}`}
     >
       {children}

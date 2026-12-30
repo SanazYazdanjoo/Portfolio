@@ -26,12 +26,12 @@
       })();
     </script>
     <style>html[data-js] [data-prerendered]{display:none}</style>
-    <!-- Self-hosted fonts (see src/styles/fonts.css). Only the two faces
-         needed above the fold (Nav wordmark, Home hero name/tagline) are
-         preloaded; Caveat is font-display:optional and deliberately not
-         preloaded — it's allowed to arrive late or not at all. -->
+    <!-- Self-hosted fonts (see src/styles/fonts.css), all three
+         preloaded. Caveat sets every skill pill, and the system fallback is
+         much wider, so a late swap would re-wrap them. -->
     <link rel="preload" as="font" type="font/woff2" href="/fonts/bricolage-grotesque-latin-variable.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin-variable.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/caveat-latin.woff2" crossorigin />
     <!-- The hero portrait is the homepage's LCP element, and as an <img>
          inside the React tree the browser only discovers it after the app
          bundle runs (Lighthouse: "LCP request discovery"). Preloading it
