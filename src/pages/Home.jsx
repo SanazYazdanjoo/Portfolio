@@ -4,9 +4,12 @@
 // Structure, section by section, exactly as the reference lays it out:
 //
 //   hero      72px top / 88px bottom · text cols 1-7 · portrait cols 9-12
+//   work      88px · heading and context note, 56px below it the flagship
+//             cards, then the compact "More Experiments" rows
 //   about     88px · warm band, ruled top and bottom
-//             heading full width · bio cols 1-7 · timeline cols 9-12
-//   work      88px · heading cols 1-7, 56px below it, then the card list
+//             heading full width · bio cols 1-6 · timeline cols 8-12 ·
+//             expertise in three pipeline groups, 4 cols each
+//   build     48px · the colophon strip, on plain paper
 //   contact   88px · warm band, ruled top
 //             heading full width · availability, email, links, colophon
 //             cols 1-7, on the heading's own axis
@@ -20,8 +23,10 @@ import { Hero } from "../components/Hero";
 import { AboutBio } from "../components/AboutMe";
 import { StackedProjectCard } from "../components/StackedProjectCard";
 import { sortedProjects } from "../data/projects";
-import { profileData as rawProfile, coreExpertise } from "../data/profile";
+import { profileData as rawProfile } from "../data/profile";
 import { SkillTagRow } from "../components/SkillTagRow";
+import { CompactProjectCard } from "../components/CompactProjectCard";
+import { BuildNote } from "../components/BuildNote";
 import { ComingSoonRow } from "../components/ComingSoonRow";
 import { HomeContact } from "../components/HomeContact";
 import { useLocalizedProfile } from "../hooks/useLocalizedProfile";
@@ -34,13 +39,14 @@ import { EmptyState } from "../components/EmptyState";
 // Eyebrow + heading. The eyebrow is the mono label role — the only place
 // capitals appear — and the heading is the section role, 34px, in every
 // section without exception.
-function SectionHeading({ eyebrow, heading }) {
+function SectionHeading({ eyebrow, heading, note }) {
   const [ref, inView] = useInViewReveal({ amount: 0.2 });
   return (
     <div ref={ref} className={`${revealClass(inView)} taste-heading`} style={{ "--reveal-dur": "0.3s" }}>
       <span className="taste-numeral" aria-hidden="true">{String(eyebrow).match(/^\d+/)?.[0]}</span>
       <p className="text-label font-mono uppercase text-primary-600 mb-s8">{eyebrow}</p>
       <h2 className="text-h2 font-display font-bold text-text-display">{heading}</h2>
+      {note && <p className="mt-s12 text-small text-dim">{note}</p>}
     </div>
   );
 }
@@ -57,6 +63,8 @@ export default function Home() {
 
   const onHome     = localizedProjects.filter((p) => !p.excludeFromHome);
   const live       = onHome.filter((p) => p.status !== "coming-soon");
+  const flagship   = live.filter((p) => p.homeTier !== "secondary");
+  const secondary  = live.filter((p) => p.homeTier === "secondary");
   const comingSoon = onHome.filter((p) => p.status === "coming-soon");
   const hasAnyProjects = live.length > 0 || comingSoon.length > 0;
 
@@ -68,58 +76,37 @@ export default function Home() {
         <Hero data={profileData} />
       </section>
 
-      {/* About — the heading runs the full width above the content rather
-          than sitting in a sidebar beside it. Below it the bio takes cols
-          1-7 (about 55ch at the statement step, so the measure comes from
-          the columns and not from a max-width) and the timeline takes
-          cols 9-12. */}
-      <section
-        id="AboutMe-Section"
-        className="section-pad scroll-mt-s56 bg-surface-warm border-y rule-tb"
-      >
-        <div className="grid-12">
-          <div className="md:col-span-12 mb-s48">
-            <SectionHeading eyebrow={t("home.about.kicker")} heading={t("about.heading")} />
-          </div>
-          <div className="md:col-span-7">
-            <AboutBio data={profileData} />
-            {/* The core expertise row: what she is hired for, read from the
-                first skills category in data.json. Language-neutral labels,
-                the same chip the project cards use, so the vocabulary on
-                the cards below matches this row. */}
-            {coreExpertise.length > 0 && (
-              <div className="mt-s32">
-                <p className="text-label font-mono uppercase text-text-meta mb-s12">
-                  {t("home.about.coreExpertise")}
-                </p>
-                <SkillTagRow tags={coreExpertise} />
-              </div>
-            )}
-          </div>
-          <div className="md:col-start-9 md:col-span-4 mt-s48 md:mt-0">
-            <CareerArc variant="compact" />
-          </div>
-        </div>
-      </section>
-
       <section id="projects" className="section-pad scroll-mt-s56">
         <div className="grid-12 mb-s56">
           <div className="md:col-span-7">
             <SectionHeading
               eyebrow={t("home.projects.kicker")}
               heading={t("projects.heading")}
+              note={t("home.projects.note")}
             />
           </div>
         </div>
 
         {hasAnyProjects ? (
           <div>
-            {live.map((project, i) => (
+            {flagship.map((project, i) => (
               <StackedProjectCard key={project.slug} project={project} index={i} />
             ))}
             {comingSoon.map((project, i) => (
-              <ComingSoonRow key={project.slug} project={project} index={live.length + i} />
+              <ComingSoonRow key={project.slug} project={project} index={flagship.length + i} />
             ))}
+            {secondary.length > 0 && (
+              <div className="pt-s48">
+                <div className="grid-12">
+                  <h3 className="md:col-span-12 text-card-title font-display font-bold text-text border-t rule-t pt-s32">
+                    {t("home.projects.more")}
+                  </h3>
+                </div>
+                {secondary.map((project) => (
+                  <CompactProjectCard key={project.slug} project={project} />
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <div className="grid-12">
@@ -129,6 +116,45 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      {/* About — the heading runs the full width above the content rather
+          than sitting in a sidebar beside it. Below it the bio takes cols
+          1-6 (the measure comes from the columns and not from a max-width)
+          and the timeline takes cols 8-12, wide enough for its proof lines. */}
+      <section
+        id="about"
+        className="section-pad scroll-mt-s56 bg-surface-warm border-y rule-tb"
+      >
+        <div className="grid-12">
+          <div className="md:col-span-12 mb-s48">
+            <SectionHeading eyebrow={t("home.about.kicker")} heading={t("about.heading")} />
+          </div>
+          <div className="md:col-span-6">
+            <AboutBio data={profileData} />
+          </div>
+          <div className="md:col-start-8 md:col-span-5 mt-s48 md:mt-0">
+            <CareerArc variant="compact" />
+          </div>
+          {/* Core expertise, grouped by the same three stages the hero's
+              positioning names, so research and engineering carry equal
+              weight. Content: profile.expertiseGroups in data.json. */}
+          {profileData.expertiseGroups?.length > 0 && (
+            <div className="md:col-span-12 mt-s56">
+              <h3 className="text-label font-mono uppercase text-text-meta mb-s24">
+                {t("home.about.coreExpertise")}
+              </h3>
+            </div>
+          )}
+          {profileData.expertiseGroups?.map((group, i) => (
+            <div key={group.id} className={`md:col-span-4 ${i > 0 ? "mt-s32 md:mt-0" : ""}`}>
+              <h4 className="text-body font-display font-bold text-text mb-s12">{group.title}</h4>
+              <SkillTagRow tags={group.items} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <BuildNote />
 
       <section
         id="contact"

@@ -21,6 +21,8 @@ const HOMEPAGE = [
   "src/pages/Home.jsx",
   "src/components/Hero.jsx",
   "src/components/StackedProjectCard.jsx",
+  "src/components/CompactProjectCard.jsx",
+  "src/components/BuildNote.jsx",
   "src/components/ComingSoonRow.jsx",
   "src/components/HomeContact.jsx",
   "src/components/AboutMe.jsx",
@@ -195,6 +197,8 @@ describe("reference — drawn, not stroked", () => {
     // when the design-system panels started rendering the same component.
     "src/components/Hero.jsx":                  ["InkCtaButton", "rule-stroke", "photo-frame", "rule-frame-in", "rule-bubble", "HandArrow"],
     "src/components/StackedProjectCard.jsx":    ["rule-t", "rule-frame-in", "rule-frame", "HandArrow"],
+    "src/components/CompactProjectCard.jsx":    ["rule-frame-in", "HandArrow"],
+    "src/components/BuildNote.jsx":             ["rule-b", "HandArrow"],
     // No figure column here, so no frame — the row rule and the badge.
     "src/components/ComingSoonRow.jsx":         ["rule-t", "rule-frame"],
     "src/components/SkillTagRow.jsx":           ["rule-pill"],

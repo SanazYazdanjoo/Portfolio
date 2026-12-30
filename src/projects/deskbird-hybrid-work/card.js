@@ -35,17 +35,17 @@ export default {
   // behind "+N more" (ProjectHeader) and stay in the DOM. The homepage card
   // keeps its four cardTags (one-line rule).
   coreTags: ["UX Research", "Contextual Inquiry", "Survey Design", "Concept Development", "High-Fidelity Prototyping", "B2B SaaS"],
-  // The card argues research → product direction: the study became three
-  // concepts and the client chose hers. The finding itself (breaks, shared
-  // interests) is the case study's job.
+  // The client's choice is told once, in the summary; the proof points carry
+  // the evidence base and the format. The case-study header keeps the vote as
+  // a stat of its own (`heroStats` in the data file).
   cardOutcome: {
-    en: "A survey and six contextual inquiries became three concepts; deskbird's stakeholders chose mine as the high-fidelity prototype.",
-    de: "Aus Umfrage und sechs Contextual Inquiries wurden drei Konzepte; deskbirds Stakeholder wählten meines als High-Fidelity-Prototyp.",
+    en: "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into five design directions and three concepts, with deskbird's stakeholders selecting mine for high-fidelity prototyping.",
+    de: "Warum geht hybriden Teams der informelle Austausch verloren? Aus einer Umfrage mit 57 Personen und 6 Contextual Inquiries entstanden fünf Designrichtungen und daraus drei Konzepte; deskbirds Stakeholder wählten meines für den High-Fidelity-Prototyp.",
   },
   cardStats: [
     { value: "57", label: { en: "survey respondents", de: "Umfrageteilnehmende" } },
     { value: "6", label: { en: "contextual inquiries", de: "Contextual Inquiries" } },
-    { value: "1 of 3", label: { en: "concepts chosen by the client — mine", de: "Konzepte vom Kunden gewählt — meines" } },
+    { value: "B2B SaaS", label: { en: "· Figma prototype", de: "· Figma-Prototyp" } },
   ],
   cardImage: cardInterestPicker,
   // Alt text for the real artefact the homepage card reveals on hover/focus.

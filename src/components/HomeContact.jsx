@@ -1,6 +1,5 @@
 // The contact section: availability, the address at its own display size,
-// and one row of three links. The colophon lives in the footer, beside the
-// copyright line.
+// and one row of three links. The colophon is the BuildNote strip above it.
 
 import React from "react";
 import { Link } from "react-router-dom";

@@ -1,6 +1,6 @@
 // The bio: one paragraph at the statement step (21px), the same step the
 // hero's positioning line uses. Its measure comes from the columns it is
-// placed in — cols 1-7, which is about 55ch at this size — never from a
+// placed in — cols 1-6 on the homepage — never from a
 // max-width here.
 
 import React from "react";

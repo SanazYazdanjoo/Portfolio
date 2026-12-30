@@ -12,6 +12,7 @@ export default {
   id: "smart-home-control",
   status: "published",
   order: 5,
+  excludeFromHome: true, // route, /projects row and case study stay live
   title: {
     en: "Smart Home Control for Shared Households",
     de: "Smart-Home-Steuerung für den geteilten Haushalt",

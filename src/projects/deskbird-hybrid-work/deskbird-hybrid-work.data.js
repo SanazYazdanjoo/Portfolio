@@ -63,6 +63,13 @@ const media = (filename) => mediaFiles[`./media/${filename}`] ?? null;
 
 export const projectData = {
   ...card,
+  // The case-study header names the client's choice; the homepage card says it
+  // in its summary instead, so its own stats (card.js) leave it out.
+  heroStats: [
+    { value: "57", label: { en: "survey respondents", de: "Umfrageteilnehmende" } },
+    { value: "6", label: { en: "contextual inquiries", de: "Contextual Inquiries" } },
+    { value: "1 of 3", label: { en: "concepts chosen by the client — mine", de: "Konzepte vom Kunden gewählt — meines" } },
+  ],
   timeline: "10/2023 – 03/2024",
   heroImage: thumbnailImg,
   heroIsGenerated: true, // hero generated with Google Gemini — renders the credit

@@ -6,7 +6,7 @@ import cardClaimTable from './card-claim-table.webp';
 
 export default {
   id: 'digitalising-ibs-travel-reimbursements',
-  status: 'in-progress',
+  status: 'published',
   order: 1, // leads Selected Work: applied, real-world product work first (2026-11-24)
   title: {
     en: 'Digitalising IBS Travel Reimbursements',
@@ -37,16 +37,16 @@ export default {
   // tags sit behind "+N more skills" (ProjectHeader) and stay in the DOM.
   // The homepage card keeps its four `cardTags` — that row must fit one line.
   coreTags: ['UX Research', 'Requirements Traceability', 'Design Systems', 'React', 'TypeScript', 'Automated Testing (Vitest)'],
-  // Proof points the chain rests on — each a metric the case study states:
-  // the evidence base, the map it produced, the tests that guard the build.
+  // Proof points the chain rests on: the evidence base, the process it
+  // mapped, what was built. No insider terms; the case study explains those.
   cardStats: [
     { value: '25', label: { en: 'evidence-graded problems', de: 'Probleme mit Evidenzgrad' } },
-    { value: '9', label: { en: 'actors · 13 steps · 4 loops', de: 'Akteure · 13 Schritte · 4 Schleifen' } },
-    { value: { en: '1,966', de: '1.966' }, label: { en: 'automated tests', de: 'automatisierte Tests' } },
+    { value: '9', label: { en: 'roles · 13-step workflow', de: 'Rollen · 13 Prozessschritte' } },
+    { value: 'React/TS', label: { en: 'app + Vitest suite', de: 'App + Vitest-Suite' } },
   ],
   cardOutcome: {
-    en: 'Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the app.',
-    de: 'Research kartierte 13 Schritte, änderte eine Priorität, ergänzte 6 übersehene Probleme und übertrug das 9-Akteure-Farbmodell in die App.',
+    en: 'Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reversed one product priority before building the React interface.',
+    de: 'Eine nachvollziehbare Web-App soll die Fahrtkostenerstattung auf Papier ablösen: Research kartierte 13 Prozessschritte, deckte 6 übersehene Probleme auf und kehrte eine Produktpriorität um, bevor die React-Oberfläche entstand.',
   },
   cardImage: cardClaimTable,
   // Alt text for the real artefact the homepage card reveals on hover/focus.

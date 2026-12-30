@@ -598,8 +598,9 @@ describe("coreTags — the hero and Projects list core skills", () => {
   });
 });
 
-// The homepage card gets one sentence per project. Twenty words is the point
-// at which it stops being a summary and starts being the case study, and the
+// The homepage card gets one sentence per project. Thirty-five words is
+// the ceiling (owner copy, 2026-12-30: problem, method and result in one
+// line, was twenty); past it the card starts being the case study. The
 // forbidden phrases are the ones that spend the sentence taking the claim
 // back — the caveats belong in the case study body, where there is room to
 // earn them.
@@ -609,7 +610,7 @@ describe("cardOutcome — the homepage card's one-sentence result", () => {
     "nicht bestätigt", "unbestätigt", "noch nicht", "nicht durchgeführt",
   ];
 
-  it("is at most twenty words, in both languages", () => {
+  it("is at most thirty-five words, in both languages", () => {
     for (const p of projects) {
       if (!p.cardOutcome) continue;
       for (const lang of ["en", "de"]) {
@@ -617,7 +618,7 @@ describe("cardOutcome — the homepage card's one-sentence result", () => {
         expect(
           words,
           `${p.slug}.cardOutcome.${lang} is ${words} words`
-        ).toBeLessThanOrEqual(20);
+        ).toBeLessThanOrEqual(35);
       }
     }
   });
@@ -638,12 +639,14 @@ describe("cardOutcome — the homepage card's one-sentence result", () => {
 });
 
 // A project kept off the homepage must not also carry the fields only the
-// homepage card reads, or it is holding content nothing renders.
+// homepage card reads, or it is holding content nothing renders. The other
+// card fields are fine: /projects, search, llms.txt and the case-study header
+// read them too.
 describe("excludeFromHome", () => {
-  it("means the project carries no homepage-card fields", () => {
+  it("means the project carries no homepage-only fields", () => {
     for (const p of projects) {
       if (!p.excludeFromHome) continue;
-      for (const field of ["cardTags", "cardOutcome", "cardImage", "year", "context"]) {
+      for (const field of ["cardStats", "homeTier"]) {
         expect(
           p[field],
           `${p.slug} is excluded from the homepage but still defines \`${field}\``
