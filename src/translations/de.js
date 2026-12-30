@@ -407,7 +407,7 @@ const de = {
   "project.media.pending": "Abbildung in Vorbereitung",
   "project.media.enlarge": "Abbildung vergrößern",
   "project.media.enlargedDefault": "Vergrößerte Abbildung",
-  "project.media.clickToEnlarge": "zum Vergrößern klicken",
+  "project.media.clickToEnlarge": "Zum Vergrößern klicken",
   "project.media.whatItShows": "Was das zeigt",
   "project.media.openFullPage": "Ganze Seite öffnen",
   "project.media.opensNewTab": "öffnet das vollständige Dokument in einem neuen Tab",

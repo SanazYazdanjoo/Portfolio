@@ -39,7 +39,9 @@ function gridCols(n) {
 //
 // Keeping all three in the data module keeps the judgement with the copy,
 // instead of hardcoding a translation key per exception.
-export function MetricsStrip({ metrics, title, intro }) {
+// `soft` (the numbered layout): separate tinted cards with a 1px neutral line
+// instead of one pen-drawn grid.
+export function MetricsStrip({ metrics, title, intro, soft = false }) {
   const { t } = useTranslation();
   if (!metrics || metrics.length === 0) return null;
   return (
@@ -54,7 +56,7 @@ export function MetricsStrip({ metrics, title, intro }) {
           {title || t("project.results.glance")}
         </p>
       )}
-      <div className={`grid grid-cols-2 ${gridCols(metrics.length)} border rule-box divide-x divide-y rule-divide`}>
+      <div className={`grid grid-cols-2 ${gridCols(metrics.length)} ${soft ? "cs-stat-cards" : "border rule-box divide-x divide-y rule-divide"}`}>
         {metrics.map((m, i) => {
           if (m.pending) {
             return (

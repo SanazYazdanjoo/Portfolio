@@ -99,4 +99,28 @@ describe("numbered case-study layout", () => {
     expect(research.textContent).toContain("Seven role profiles");
     expect(page.querySelector("#appendix").textContent).not.toContain("Seven role profiles");
   });
+
+  it("gives every still figure the same straight frame and an open strip", () => {
+    const { container } = render();
+    const figures = [...container.querySelectorAll("[data-section-media] figure")];
+    expect(figures.length).toBeGreaterThan(8);
+    for (const figure of figures) {
+      const frame = figure.querySelector(".cs-frame");
+      expect(frame).not.toBeNull();
+      if (frame.querySelector("[data-embed-gate]")) continue;
+      const strip = frame.querySelector("[data-open-strip]");
+      expect(strip).not.toBeNull();
+      // A figure that opens in place says so; one that opens a document
+      // names the document instead.
+      if (strip.closest("button")) expect(strip.textContent).toBe("Click to enlarge");
+      else expect(strip.closest("a").getAttribute("href")).toMatch(/\.html$/);
+    }
+  });
+
+  it("lists the skills as text links, not chips", () => {
+    const { container } = render();
+    const skills = container.querySelector("#prototype [data-block='skills']");
+    expect(skills.querySelectorAll("li")).toHaveLength(ibs.tags.length);
+    expect(skills.querySelector(".rule-pill")).toBeNull();
+  });
 });

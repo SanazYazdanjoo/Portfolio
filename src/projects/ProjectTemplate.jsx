@@ -263,7 +263,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
     );
 
   return (
-    <div ref={mainRef} className="cs-page min-h-screen bg-bg pt-20 md:pt-24">
+    <div ref={mainRef} data-layout={numbered ? "numbered" : undefined} className="cs-page min-h-screen bg-bg pt-20 md:pt-24">
       {/* Scroll-progress bar — portaled to <body>, for two reasons that are
           really one. Rendered here it sat INSIDE the scroll container, and
           (a) its z-[70] only counted inside that container's own stacking
