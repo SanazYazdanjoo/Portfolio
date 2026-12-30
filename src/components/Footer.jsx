@@ -1,5 +1,6 @@
 // The footer: one 32px band of mono label text. Copyright and timezone on
-// the left — copyright, colophon and the source link — and the four legal
+// the left — copyright and the source link (the full
+// build note is the BuildNote strip on the homepage) — and the four legal
 // destinations on the right.
 //
 // The cookie control sits here because this renders on every route:
@@ -27,7 +28,7 @@ export function Footer() {
       >
         <div className="md:col-span-12 flex flex-wrap items-baseline justify-between gap-s24">
           <span>
-            &copy; {year} &middot; {t("footer.colophon")}{" "}
+            &copy; {year} &middot;{" "}
             <a
               href={REPO_URL}
               target="_blank"

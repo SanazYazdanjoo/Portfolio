@@ -5,7 +5,7 @@ export default {
   "name": "Sanaz Yazdanjoo",
   "role": "UX Engineer",
   "tagline": "I speak both ‘user’ & ‘developer’.",
-  "positioning": "I study how people use technology, uncover their needs and challenges, turn those findings into product decisions, build the interfaces that put those decisions into practice, and validate whether they work.",
+  "positioning": "I untangle complex workflows—from B2B SaaS to internal tools—by pairing mixed-methods UX research with production React & TypeScript interfaces.",
   "profileSummary": "UX Engineer bridging research, design & usability, and implementation & validation. With an M.Sc. in Human-Computer Interaction and a Software Engineering background, I move from evidence about user needs to product decisions, working interfaces, and validated outcomes.",
   "impactStats": [
    {
@@ -631,7 +631,7 @@ export default {
    "linkedin": "https://www.linkedin.com/in/sanaz-yazdanjoo/",
    "github": "https://github.com/SanazYazdanjoo",
    "website": "https://yazdanjoo.de",
-   "availability": "I'm based in Weimar and open to relocating.",
+   "availability": "Based in Weimar, Germany — open to remote, hybrid, or relocating across Germany / DACH.",
    "timezone": "CET (UTC+1)"
   }
  },
@@ -639,7 +639,7 @@ export default {
   {
    "title": "Digitalising IBS Travel Reimbursements",
    "page": "/projects/digitalising-ibs-travel-reimbursements",
-   "status": "in-progress",
+   "status": "published",
    "subtitle": "From paper forms and scattered Excel files to one traceable reimbursement workflow",
    "tagline": "A reimbursement process researched from the inside, translated into requirements, and rebuilt as a working application.",
    "role": "Solo UX Engineer — research, design system, full-stack & desktop",
@@ -734,7 +734,7 @@ export default {
      "attribution": "Survey respondent on knowing whether submitted documents arrived · translated from German"
     }
    ],
-   "cardOutcome": "Research mapped 13 steps, reversed a priority, surfaced 6 missed problems, and carried the 9-actor colour model into the app.",
+   "cardOutcome": "Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reshaped product priorities before building the React interface.",
    "heroStats": [
     {
      "value": "43+ days",
@@ -1085,7 +1085,21 @@ export default {
      "insight": "Success indicators were defined up front and written to fit deskbird's own feature-launch process, which included a metric-definition step: number of interests created, profiles with interests, interest-based events, and attendees — making the feature's impact measurable post-launch."
     }
    ],
-   "cardOutcome": "A survey and six contextual inquiries became three concepts; deskbird's stakeholders chose mine as the high-fidelity prototype."
+   "cardOutcome": "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into three design directions, with deskbird's stakeholders selecting my concept for high-fidelity prototyping.",
+   "heroStats": [
+    {
+     "value": "57",
+     "label": "survey respondents"
+    },
+    {
+     "value": "6",
+     "label": "contextual inquiries"
+    },
+    {
+     "value": "1 of 3",
+     "label": "concepts chosen by the client — mine"
+    }
+   ]
   },
   {
    "title": "Gaze-Assisted Input in Dual-Display Environments",

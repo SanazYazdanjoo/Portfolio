@@ -22,8 +22,16 @@ const de = {
 
   // Projects
   "projects.heading": "Fallstudien",
-  "home.projects.kicker": "02 — Ausgewählte Arbeiten",
+  "home.projects.kicker": "01 — Ausgewählte Arbeiten",
   "home.contact.kicker": "03 — Kontakt aufnehmen",
+  "home.projects.note": "Aktuelle Fallstudien aus Research und Engineering. Meine frühere Berufserfahrung in Frontend und QA (2015–2022) ist im Lebenslauf zusammengefasst.",
+  "home.projects.more": "Weitere Experimente",
+  "home.career.academic": "Studium",
+  "home.career.industry": "Berufspraxis",
+  "home.build.label": "Wie diese Website entstanden ist",
+  "home.build.lead": "Von Grund auf selbst gebaut.",
+  "home.build.body": "Von Hand gestaltet und entwickelt mit React, Vite und Tailwind CSS – ohne Templates oder Website-Baukasten.",
+  "home.build.link": "Quellcode auf GitHub ansehen",
   "projects.title": "Projekte",
   "projects.viewProject": "Fallstudie ansehen",
   "projects.comingSoon": "Demnächst",
@@ -40,7 +48,7 @@ const de = {
 
   // About
   "about.heading": "Über mich",
-  "home.about.kicker": "01 — Wer ich bin",
+  "home.about.kicker": "02 — Wer ich bin",
   "home.about.coreExpertise": "Kernkompetenzen",
 
   "about.howIWorkAlt": "Handgezeichnetes Double-Diamond-Diagramm meiner Arbeitsweise in vier Schritten: 01 Discover, Menschen und Kontext verstehen; 02 Define, Erkenntnisse in eine Richtung übersetzen; 03 Develop, nutzbare Lösungen gestalten; 04 Deliver, bauen, testen und verbessern. Eine verknotete Linie im ersten Diamanten wird im zweiten gerade.",
@@ -187,7 +195,6 @@ const de = {
   "footer.available": "Verfügbar",
   "footer.cookieSettings": "Cookie-Einstellungen",
   "footer.legalAriaLabel": "Rechtliches",
-  "footer.colophon": "Von Grund auf entworfen & entwickelt.",
   "footer.viewSource": "Quellcode ansehen",
 
   // Scroll indicator

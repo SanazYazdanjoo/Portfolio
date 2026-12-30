@@ -211,6 +211,12 @@ describe("CV skill chips — every rendered skill carries evidence", () => {
         if (!skillResolves(skill)) orphans.push(`skills["${category}"]: "${skill}"`);
       }
     }
+    for (const group of profileData.expertiseGroups ?? []) {
+      for (const item of group.items) {
+        const label = item.en ?? item;
+        if (!skillResolves(label)) orphans.push(`expertiseGroups["${group.id}"]: "${label}"`);
+      }
+    }
     expect(
       orphans,
       `Orphaned CV skills (no case study names them — delete the chip, don't write evidence for it):\n${orphans.join("\n")}`

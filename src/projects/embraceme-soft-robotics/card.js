@@ -14,6 +14,7 @@ export default {
   id: "embraceme-soft-robotics",
   status: "published",
   order: 4,
+  homeTier: "secondary", // compact row under the flagship cards on the homepage
   title: {
     en: "EmbraceMe – An Inflatable Soft Robot for Emotional Care",
     de: "EmbraceMe – ein aufblasbarer Soft-Roboter für emotionale Fürsorge",

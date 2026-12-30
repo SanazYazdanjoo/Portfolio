@@ -47,8 +47,8 @@
       "de": "Ich spreche sowohl ‚User‘ als auch ‚Entwickler‘."
     },
     "positioning": {
-      "en": "I study how people use technology, uncover their needs and challenges, turn those findings into product decisions, build the interfaces that put those decisions into practice, and validate whether they work.",
-      "de": "Ich untersuche, wie Menschen Technologie nutzen, decke ihre Bedürfnisse und Herausforderungen auf, übersetze diese Erkenntnisse in Produktentscheidungen, setze die daraus entstehenden Interfaces um und validiere, ob sie funktionieren."
+      "en": "I untangle complex workflows—from B2B SaaS to internal tools—by pairing mixed-methods UX research with production React & TypeScript interfaces.",
+      "de": "Ich entwirre komplexe Workflows – von B2B-SaaS bis zu internen Tools – und verbinde dafür Mixed-Methods-UX-Research mit produktionsreifen Interfaces in React und TypeScript."
     },
     "impactStats": [
       {
@@ -143,8 +143,8 @@
       "website": "https://yazdanjoo.de",
       "websiteHandle": "yazdanjoo.de",
       "availability": {
-        "en": "I'm based in Weimar and open to relocating.",
-        "de": "Ich lebe in Weimar und bin offen für einen Umzug."
+        "en": "Based in Weimar, Germany — open to remote, hybrid, or relocating across Germany / DACH.",
+        "de": "Ich lebe in Weimar und bin offen für Remote- und Hybrid-Stellen sowie für einen Umzug innerhalb Deutschlands oder der DACH-Region."
       },
       "timezone": "CET (UTC+1)",
       "collaborateOn": [
@@ -646,6 +646,77 @@
       {
         "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Computer Engineering (Software). My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation.",
         "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction und einem B.E. in Computer Engineering (Software). Mein Weg über Frontend-Entwicklung, QA und HCI-Forschung hat mir gezeigt, digitale Produkte aus beiden Perspektiven zu betrachten: was Menschen brauchen und was Teams realistisch umsetzen können. Heute verbinde ich diese Perspektiven in Research, Design & Usability sowie Umsetzung & Validierung."
+      }
+    ],
+    "expertiseGroups": [
+      {
+        "id": "research",
+        "title": {
+          "en": "Research & Discovery",
+          "de": "Research & Discovery"
+        },
+        "items": [
+          {
+            "en": "Mixed-Methods Research",
+            "de": "Mixed-Methods-Forschung"
+          },
+          {
+            "en": "Contextual Inquiry",
+            "de": "Kontextinterviews"
+          },
+          {
+            "en": "Requirements Engineering",
+            "de": "Anforderungserhebung"
+          },
+          {
+            "en": "Usability Evaluation",
+            "de": "Usability-Evaluation"
+          }
+        ]
+      },
+      {
+        "id": "design",
+        "title": {
+          "en": "Design & Usability",
+          "de": "Design & Usability"
+        },
+        "items": [
+          {
+            "en": "Interaction Design",
+            "de": "Interaktionsdesign"
+          },
+          "Usability Engineering",
+          {
+            "en": "Information Architecture",
+            "de": "Informationsarchitektur"
+          },
+          {
+            "en": "Web Accessibility (WCAG 2.1 AA)",
+            "de": "Barrierefreiheit (WCAG 2.1 AA)"
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": {
+          "en": "Implementation & Validation",
+          "de": "Umsetzung & Validierung"
+        },
+        "items": [
+          "React & TypeScript",
+          {
+            "en": "HTML / CSS & Responsive UI",
+            "de": "HTML / CSS & Responsive UI"
+          },
+          {
+            "en": "Automated Testing (Vitest)",
+            "de": "Automatisierte Tests (Vitest)"
+          },
+          {
+            "en": "Manual & Acceptance QA",
+            "de": "Manuelle QA & Abnahmetests"
+          }
+        ]
       }
     ],
     "skills": {
@@ -1317,10 +1388,15 @@
           "en": "Software Engineering",
           "de": "Software Engineering"
         },
+        "shortLabel": {
+          "en": "B.E. Software Engineering",
+          "de": "B.E. Software Engineering"
+        },
         "years": {
           "en": "2010 – 2015",
           "de": "2010 – 2015"
         },
+        "track": "academic",
         "summary": {
           "en": "Built the technical foundation through a B.E. in Computer Engineering (Software): systems, software structure and turning requirements into working code.",
           "de": "Technisches Fundament im B.E. Computer Engineering (Software) aufgebaut: Systeme, Softwarestruktur und die Übersetzung von Anforderungen in funktionierenden Code."
@@ -1348,6 +1424,11 @@
         "years": {
           "en": "2015 – 2019",
           "de": "2015 – 2019"
+        },
+        "track": "industry",
+        "proof": {
+          "en": "Built & shipped 10+ production client websites",
+          "de": "10+ Kundenwebsites entwickelt und live gebracht"
         },
         "summary": {
           "en": "Moved closer to the human-facing layer of software by shipping interfaces across real client projects.",
@@ -1378,6 +1459,11 @@
           "en": "2020 – 2022",
           "de": "2020 – 2022"
         },
+        "track": "industry",
+        "proof": {
+          "en": "Built manual acceptance-testing workflows & heuristic audits",
+          "de": "Manuelle Abnahmetest-Workflows und heuristische Audits aufgebaut"
+        },
         "summary": {
           "en": "Shifted from only asking “Does it work?” toward “Does it work well for people?” through testing and heuristic evaluation.",
           "de": "Die Frage verschob sich von „Funktioniert es?“ zu „Funktioniert es gut für Menschen?“ — durch Testing und heuristische Evaluation."
@@ -1402,10 +1488,15 @@
           "en": "Human-Computer Interaction",
           "de": "Mensch-Computer-Interaktion"
         },
+        "shortLabel": {
+          "en": "M.Sc. Human-Computer Interaction",
+          "de": "M.Sc. Human-Computer Interaction"
+        },
         "years": {
           "en": "2021 – 2026",
           "de": "2021 – 2026"
         },
+        "track": "academic",
         "summary": {
           "en": "Learned to answer those questions empirically through qualitative and quantitative research, controlled studies and usability evaluation.",
           "de": "Gelernt, diese Fragen empirisch zu beantworten — mit qualitativer und quantitativer Forschung, kontrollierten Studien und Usability-Evaluation."
@@ -1435,6 +1526,11 @@
         "years": {
           "en": "2024 – Present",
           "de": "2024 – heute"
+        },
+        "track": "industry",
+        "proof": {
+          "en": "Digitalising internal workflows & shipping React tools",
+          "de": "Interne Workflows digitalisieren und React-Tools ausliefern"
         },
         "summary": {
           "en": "Research, design, engineering and validation converge: investigate, specify, build, evaluate and iterate within the same product loop.",

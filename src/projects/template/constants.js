@@ -167,6 +167,7 @@ export const DATA_ONLY_FIELDS = [
   "slug",        // ignored by the aggregator; folder name wins
   "tagEvidence", // consumed by projects.test.js, not by any page — by design
   "excludeFromHome", // read by Home.jsx to keep a project off the homepage list
+  "homeTier",    // read by Home.jsx: "secondary" moves a card to the compact row
   // Authoring provenance for the deskbird study. None of these four are
   // orphans-by-accident: each is already said on the page in the field that
   // owns it, and is kept here as the structured record behind that sentence.

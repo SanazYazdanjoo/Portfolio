@@ -25,8 +25,16 @@ const en = {
 
   // Projects
   "projects.heading": "Case Studies",
-  "home.projects.kicker": "02 — Selected Work",
+  "home.projects.kicker": "01 — Selected Work",
   "home.contact.kicker": "03 — Get in touch",
+  "home.projects.note": "Recent research and engineering case studies. Earlier production frontend and QA experience (2015–2022) is summarized in my CV.",
+  "home.projects.more": "More Experiments",
+  "home.career.academic": "Academic",
+  "home.career.industry": "Industry",
+  "home.build.label": "How this site was built",
+  "home.build.lead": "Built from scratch.",
+  "home.build.body": "Designed and engineered by hand with React, Vite, and Tailwind CSS—no templates or site builders.",
+  "home.build.link": "Inspect the source on GitHub",
   "projects.title": "Projects",
   "projects.viewProject": "View Case Study",
   "projects.comingSoon": "Coming Soon",
@@ -43,7 +51,7 @@ const en = {
 
   // About
   "about.heading": "About Me",
-  "home.about.kicker": "01 — Who I Am",
+  "home.about.kicker": "02 — Who I Am",
   "home.about.coreExpertise": "Core expertise",
 
   "about.howIWorkAlt": "Hand-drawn Double Diamond diagram of how I work, in four steps: 01 Discover, understand people and context; 02 Define, turn findings into direction; 03 Develop, design usable solutions; 04 Deliver, build, test and improve. A tangled line in the first diamond straightens out through the second.",
@@ -190,7 +198,6 @@ const en = {
   "footer.available": "Available",
   "footer.cookieSettings": "Cookie settings",
   "footer.legalAriaLabel": "Legal",
-  "footer.colophon": "Designed & engineered from scratch.",
   "footer.viewSource": "View source",
 
   // Scroll indicator
