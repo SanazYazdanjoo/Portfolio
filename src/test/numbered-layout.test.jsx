@@ -82,10 +82,21 @@ describe("numbered case-study layout", () => {
 
   it("keeps the scope limits visible outside the appendix", () => {
     const { container } = render();
-    const page = container.querySelector("article").cloneNode(true);
+    const page = container.cloneNode(true);
     page.querySelector("#appendix").remove();
-    for (const limit of [/formal usability test has not run yet/, /payment step is still manual/, /only partly built/, /fictional data/, /minimum for one traced claim, not an average/]) {
+    for (const limit of [/formal usability test has not run yet/, /payment step is still manual/, /only partly built/, /fictional data/, /one traced claim, not an average/, /survey is small and self-selected/]) {
       expect(page.textContent).toMatch(limit);
     }
+  });
+
+  it("states n=6 and 43+ days once, and keeps methods and role profiles out of the appendix", () => {
+    const { container } = render();
+    const page = container.cloneNode(true);
+    expect(page.textContent.match(/n=6/g)).toHaveLength(1);
+    expect(page.textContent.match(/43\+/g)).toHaveLength(1);
+    const research = page.querySelector("#challenge");
+    expect(research.textContent).toContain(ibs.methods[0].en);
+    expect(research.textContent).toContain("Seven role profiles");
+    expect(page.querySelector("#appendix").textContent).not.toContain("Seven role profiles");
   });
 });

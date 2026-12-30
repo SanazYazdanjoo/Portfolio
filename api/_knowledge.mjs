@@ -712,8 +712,8 @@ export default {
    ],
    "methods": [
     "Insider process observation (>1 year)",
-    "Expert interviews (n=2) + administration working meeting",
-    "Ongoing anonymous participant survey (n=6)",
+    "Expert interviews and a working meeting with administration",
+    "Ongoing anonymous participant survey",
     "Document & artefact analysis",
     "Thematic analysis / evidence grading",
     "Stakeholder & AS-IS process mapping",
@@ -738,7 +738,7 @@ export default {
    "heroStats": [
     {
      "value": "43+ days",
-     "label": "one traced claim, still unpaid when observation ended"
+     "label": "one traced claim, not an average; still unpaid when observation ended"
     },
     {
      "value": "9 → 5",
@@ -755,7 +755,7 @@ export default {
      "blocks": [
       {
        "type": "stats",
-       "intro": "What this rests on. Survey findings are counts, because six answers are too few for percentages.",
+       "intro": "What this rests on. Survey findings are counts, because there are too few answers for percentages.",
        "items": [
         {
          "value": "n=6",
@@ -902,8 +902,7 @@ export default {
         {
          "title": "Limits of the evidence",
          "items": [
-          "The survey is small and self-selected (n=6) and covers only the blended/online course. The same survey with the on-site course is planned.",
-          "The 43+ days are the minimum for one traced claim, not an average.",
+          "The survey is small and self-selected, and it covers only the blended/online course. The same survey with the on-site course is planned.",
           "The interviews cover project management and accounting. Lecturers’ steps are mapped from artefacts."
          ]
         },
@@ -923,7 +922,7 @@ export default {
     {
      "type": "prose",
      "title": "How the evidence was built",
-     "text": "I checked my insider observations through two expert interviews, a working meeting with administration, an open participant survey and artefact analysis. Thematic clustering produced a register of 25 problems, each graded as confirmed, indicative, hypothesis or untested. Those problems became numbered requirements, state rules and wireframes."
+     "text": "I checked my insider observations through two expert interviews, a working meeting with administration, an open participant survey and artefact analysis. Thematic clustering produced the problem register, with each problem graded as confirmed, indicative, hypothesis or untested. Those problems became numbered requirements, state rules and wireframes."
     },
     {
      "type": "prose",

@@ -312,7 +312,8 @@ function numberResolves(num, nouns, projectSlugs) {
 
     // A number may also live as a project metric VALUE with its nouns in
     // that metric's own label ("1,234" + "automated tests — including …").
-    const asMetricValue = (project?.metrics ?? []).some((m) => {
+    // `heroStats` are the same kind of pair, shown at the top of the page.
+    const asMetricValue = [...(project?.metrics ?? []), ...(project?.heroStats ?? [])].some((m) => {
       const value = typeof m.value === "object" ? m.value.en : String(m.value ?? "");
       const label = typeof m.label === "object" ? m.label.en : String(m.label ?? "");
       return (
