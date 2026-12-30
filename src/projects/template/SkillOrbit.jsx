@@ -135,7 +135,7 @@ export function SkillOrbitRail({ pills, enabled }) {
 
   return (
     <aside
-      className="no-print shrink-0 w-[200px] pl-8 sticky top-36 self-start"
+      className="cs-orbit no-print shrink-0 w-[200px] pl-8 sticky top-36 self-start"
       /* No visible caption. The pills carry the same styling as the Skills
          row they flew out of, and arriving beside the section they belong to
          is itself the sentence a caption would have written out — a label

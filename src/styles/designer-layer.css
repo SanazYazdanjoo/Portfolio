@@ -146,7 +146,8 @@ html #projects article::before { opacity: 0; }
    tokens re-theme every child, so the links and focus rings keep their
    contrast without per-element overrides. Light mode only: in dark mode
    the page is already ink. */
-html:not([data-theme="dark"]) #contact {
+html:not([data-theme="dark"]) #contact,
+html:not([data-theme="dark"]) .cs-showcase {
   --primary: var(--color-coral-400);
   --primary-rgb: var(--color-coral-400-rgb);
   --primary-600: var(--color-coral-300);

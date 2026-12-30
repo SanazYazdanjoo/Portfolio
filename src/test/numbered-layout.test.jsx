@@ -123,4 +123,19 @@ describe("numbered case-study layout", () => {
     expect(skills.querySelectorAll("li")).toHaveLength(ibs.tags.length);
     expect(skills.querySelector(".rule-pill")).toBeNull();
   });
+
+  it("leads with title, call to action and product picture, then the numbers and details", () => {
+    const { container } = render();
+    const header = container.querySelector(".cs-header");
+    const order = [...header.querySelectorAll("h1, .cs-hero-cta, .cs-product-hero, .cs-metrics, .cs-meta")];
+    expect(order.map((el) => el.tagName)).toEqual(["H1", "A", "FIGURE", "DIV", "DL"]);
+  });
+
+  it("puts the live demo, and only the live demo, on the dark band", () => {
+    const { container } = render();
+    const bands = container.querySelectorAll(".cs-showcase");
+    expect(bands).toHaveLength(1);
+    expect(bands[0].querySelectorAll("[data-embed-gate]")).toHaveLength(1);
+    expect(within(bands[0]).getByRole("link", { name: /open live demo/i })).toBeInTheDocument();
+  });
 });

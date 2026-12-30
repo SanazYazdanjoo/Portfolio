@@ -324,11 +324,9 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
               style={{ "--measure": navCollapsed ? "88ch" : "68ch" }}
             >
               <FlownTagsProvider value={orbit.flown}>
-                <ProjectHeader meta={meta} tags={tags} />
+                <ProjectHeader meta={meta} tags={tags} hero={meta.heroCallouts ? <ProductHero meta={meta} /> : null} />
                 {!numbered && <AtAGlance meta={meta} />}
-                {meta.heroCallouts
-                  ? <ProductHero meta={meta} />
-                  : hasHeroImage && <ProjectHero meta={meta} scrollY={scrollY} inline />}
+                {!meta.heroCallouts && hasHeroImage && <ProjectHero meta={meta} scrollY={scrollY} inline />}
               </FlownTagsProvider>
 
               {/* Phone section index — in flow, scrolls away with the header

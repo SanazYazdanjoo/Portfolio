@@ -598,9 +598,9 @@ export const projectData = {
             },
             caption: { en: 'Engineering enforcement table, web version', de: 'Engineering-Tabelle, Web-Version' },
           }),
-          LIVE_DEMO,
         ],
       },
+      { type: 'showcase', figures: [LIVE_DEMO] },
       {
         type: 'facts',
         items: [

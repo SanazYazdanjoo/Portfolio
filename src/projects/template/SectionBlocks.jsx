@@ -4,7 +4,7 @@
 // this layout. Everything a first-pass reader does not need goes to the one
 // MethodologyAppendix at the end of the page.
 //
-// Block types: figures, quotes, stats, decision, palette, columns, facts,
+// Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, palette, columns, facts,
 // skills, chain, prose. An unknown type throws in tests (projects.test.js)
 // rather than rendering nothing.
 
@@ -83,7 +83,7 @@ function DecisionBlock({ block }) {
           )}
         </dl>
       </div>
-      <div className="cs-decision-media">
+      <div className={`cs-decision-media ${block.layout === "stacked" ? "cs-stage" : ""}`}>
         <SectionMedia items={block.figures} flat />
       </div>
     </article>
@@ -192,6 +192,7 @@ const RENDERERS = {
     </div>
   ),
   figures: ({ block }) => <SectionMedia items={block.figures} flat />,
+  showcase: ({ block }) => <div className="cs-showcase"><SectionMedia items={block.figures} flat /></div>,
   quotes: ({ meta }) => <VerbatimList verbatims={meta.verbatims} />,
   stats: ({ block }) => <MetricsStrip metrics={block.items} title={block.title} intro={block.intro} soft />,
   decision: DecisionBlock,
