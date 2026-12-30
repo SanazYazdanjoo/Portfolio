@@ -198,7 +198,6 @@ const en = {
   "footer.available": "Available",
   "footer.cookieSettings": "Cookie settings",
   "footer.legalAriaLabel": "Legal",
-  "footer.viewSource": "View source",
 
   // Scroll indicator
   "scroll.hero": "Hero",

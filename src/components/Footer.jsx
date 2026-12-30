@@ -1,7 +1,6 @@
-// The footer: one 32px band of mono label text. Copyright and timezone on
-// the left — copyright and the source link (the full
-// build note is the BuildNote strip on the homepage) — and the four legal
-// destinations on the right.
+// The footer: one 32px band of mono label text. Copyright on the left, the
+// four legal destinations on the right. The source link lives in the
+// homepage's BuildNote strip, not here.
 //
 // The cookie control sits here because this renders on every route:
 // Cookiebot's own floating widget is hidden site-wide (see #CookiebotWidget
@@ -10,9 +9,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "../context/LanguageContext";
-import { REPO_URL } from "../data/site";
-import { HandArrow } from "./HandArrow";
-import { NewTabHint } from "./NewTabHint";
 
 const LEGAL_LINK = "hover:text-primary-600 transition-colors duration-200";
 
@@ -27,18 +23,7 @@ export function Footer() {
         style={{ paddingBlock: "var(--space-32)" }}
       >
         <div className="md:col-span-12 flex flex-wrap items-baseline justify-between gap-s24">
-          <span>
-            &copy; {year} &middot;{" "}
-            <a
-              href={REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-s6 text-primary-600 rule-underline hover:opacity-80 transition-opacity duration-200 focus-ring"
-            >
-              {t("footer.viewSource")} <HandArrow direction="up-right" />
-              <NewTabHint />
-            </a>
-          </span>
+          <span>&copy; {year}</span>
 
           <nav
             className="flex flex-wrap gap-s24 uppercase"
