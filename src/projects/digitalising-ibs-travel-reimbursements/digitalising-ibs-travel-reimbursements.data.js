@@ -467,8 +467,8 @@ export const projectData = {
             scrollX: true,
             title: { en: 'Before and after: four real artefacts', de: 'Vorher und nachher: vier echte Artefakte' },
             description: {
-              en: 'Tracker, attendance list, reimbursement form and document submission, each beside the screen that replaces it. Open gaps are marked in the figure. The app screens in it are from August 2026, before the current design.',
-              de: 'Tracker, Anwesenheitsliste, Erstattungsformular und Einreichung, jeweils neben der Oberfläche, die sie ersetzt. Offene Lücken sind in der Abbildung markiert (Beschriftung auf Englisch). Die App-Ansichten darin stammen vom August 2026, vor dem heutigen Design.',
+              en: 'Tracker, attendance list, reimbursement form and document submission, each beside the screen that replaces it. Open gaps are marked in the figure. The app screens show the current web version with fictional data.',
+              de: 'Tracker, Anwesenheitsliste, Erstattungsformular und Einreichung, jeweils neben der Oberfläche, die sie ersetzt. Offene Lücken sind in der Abbildung markiert (Beschriftung auf Englisch). Die App-Ansichten zeigen die aktuelle Web-Version mit fiktiven Daten.',
             },
             alt: {
               en: 'Four-row before-and-after comparison pairing the old tracker, attendance list, reimbursement form and submission channel with the screens that replace them',
