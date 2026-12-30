@@ -148,7 +148,8 @@ export function SkillOrbitRail({ pills, enabled }) {
         {pills.length > 0 && (
           <motion.div
             key="orbit"
-            className="flex flex-col items-start gap-3"
+            /* 15px, not 17: keeps the longer names on one line in the rail. */
+            className="flex flex-col items-start gap-3 [--fs-pill:15px]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
