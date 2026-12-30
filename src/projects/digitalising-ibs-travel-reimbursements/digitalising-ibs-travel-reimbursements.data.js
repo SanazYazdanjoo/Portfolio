@@ -136,8 +136,8 @@ const AI_ASSISTANCE = {
   };
 const METHODS = [
     { en: 'Insider process observation (>1 year)', de: 'Insider-Prozessbeobachtung (>1 Jahr)' },
-    { en: 'Expert interviews (n=2) + administration working meeting', de: 'Experteninterviews (n=2) + Arbeitstreffen mit der Verwaltung' },
-    { en: 'Ongoing anonymous participant survey (n=6)', de: 'Laufende anonyme Teilnehmenden-Umfrage (n=6)' },
+    { en: 'Expert interviews and a working meeting with administration', de: 'Experteninterviews und ein Arbeitstreffen mit der Verwaltung' },
+    { en: 'Ongoing anonymous participant survey', de: 'Laufende anonyme Teilnehmenden-Umfrage' },
     { en: 'Document & artefact analysis', de: 'Dokumenten- & Artefaktanalyse' },
     { en: 'Thematic analysis / evidence grading', de: 'Thematische Analyse / Evidenzbewertung' },
     { en: 'Stakeholder & AS-IS process mapping', de: 'Stakeholder- & IST-Prozessmapping' },
@@ -193,8 +193,8 @@ export const projectData = {
     {
       value: { en: '43+ days', de: '43+ Tage' },
       label: {
-        en: 'one traced claim, still unpaid when observation ended',
-        de: 'ein nachverfolgter Antrag, bei Beobachtungsende noch nicht ausgezahlt',
+        en: 'one traced claim, not an average; still unpaid when observation ended',
+        de: 'ein nachverfolgter Antrag, kein Durchschnitt; bei Beobachtungsende noch nicht ausgezahlt',
       },
     },
     {
@@ -329,14 +329,35 @@ export const projectData = {
       {
         type: 'stats',
         intro: {
-          en: 'What this rests on. Survey findings are counts, because six answers are too few for percentages.',
-          de: 'Worauf das beruht. Umfragebefunde stehen als Anzahlen da, weil sechs Antworten für Prozentwerte zu wenig sind.',
+          en: 'What this rests on. Survey findings are counts, because there are too few answers for percentages.',
+          de: 'Worauf das beruht. Umfragebefunde stehen als Anzahlen da, weil es für Prozentwerte zu wenige Antworten gibt.',
         },
         items: [
           { value: 'n=6', label: { en: 'participant survey, still open', de: 'Teilnehmenden\u00ADumfrage, weiterhin offen' } },
           { value: 'n=2 + 1', label: { en: 'expert interviews + one working meeting with administration', de: 'Experten\u00ADinterviews + ein Arbeits\u00ADtreffen mit der Verwaltung' } },
           { value: '25', label: { en: 'documented problems, each with an evidence grade', de: 'dokumentierte Probleme, jedes mit Evidenz\u00ADgrad' } },
           { value: '4/6', label: { en: 'only waited for the money or did not check whether documents had arrived', de: 'warteten nur auf das Geld oder prüften nicht, ob Unter\u00ADlagen angekommen waren' } },
+        ],
+      },
+      { type: 'facts', items: [{ label: { en: 'Methods', de: 'Methoden' }, value: METHODS }] },
+      {
+        type: 'figures',
+        figures: [
+          still({
+            src: personaPreview,
+            href: `${DOCS}/Personas/Persona.html`,
+            scrollX: true,
+            title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
+            description: {
+              en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it.',
+              de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
+            },
+            alt: {
+              en: 'Set of seven composite role-profile cards with role labels and research quotes',
+              de: 'Set aus sieben zusammengesetzten Rollenprofilen mit Rollenbezeichnungen und Forschungszitaten',
+            },
+            linkLabel: { en: 'Open the role profiles', de: 'Rollenprofile öffnen' },
+          }),
         ],
       },
     ],
@@ -660,8 +681,7 @@ export const projectData = {
           {
             title: { en: 'Limits of the evidence', de: 'Grenzen der Evidenz' },
             items: [
-              { en: 'The survey is small and self-selected (n=6) and covers only the blended/online course. The same survey with the on-site course is planned.', de: 'Die Umfrage ist klein und selbstselektiv (n=6) und umfasst nur den Blended-/Online-Kurs. Dieselbe Umfrage im Präsenzkurs ist geplant.' },
-              { en: 'The 43+ days are the minimum for one traced claim, not an average.', de: 'Die 43+ Tage sind das Minimum für einen nachverfolgten Antrag, kein Durchschnitt.' },
+              { en: 'The survey is small and self-selected, and it covers only the blended/online course. The same survey with the on-site course is planned.', de: 'Die Umfrage ist klein und selbstselektiv und umfasst nur den Blended-/Online-Kurs. Dieselbe Umfrage im Präsenzkurs ist geplant.' },
               { en: 'The interviews cover project management and accounting. Lecturers’ steps are mapped from artefacts.', de: 'Die Interviews decken Projektleitung und Buchhaltung ab. Die Schritte der Dozierenden sind aus Artefakten kartiert.' },
             ],
           },
@@ -736,19 +756,18 @@ export const projectData = {
   appendix: {
     title: { en: 'Methodology & Evidence Appendix', de: 'Anhang: Methodik & Evidenz' },
     summary: {
-      en: 'Methods, the path from evidence to code, problem framing, stakeholders, role profiles, wireframe detail and the move to the desktop app.',
-      de: 'Methoden, der Weg von der Evidenz zum Code, Problemrahmung, Stakeholder, Rollenprofile, Wireframe-Details und der Wechsel zur Desktop-App.',
+      en: 'The path from evidence to code, problem framing, stakeholders, wireframe detail and the move to the desktop app.',
+      de: 'Der Weg von der Evidenz zum Code, Problemrahmung, Stakeholder, Wireframe-Details und der Wechsel zur Desktop-App.',
     },
     blocks: [
       {
         type: 'prose',
         title: { en: 'How the evidence was built', de: 'Wie die Evidenz entstand' },
         text: {
-          en: 'I checked my insider observations through two expert interviews, a working meeting with administration, an open participant survey and artefact analysis. Thematic clustering produced a register of 25 problems, each graded as confirmed, indicative, hypothesis or untested. Those problems became numbered requirements, state rules and wireframes.',
-          de: 'Ich habe meine Insider-Beobachtungen durch zwei Experteninterviews, ein Arbeitstreffen mit der Verwaltung, eine offene Teilnehmendenumfrage und Artefaktanalyse geprüft. Thematisches Clustering ergab ein Register mit 25 Problemen, jedes eingestuft als bestätigt, indikativ, Hypothese oder ungeprüft. Daraus wurden nummerierte Anforderungen, Zustandsregeln und Wireframes.',
+          en: 'I checked my insider observations through two expert interviews, a working meeting with administration, an open participant survey and artefact analysis. Thematic clustering produced the problem register, with each problem graded as confirmed, indicative, hypothesis or untested. Those problems became numbered requirements, state rules and wireframes.',
+          de: 'Ich habe meine Insider-Beobachtungen durch zwei Experteninterviews, ein Arbeitstreffen mit der Verwaltung, eine offene Teilnehmendenumfrage und Artefaktanalyse geprüft. Thematisches Clustering ergab das Problemregister, jedes Problem eingestuft als bestätigt, indikativ, Hypothese oder ungeprüft. Daraus wurden nummerierte Anforderungen, Zustandsregeln und Wireframes.',
         },
       },
-      { type: 'facts', items: [{ label: { en: 'Methods', de: 'Methoden' }, value: METHODS }] },
       { type: 'chain' },
       {
         type: 'figures',
@@ -778,21 +797,6 @@ export const projectData = {
               en: 'Stakeholder map showing nine actors by process proximity and by influence versus interest',
               de: 'Stakeholder-Map mit neun Akteuren nach Prozessnähe sowie Einfluss und Interesse',
             },
-          }),
-          still({
-            src: personaPreview,
-            href: `${DOCS}/Personas/Persona.html`,
-            scrollX: true,
-            title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
-            description: {
-              en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it.',
-              de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
-            },
-            alt: {
-              en: 'Set of seven composite role-profile cards with role labels and research quotes',
-              de: 'Set aus sieben zusammengesetzten Rollenprofilen mit Rollenbezeichnungen und Forschungszitaten',
-            },
-            linkLabel: { en: 'Open the role profiles', de: 'Rollenprofile öffnen' },
           }),
           still({
             src: wireframeHiFiAttendance,
@@ -869,7 +873,7 @@ export const projectData = {
 
   tagEvidence: [
     { tag: 'UX Research', evidence: 'challenge + appendix: insider observation, expert interviews, administration working meeting, participant survey, artefact analysis', status: 'evidenced' },
-    { tag: 'Stakeholder Interviews', evidence: 'challenge stats + appendix methods: two expert interviews plus one administration working meeting', status: 'evidenced' },
+    { tag: 'Stakeholder Interviews', evidence: 'challenge stats and methods: two expert interviews plus one administration working meeting', status: 'evidenced' },
     { tag: 'Survey Design', evidence: 'challenge stats and verbatims: ongoing anonymous participant survey, n=6', status: 'evidenced' },
     { tag: 'Thematic Analysis', evidence: 'challenge stats + appendix: thematic clustering into a 25-problem evidence register', status: 'evidenced' },
     { tag: 'Process Mapping (UML)', evidence: 'challenge figure: AS-IS swimlane map with 13 steps, nine actors and four return loops', status: 'evidenced' },

@@ -161,7 +161,7 @@ function FactsBlock({ block }) {
   );
 }
 
-// The full skill list: the header shows six, this keeps the rest on the page
+// The full skill list: the header shows the core ones, this keeps the rest on the page
 // with their links into the Projects skill filter.
 function SkillsBlock({ block, tags = [] }) {
   return (
