@@ -32,14 +32,14 @@ export default {
     "date": "12/2024 – Present",
     "impactMetrics": [
      "13-step paper process, 4 return loops, 9 actors",
-     "1,966 automated tests, CI-enforced requirement traceability",
+     "1,977 automated tests, CI-enforced requirement traceability",
      "25 problems documented, each evidence-graded"
     ],
     "tasks": [
      "Rebuilt a 13-step paper travel-reimbursement process as a web application, working alone from the process analysis through requirements, build and testing. Then turned it into a Windows desktop app, because hosting was above budget. Daily use starts in January 2027.",
      "Mapped the as-is process across 9 actor roles, 13 steps and 4 return loops with UML swimlanes, 5W1H and stakeholder mapping, drawing on a year of running the process myself, 2 expert interviews, a session with the admin team and an open participant survey (n=6, self-selected). That produced 25 documented problems, each graded by strength of evidence and traced into numbered FR/NFR requirements. I wrote the survey to falsify my own assumptions; it reversed one of my priorities and surfaced 6 problems I had missed.",
      "Built it in React, TypeScript, Node.js/Fastify and SQLite. Five roles have their own scoped navigation and route guards, four of them a separate home screen, and a role-keyed transition table in the repository layer decides which status changes each role may make. Every screen calculates the reimbursement amount through the same pure domain package. I wireframed the screens and pulled the design system out before the high-fidelity screens, so the 9 lane colours of the process diagram carry through as the role palette.",
-     "Wrote 1,966 automated tests for the desktop app and run them in CI. The build fails if code cites a requirement id with no row in the register, or if the CSS colour tokens and the Tailwind config drift apart. Security is session auth with argon2id, a timing-safe login, CSRF protection, rate limits and default-deny access control in the repository layer, and participant data stays in a local SQLite database.",
+     "Wrote 1,977 automated tests for the desktop app and run them in CI. The build fails if code cites a requirement id with no row in the register, or if the CSS colour tokens and the Tailwind config drift apart. Security is session auth with argon2id, a timing-safe login, CSRF protection, rate limits and default-deny access control in the repository layer, and participant data stays in a local SQLite database.",
      "Designed the summative task-based evaluation and built it into the app, with guided tasks per role, a pseudonymous event log and an end-of-session questionnaire. Running it on myself first caught three bugs in the instruments. The sessions are not yet run."
     ],
     "arcNote": "The full chain in one project: research inside the process, evidence-graded problems, numbered requirements, a working application, and an instrumented evaluation."
@@ -689,7 +689,7 @@ export default {
     },
     {
      "stage": "Quality",
-     "note": "1,966 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code."
+     "note": "1,977 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code."
     },
     {
      "stage": "Validation",
@@ -824,7 +824,7 @@ export default {
       {
        "type": "columns",
        "title": "What the automated tests enforce",
-       "text": "The web version has 1,810 automated tests, the desktop app built from it 1,966. The number matters less than what makes the build fail.",
+       "text": "The web version and the desktop app come from one code base with 1,977 automated tests. The number matters less than what makes the build fail.",
        "columns": [
         {
          "title": "Rules and requirements",

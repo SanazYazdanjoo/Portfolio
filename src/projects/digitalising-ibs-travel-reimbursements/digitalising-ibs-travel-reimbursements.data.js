@@ -18,7 +18,7 @@ import formulaTrace from './formula-trace.webp';
 import mobileUpload from './mobile-upload.webp';
 import mobileStatus from './mobile-status.webp';
 import demoPreview from './demo-preview.webp';
-import adminTable from './Fahrtkostenerstattung-—-Prototyp-08-14-2026.jpg';
+import adminTable from './web-overview.webp';
 import umlPreview from './UML-preview.png';
 import fiveW1HFrame from './5W1H.png';
 import stakeholderMap from './Stakeholders.png';
@@ -116,15 +116,15 @@ const LIVE_DEMO = {
   },
   title: { en: 'Try the web version', de: 'Die Web-Version ausprobieren' },
   description: {
-    en: 'The demo runs on fictional data and in German. No login is needed: pick a role on the start page, for example Admin. It shows the web version, not the desktop app used at the institute.',
-    de: 'Die Demo läuft mit fiktiven Daten. Ein Login ist nicht nötig: Wählen Sie auf der Startseite eine Rolle, zum Beispiel Admin. Sie zeigt die Web-Version, nicht die Desktop-App für das Institut.',
+    en: 'The demo runs on fictional data and in German. No login is needed: pick a role on the start page, for example Admin. The web version has the same design as the desktop app used at the institute, plus the participant’s view.',
+    de: 'Die Demo läuft mit fiktiven Daten. Ein Login ist nicht nötig: Wählen Sie auf der Startseite eine Rolle, zum Beispiel Admin. Die Web-Version sieht aus wie die Desktop-App für das Institut und zeigt zusätzlich die Ansicht der Teilnehmenden.',
   },
   alt: { en: 'Live demo of the IBS travel reimbursement web version', de: 'Live-Demo der Web-Version der IBS-Fahrtkostenerstattung' },
   preview: {
     src: demoPreview,
     alt: {
-      en: 'Start page of the web version in the admin role, with fictional demo data',
-      de: 'Startseite der Web-Version in der Admin-Rolle mit fiktiven Demodaten',
+      en: 'Dashboard of the web version in the admin role: overdue claims first, then open tasks, with fictional demo data',
+      de: 'Dashboard der Web-Version in der Admin-Rolle: zuerst überfällige Anträge, dann offene Aufgaben, mit fiktiven Demodaten',
     },
   },
 };
@@ -174,17 +174,17 @@ export const projectData = {
   // x / y: position of the pin on the screenshot, in percent.
   heroCallouts: [
     {
-      x: 46.5, y: 32,
+      x: 46, y: 30.3,
       title: { en: 'Missing documents stand out', de: 'Fehlende Belege fallen auf' },
       text: { en: 'Each person’s proofs are checked in their row.', de: 'Die Nachweise jeder Person stehen geprüft in ihrer Zeile.' },
     },
     {
-      x: 74.6, y: 32,
+      x: 73, y: 30.3,
       title: { en: 'Unknown is never zero', de: 'Unbekannt ist nie null' },
       text: { en: 'Without attendance the amount stays open and shows “?”.', de: 'Ohne Anwesenheit bleibt der Betrag offen und zeigt „?“.' },
     },
     {
-      x: 95.7, y: 29,
+      x: 94.7, y: 27,
       title: { en: 'Waiting time is visible', de: 'Die Liegezeit ist sichtbar' },
       text: { en: 'Status and days waiting sit side by side.', de: 'Status und Wartetage stehen nebeneinander.' },
     },
@@ -424,8 +424,8 @@ export const projectData = {
             src: adminTable,
             scrollX: true,
             alt: {
-              en: 'Admin table showing participants, transport method, missing documents, calculated amounts and claim states',
-              de: 'Admin-Tabelle mit Teilnehmenden, Verkehrsmittel, fehlenden Dokumenten, berechneten Beträgen und Antragsstatus',
+              en: 'Monthly overview of the web version with one row per participant: transport, documents, signature, attendance, amount, status and days waiting',
+              de: 'Monatsübersicht der Web-Version mit einer Zeile pro Person: Verkehrsmittel, Belege, Unterschrift, Anwesenheit, Betrag, Status und Liegezeit',
             },
             caption: {
               en: 'Solved: no more piecing the month together from separate files. Web version, fictional data',
@@ -438,8 +438,8 @@ export const projectData = {
             scrollX: true,
             title: { en: 'Before and after: four real artefacts', de: 'Vorher und nachher: vier echte Artefakte' },
             description: {
-              en: 'Tracker, attendance list, reimbursement form and document submission, each beside the screen that replaces it. Open gaps are marked in the figure.',
-              de: 'Tracker, Anwesenheitsliste, Erstattungsformular und Einreichung, jeweils neben der Oberfläche, die sie ersetzt. Offene Lücken sind in der Abbildung markiert (Beschriftung auf Englisch).',
+              en: 'Tracker, attendance list, reimbursement form and document submission, each beside the screen that replaces it. Open gaps are marked in the figure. The app screens in it are from August 2026, before the current design.',
+              de: 'Tracker, Anwesenheitsliste, Erstattungsformular und Einreichung, jeweils neben der Oberfläche, die sie ersetzt. Offene Lücken sind in der Abbildung markiert (Beschriftung auf Englisch). Die App-Ansichten darin stammen vom August 2026, vor dem heutigen Design.',
             },
             alt: {
               en: 'Four-row before-and-after comparison pairing the old tracker, attendance list, reimbursement form and submission channel with the screens that replace them',
@@ -545,8 +545,8 @@ export const projectData = {
         type: 'columns',
         title: { en: 'What the automated tests enforce', de: 'Was die automatisierten Tests absichern' },
         text: {
-          en: 'The web version has 1,810 automated tests, the desktop app built from it 1,966. The number matters less than what makes the build fail.',
-          de: 'Die Web-Version hat 1.810 automatisierte Tests, die daraus entstandene Desktop-App 1.966. Wichtiger als die Zahl ist, was den Build scheitern lässt.',
+          en: 'The web version and the desktop app come from one code base with 1,977 automated tests. The number matters less than what makes the build fail.',
+          de: 'Web-Version und Desktop-App entstehen aus einer Codebasis mit 1.977 automatisierten Tests. Wichtiger als die Zahl ist, was den Build scheitern lässt.',
         },
         columns: [
           {
@@ -708,8 +708,8 @@ export const projectData = {
     {
       stage: { en: 'Quality', de: 'Qualität' },
       note: {
-        en: '1,966 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code.',
-        de: '1.966 automatisierte Tests plus End-to-End-Test bei jedem Build, automatisierte Barrierefreiheitsprüfungen, verschlüsselte Backups, nur lokal gehaltene Teilnehmendendaten und Privacy-Scans auf echte Daten im Code.',
+        en: '1,977 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code.',
+        de: '1.977 automatisierte Tests plus End-to-End-Test bei jedem Build, automatisierte Barrierefreiheitsprüfungen, verschlüsselte Backups, nur lokal gehaltene Teilnehmendendaten und Privacy-Scans auf echte Daten im Code.',
       },
     },
     {
@@ -830,7 +830,7 @@ export const projectData = {
             scrollX: true,
             title: { en: 'One month, one screen', de: 'Ein Monat, ein Bildschirm' },
             description: { en: 'Six steps show what is done and what is missing.', de: 'Sechs Schritte zeigen, was erledigt ist und was fehlt.' },
-            alt: { en: 'Month details with a six-step bar, documents and the reimbursement formula, demo data', de: 'Monatsdetails mit Schrittleiste, Belegen und Erstattungsformel, Demodaten' },
+            alt: { en: 'One month of one person: a six-step bar with the missing bank statement highlighted, then attendance, documents, calculation, signature, accounting and payment, demo data', de: 'Ein Monat einer Person: Leiste mit sechs Schritten, der fehlende Kontoauszug ist hervorgehoben, darunter Anwesenheit, Unterlagen, Berechnung, Unterschrift, Buchhaltung und Auszahlung, Demodaten' },
             caption: DEMO_DATA,
             linkLabel: FULL_SIZE,
           }),
@@ -839,8 +839,8 @@ export const projectData = {
             href: desktopAttendance,
             scrollX: true,
             title: { en: 'A whole month without scrolling', de: 'Ein ganzer Monat ohne Scrollen' },
-            description: { en: 'Open days show a yellow question mark, never a zero. Names can be hidden.', de: 'Offene Tage zeigen ein gelbes Fragezeichen, nie eine Null. Namen lassen sich ausblenden.' },
-            alt: { en: 'Attendance for a whole month with participant IDs, calendar weeks and open days marked, demo data', de: 'Anwesenheit eines Monats mit TN-IDs, Kalenderwochen und markierten offenen Tagen, Demodaten' },
+            description: { en: 'Open days show a question mark, never a zero. Names can be hidden.', de: 'Offene Tage zeigen ein Fragezeichen, nie eine Null. Namen lassen sich ausblenden.' },
+            alt: { en: 'Attendance for a whole month with participant IDs, calendar weeks, open days as question marks and absences in colour, demo data', de: 'Anwesenheit eines Monats mit TN-IDs, Kalenderwochen, offenen Tagen als Fragezeichen und farbigen Fehltagen, Demodaten' },
             caption: DEMO_DATA,
             linkLabel: FULL_SIZE,
           }),
@@ -850,7 +850,7 @@ export const projectData = {
             scrollX: true,
             title: { en: 'The same parts in light and dark', de: 'Dieselben Bausteine in hell und dunkel' },
             description: { en: 'Screens are built from colour tokens, and automated checks run in both themes.', de: 'Die Oberflächen nutzen Farb-Tokens, automatische Prüfungen laufen in beiden Themes.' },
-            alt: { en: 'Buttons, badges and statuses of the app shown in light and dark theme', de: 'Knöpfe, Badges und Status der App im hellen und dunklen Theme' },
+            alt: { en: 'Buttons and count tags of the app in five states (normal, hover, focus, disabled, busy), in light and dark theme', de: 'Knöpfe und Zähl-Tags der App in fünf Zuständen (normal, Hover, Fokus, gesperrt, arbeitet), im hellen und dunklen Theme' },
             caption: DEMO_DATA,
             linkLabel: FULL_SIZE,
           }),
@@ -876,7 +876,7 @@ export const projectData = {
     { tag: 'React', evidence: 'prototype tech stack + solution: working role-based application', status: 'evidenced' },
     { tag: 'TypeScript', evidence: 'prototype tech stack: shared calculation rules and state logic', status: 'evidenced' },
     { tag: 'Node.js / Fastify', evidence: 'prototype tech stack and architecture figure: implemented server target', status: 'evidenced' },
-    { tag: 'Automated Testing (Vitest)', evidence: 'prototype: 1,810 tests in the web version, 1,966 in the desktop app, and what they enforce', status: 'evidenced' },
+    { tag: 'Automated Testing (Vitest)', evidence: 'prototype: 1,977 tests in the code base behind the web version and the desktop app, and what they enforce', status: 'evidenced' },
     { tag: 'Privacy by Design', evidence: 'prototype: fictional public demo data, access controls, bundle scans, institute-controlled storage; results: pseudonymous local evaluation log', status: 'evidenced' },
   ],
 };
