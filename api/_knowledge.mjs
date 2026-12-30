@@ -5,7 +5,7 @@ export default {
   "name": "Sanaz Yazdanjoo",
   "role": "UX Engineer",
   "tagline": "I speak both ‘user’ & ‘developer’.",
-  "positioning": "I untangle complex workflows—from B2B SaaS to internal tools—by pairing mixed-methods UX research with production React & TypeScript interfaces.",
+  "positioning": "I untangle complex workflows—from B2B SaaS to internal tools—by pairing mixed-methods UX research with working React & TypeScript interfaces.",
   "profileSummary": "UX Engineer bridging research, design & usability, and implementation & validation. With an M.Sc. in Human-Computer Interaction and a Software Engineering background, I move from evidence about user needs to product decisions, working interfaces, and validated outcomes.",
   "impactStats": [
    {
@@ -22,7 +22,7 @@ export default {
    }
   ],
   "bioParagraphs": [
-   "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Computer Engineering (Software). My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation."
+   "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Software Engineering. My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation."
   ],
   "experience": [
    {
@@ -153,7 +153,7 @@ export default {
    },
    {
     "school": "Khayyam Higher Education Centre",
-    "degree": "B.E. Computer Engineering (Software)",
+    "degree": "B.E. Software Engineering",
     "year": "10/2010 – 09/2015",
     "location": "Mashhad, Iran"
    }
@@ -734,7 +734,7 @@ export default {
      "attribution": "Survey respondent on knowing whether submitted documents arrived · translated from German"
     }
    ],
-   "cardOutcome": "Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reshaped product priorities before building the React interface.",
+   "cardOutcome": "Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reversed one product priority before building the React interface.",
    "heroStats": [
     {
      "value": "43+ days",
@@ -1085,7 +1085,7 @@ export default {
      "insight": "Success indicators were defined up front and written to fit deskbird's own feature-launch process, which included a metric-definition step: number of interests created, profiles with interests, interest-based events, and attendees — making the feature's impact measurable post-launch."
     }
    ],
-   "cardOutcome": "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into three design directions, with deskbird's stakeholders selecting my concept for high-fidelity prototyping.",
+   "cardOutcome": "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into five design directions and three concepts, with deskbird's stakeholders selecting mine for high-fidelity prototyping.",
    "heroStats": [
     {
      "value": "57",

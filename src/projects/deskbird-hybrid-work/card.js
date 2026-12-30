@@ -39,8 +39,8 @@ export default {
   // the evidence base and the format. The case-study header keeps the vote as
   // a stat of its own (`heroStats` in the data file).
   cardOutcome: {
-    en: "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into three design directions, with deskbird's stakeholders selecting my concept for high-fidelity prototyping.",
-    de: "Warum geht hybriden Teams der informelle Austausch verloren? Aus einer Umfrage mit 57 Personen und 6 Contextual Inquiries entstanden drei Designrichtungen; deskbirds Stakeholder wählten mein Konzept für den High-Fidelity-Prototyp.",
+    en: "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into five design directions and three concepts, with deskbird's stakeholders selecting mine for high-fidelity prototyping.",
+    de: "Warum geht hybriden Teams der informelle Austausch verloren? Aus einer Umfrage mit 57 Personen und 6 Contextual Inquiries entstanden fünf Designrichtungen und daraus drei Konzepte; deskbirds Stakeholder wählten meines für den High-Fidelity-Prototyp.",
   },
   cardStats: [
     { value: "57", label: { en: "survey respondents", de: "Umfrageteilnehmende" } },

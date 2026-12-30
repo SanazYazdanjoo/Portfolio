@@ -33,7 +33,7 @@ const en = {
   "home.career.industry": "Industry",
   "home.build.label": "How this site was built",
   "home.build.lead": "Built from scratch.",
-  "home.build.body": "Designed and engineered by hand with React, Vite, and Tailwind CSS—no templates or site builders.",
+  "home.build.body": "Designed and engineered with React, Vite, and Tailwind CSS—no templates or site builders.",
   "home.build.link": "Inspect the source on GitHub",
   "projects.title": "Projects",
   "projects.viewProject": "View Case Study",
@@ -188,7 +188,7 @@ const en = {
   "hero.meta.location": "Location",
 
   // These values mirror the length and meaning of the German translation
-  "hero.meta.backgroundValue": "M.Sc. HCI · B.E. Computer Engineering (Software) · Usability",
+  "hero.meta.backgroundValue": "M.Sc. HCI · B.E. Software Engineering · Usability",
   "hero.meta.focusValue": "Frontend Development · UI Architecture · Mixed-methods",
   "hero.meta.statusValue": "Open to interdisciplinary UX & Tech roles",
   "hero.meta.locationValue": "Weimar, DE · Open to relocation",

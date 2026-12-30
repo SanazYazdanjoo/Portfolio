@@ -45,8 +45,8 @@ export default {
     { value: 'React/TS', label: { en: 'app + Vitest suite', de: 'App + Vitest-Suite' } },
   ],
   cardOutcome: {
-    en: 'Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reshaped product priorities before building the React interface.',
-    de: 'Eine nachvollziehbare Web-App ersetzt die Fahrtkostenerstattung auf Papier: Research kartierte 13 Prozessschritte, deckte 6 übersehene Probleme auf und veränderte die Produktprioritäten, bevor die React-Oberfläche entstand.',
+    en: 'Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reversed one product priority before building the React interface.',
+    de: 'Eine nachvollziehbare Web-App soll die Fahrtkostenerstattung auf Papier ablösen: Research kartierte 13 Prozessschritte, deckte 6 übersehene Probleme auf und kehrte eine Produktpriorität um, bevor die React-Oberfläche entstand.',
   },
   cardImage: cardClaimTable,
   // Alt text for the real artefact the homepage card reveals on hover/focus.

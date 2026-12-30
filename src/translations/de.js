@@ -29,8 +29,8 @@ const de = {
   "home.career.academic": "Studium",
   "home.career.industry": "Berufspraxis",
   "home.build.label": "Wie diese Website entstanden ist",
-  "home.build.lead": "Von Grund auf selbst gebaut.",
-  "home.build.body": "Von Hand gestaltet und entwickelt mit React, Vite und Tailwind CSS – ohne Templates oder Website-Baukasten.",
+  "home.build.lead": "Von Grund auf entwickelt.",
+  "home.build.body": "Gestaltet und umgesetzt mit React, Vite und Tailwind CSS – ohne Templates oder Website-Baukasten.",
   "home.build.link": "Quellcode auf GitHub ansehen",
   "projects.title": "Projekte",
   "projects.viewProject": "Fallstudie ansehen",
@@ -185,7 +185,7 @@ const de = {
   "hero.meta.location": "Standort",
 
   // These values mirror the English counterpart exactly
-  "hero.meta.backgroundValue": "M.Sc. HCI · B.E. Computer Engineering (Software) · Usability",
+  "hero.meta.backgroundValue": "M.Sc. HCI · B.E. Software Engineering · Usability",
   "hero.meta.focusValue": "Frontend-Entwicklung · UI-Architektur · Mixed-Methods",
   "hero.meta.statusValue": "Offen für interdisziplinäre UX- & Tech-Rollen",
   "hero.meta.locationValue": "Weimar, DE · Umzugsbereit",

@@ -47,8 +47,8 @@
       "de": "Ich spreche sowohl ‚User‘ als auch ‚Entwickler‘."
     },
     "positioning": {
-      "en": "I untangle complex workflows—from B2B SaaS to internal tools—by pairing mixed-methods UX research with production React & TypeScript interfaces.",
-      "de": "Ich entwirre komplexe Workflows – von B2B-SaaS bis zu internen Tools – und verbinde dafür Mixed-Methods-UX-Research mit produktionsreifen Interfaces in React und TypeScript."
+      "en": "I untangle complex workflows—from B2B SaaS to internal tools—by pairing mixed-methods UX research with working React & TypeScript interfaces.",
+      "de": "Ich entwirre komplexe Workflows – von B2B-SaaS bis zu internen Tools – und verbinde dafür Mixed-Methods-UX-Research mit funktionierenden Interfaces in React und TypeScript."
     },
     "impactStats": [
       {
@@ -114,8 +114,8 @@
         "de": "Weimar, DE · Umzugsbereit"
       },
       "background": {
-        "en": "M.Sc. HCI · B.E. Computer Engineering (Software) · Usability",
-        "de": "M.Sc. HCI · B.E. Computer Engineering (Software) · Usability"
+        "en": "M.Sc. HCI · B.E. Software Engineering · Usability",
+        "de": "M.Sc. HCI · B.E. Software Engineering · Usability"
       },
       "focus": {
         "en": "Research · Usability Engineering · React & TypeScript",
@@ -635,8 +635,8 @@
       {
         "school": "Khayyam Higher Education Centre",
         "degree": {
-          "en": "B.E. Computer Engineering (Software)",
-          "de": "B.E. Computer Engineering (Software)"
+          "en": "B.E. Software Engineering",
+          "de": "B.E. Software Engineering"
         },
         "year": "10/2010 – 09/2015",
         "location": "Mashhad, Iran"
@@ -644,8 +644,8 @@
     ],
     "bioParagraphs": [
       {
-        "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Computer Engineering (Software). My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation.",
-        "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction und einem B.E. in Computer Engineering (Software). Mein Weg über Frontend-Entwicklung, QA und HCI-Forschung hat mir gezeigt, digitale Produkte aus beiden Perspektiven zu betrachten: was Menschen brauchen und was Teams realistisch umsetzen können. Heute verbinde ich diese Perspektiven in Research, Design & Usability sowie Umsetzung & Validierung."
+        "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Software Engineering. My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation.",
+        "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction und einem B.E. in Software Engineering. Mein Weg über Frontend-Entwicklung, QA und HCI-Forschung hat mir gezeigt, digitale Produkte aus beiden Perspektiven zu betrachten: was Menschen brauchen und was Teams realistisch umsetzen können. Heute verbinde ich diese Perspektiven in Research, Design & Usability sowie Umsetzung & Validierung."
       }
     ],
     "expertiseGroups": [
@@ -1353,8 +1353,8 @@
       }
     ],
     "bio": {
-      "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Computer Engineering (Software). My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation.",
-      "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction und einem B.E. in Computer Engineering (Software). Mein Weg über Frontend-Entwicklung, QA und HCI-Forschung hat mir gezeigt, digitale Produkte aus beiden Perspektiven zu betrachten: was Menschen brauchen und was Teams realistisch umsetzen können. Heute verbinde ich diese Perspektiven in Research, Design & Usability sowie Umsetzung & Validierung."
+      "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction and a B.E. in Software Engineering. My path through frontend development, QA and HCI research taught me to look at digital products from both sides: what people need and what teams can realistically build. Today I bring those perspectives together in research, design & usability, and implementation & validation.",
+      "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction und einem B.E. in Software Engineering. Mein Weg über Frontend-Entwicklung, QA und HCI-Forschung hat mir gezeigt, digitale Produkte aus beiden Perspektiven zu betrachten: was Menschen brauchen und was Teams realistisch umsetzen können. Heute verbinde ich diese Perspektiven in Research, Design & Usability sowie Umsetzung & Validierung."
     },
     "aboutImage": "/assets/me-portrait-v2.jpg",
     "heroImage": "/assets/me-hero-v2.webp",
@@ -1398,8 +1398,8 @@
         },
         "track": "academic",
         "summary": {
-          "en": "Built the technical foundation through a B.E. in Computer Engineering (Software): systems, software structure and turning requirements into working code.",
-          "de": "Technisches Fundament im B.E. Computer Engineering (Software) aufgebaut: Systeme, Softwarestruktur und die Übersetzung von Anforderungen in funktionierenden Code."
+          "en": "Built the technical foundation through a B.E. in Software Engineering: systems, software structure and turning requirements into working code.",
+          "de": "Technisches Fundament im B.E. Software Engineering aufgebaut: Systeme, Softwarestruktur und die Übersetzung von Anforderungen in funktionierenden Code."
         },
         "skillGroups": [
           {
@@ -1529,8 +1529,8 @@
         },
         "track": "industry",
         "proof": {
-          "en": "Digitalising internal workflows & shipping React tools",
-          "de": "Interne Workflows digitalisieren und React-Tools ausliefern"
+          "en": "Digitalising internal workflows & building React tools",
+          "de": "Interne Workflows digitalisieren und React-Tools entwickeln"
         },
         "summary": {
           "en": "Research, design, engineering and validation converge: investigate, specify, build, evaluate and iterate within the same product loop.",
@@ -1555,8 +1555,8 @@
     ],
     "cvProfile": [
       {
-        "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction (Bauhaus-Universität Weimar), a B.E. in Computer Engineering (Software), and experience across User Research, UI Development, and Software Usability since 2015.",
-        "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction (Bauhaus-Universität Weimar) und einem B.E. in Computer Engineering (Software) und arbeite seit 2015 in Nutzerforschung, UI-Entwicklung und Software-Usability."
+        "en": "I'm a UX Engineer with an M.Sc. in Human-Computer Interaction (Bauhaus-Universität Weimar), a B.E. in Software Engineering, and experience across User Research, UI Development, and Software Usability since 2015.",
+        "de": "Ich bin UX Engineer mit einem M.Sc. in Human-Computer Interaction (Bauhaus-Universität Weimar) und einem B.E. in Software Engineering und arbeite seit 2015 in Nutzerforschung, UI-Entwicklung und Software-Usability."
       },
       {
         "en": "I like working on both ends of a product. Running mixed-methods user studies to understand what people actually need, and what's worth building, and then taking those findings all the way into responsive, accessible interfaces in React & TypeScript, backed by lightweight backends.",

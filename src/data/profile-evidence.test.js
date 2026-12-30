@@ -133,10 +133,13 @@ function keyMatchesCorpus(key, strings) {
 // that acronym, case-sensitively: "RESTful" resolves through the task text
 // "validated REST endpoints".
 function wordMatches(word, text) {
-  const stem = word.replace(/s$/i, "");
+  // "priorities" and "priority" are one word; every other plural is an "s".
+  const forms = /ies$/i.test(word)
+    ? `${escapeRegex(word.slice(0, -3))}(?:y|ies)`
+    : `${escapeRegex(word.replace(/s$/i, ""))}s?`;
   if (
     new RegExp(
-      `(?<![\\p{L}\\p{N}])${escapeRegex(stem)}s?(?![\\p{L}\\p{N}])`,
+      `(?<![\\p{L}\\p{N}])${forms}(?![\\p{L}\\p{N}])`,
       "iu"
     ).test(text)
   ) return true;
