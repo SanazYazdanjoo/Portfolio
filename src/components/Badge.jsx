@@ -23,8 +23,8 @@ export function Badge({ tone = "accent", children, className = "" }) {
   };
   return (
     <span
-      className={`inline-flex items-center rounded-full border-[1.5px] rule-pill bg-transparent px-3 py-1
-                  text-xs font-semibold tracking-wide transition-colors duration-200 ease-smooth
+      className={`inline-flex items-center rounded-full border-[1.5px] rule-pill [--rule-cap:17px] bg-transparent px-3 py-1
+                  pill-label transition-colors duration-200 ease-smooth
                   ${tones[tone] || tones.accent} ${className}`}
     >
       {children}

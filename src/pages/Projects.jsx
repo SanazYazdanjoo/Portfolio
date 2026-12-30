@@ -132,7 +132,7 @@ export default function Projects() {
 
             {activeSkill && (
               <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-3" aria-live="polite">
-                <span className="inline-flex items-center rounded-full border-[1.5px] rule-pill [--rule-line-color:var(--primary-600)] px-3 py-1 text-xs font-semibold tracking-wide text-primary-600">
+                <span className="inline-flex items-center rounded-full border-[1.5px] rule-pill [--rule-cap:17px] [--rule-line-color:var(--primary-600)] px-3 py-1 pill-label text-primary-600">
                   {activeSkill}
                 </span>
                 <span className="text-sm text-text-meta">

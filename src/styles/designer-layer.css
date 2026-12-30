@@ -12,7 +12,7 @@
 @font-face {
   font-family: 'Caveat Swap';
   font-style: normal;
-  font-weight: 500 700;
+  font-weight: 400 700;
   font-display: swap;
   src: url('/fonts/caveat-latin.woff2') format('woff2');
 }
@@ -89,22 +89,24 @@ html .taste-note {
 
 /* ── 2. Section headings: an editor's numeral ───────────────────────── */
 /* The section number, already in the eyebrow, also sits behind the
-   heading at poster size as an outline — the page gets rhythm and a
-   sense of chapters without more words. */
+   heading at poster size, in the hand face as a faint solid ink, like a
+   number in a notebook margin. Solid because an outline pinches where
+   handwritten strokes cross. Decorative: the markup keeps it aria-hidden.
+   The tint follows --primary-600, so dark mode and the dark bands, which
+   repoint that token, get their own lighter ink without a second rule. */
 html .taste-heading { position: relative; }
 html .taste-numeral {
   display: block;
   position: absolute;
   right: 0;
-  top: -0.38em;
+  top: -0.3em;
   z-index: -1;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: clamp(7rem, 13vw, 11rem);
+  font-family: var(--font-family-hand);
+  font-weight: 400;
+  font-size: clamp(9rem, 17vw, 14rem);
   line-height: 1;
-  letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(var(--primary-rgb) / 0.22);
+  letter-spacing: -0.02em;
+  color: rgb(var(--primary-600-rgb) / 0.16);
   pointer-events: none;
   user-select: none;
 }
@@ -164,7 +166,6 @@ html:not([data-theme="dark"]) #contact {
   color: var(--text);
 }
 html #contact a[href^="mailto:"] { font-size: clamp(1.6rem, 3.5vw, 3rem); letter-spacing: -0.03em; }
-html:not([data-theme="dark"]) #contact .taste-numeral { -webkit-text-stroke-color: rgb(var(--color-coral-300-rgb) / 0.35); }
 /* The Work heading sits in a 7-column cell; let it span the row so its
    numeral lands on the right edge like the other two. */
 @media (min-width: 768px) {
