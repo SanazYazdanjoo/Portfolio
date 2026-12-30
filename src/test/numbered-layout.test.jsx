@@ -56,7 +56,14 @@ describe("numbered case-study layout", () => {
       expect(img.getAttribute("src")).not.toMatch(/^https?:/);
       expect(img.alt.length).toBeGreaterThan(10);
     }
-    expect(screen.getByRole("link", { name: /open live demo/i })).toHaveAttribute("href", "https://ibs-fktn.vercel.app/");
+    // Two ways to the demo: the button in the hero and the link on the embed.
+    const demoLinks = screen.getAllByRole("link", { name: /open live demo/i });
+    expect(demoLinks).toHaveLength(2);
+    expect(demoLinks[0].closest("header")).not.toBeNull();
+    for (const link of demoLinks) {
+      expect(link).toHaveAttribute("href", "https://ibs-fktn.vercel.app/");
+      expect(link).toHaveAttribute("target", "_blank");
+    }
   });
 
   it("keeps the AI disclosure and the image credit in section 04, not in the header", () => {

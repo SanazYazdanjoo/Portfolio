@@ -7,6 +7,9 @@ import { Link } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { Badge } from "../../components/Badge";
+import { InkCtaButton } from "../../components/Button";
+import { HandArrow } from "../../components/HandArrow";
+import { NewTabHint } from "../../components/NewTabHint";
 import { useTranslation } from "../../context/LanguageContext";
 import { getSkillFilterHref } from "../../utils/skillEvidence";
 import { FitTitle } from "./FitTitle";
@@ -103,6 +106,15 @@ export function ProjectHeader({ meta, tags }) {
         <p className="cs-tagline max-w-[720px] text-lg md:text-xl text-dim font-medium leading-relaxed mb-8">
           {meta.tagline}
         </p>
+      )}
+
+      {/* The one thing to open from the hero, e.g. a live demo. */}
+      {meta.heroCta && (
+        <InkCtaButton href={meta.heroCta.href} target="_blank" rel="noopener noreferrer" className="no-print mb-8">
+          {meta.heroCta.label}
+          <HandArrow direction="up-right" className="h-3.5 w-3.5" />
+          <NewTabHint />
+        </InkCtaButton>
       )}
 
       {/* Recruiter-first proof points. Reuse the same compact, evidence-backed

@@ -12,7 +12,7 @@ const figure = (name) => ({
 
 export const classicData = {
   ...ibsData,
-  sectionBlocks: undefined, appendix: undefined, heroCallouts: undefined, heroStats: undefined, heroTags: undefined,
+  sectionBlocks: undefined, appendix: undefined, heroCallouts: undefined, heroStats: undefined, heroTags: undefined, heroCta: undefined,
   glance: { problem: both("The problem."), did: both("The work."), stands: both("The status.") },
   about: both("About this project."),
   process: [{ phase: "discover", type: both("Research"), title: both("A step"), annotation: both("What happened.") }],
