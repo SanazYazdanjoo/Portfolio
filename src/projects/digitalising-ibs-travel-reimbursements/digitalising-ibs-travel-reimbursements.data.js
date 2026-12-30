@@ -175,17 +175,17 @@ export const projectData = {
   // x / y: position of the pin on the screenshot, in percent.
   heroCallouts: [
     {
-      x: 45.3, y: 32.6,
+      x: 45.1, y: 31,
       title: { en: 'Missing documents stand out', de: 'Fehlende Belege fallen auf' },
       text: { en: 'Each person’s proofs are checked in their row.', de: 'Die Nachweise jeder Person stehen geprüft in ihrer Zeile.' },
     },
     {
-      x: 73.6, y: 32.6,
+      x: 73, y: 31,
       title: { en: 'Unknown is never zero', de: 'Unbekannt ist nie null' },
       text: { en: 'Without attendance the amount stays open and shows “?”.', de: 'Ohne Anwesenheit bleibt der Betrag offen und zeigt „?“.' },
     },
     {
-      x: 94.8, y: 29.5,
+      x: 94.1, y: 27.8,
       title: { en: 'Waiting time is visible', de: 'Die Liegezeit ist sichtbar' },
       text: { en: 'Status and days waiting sit side by side.', de: 'Status und Wartetage stehen nebeneinander.' },
     },
