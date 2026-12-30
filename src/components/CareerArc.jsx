@@ -102,8 +102,8 @@ function CareerArcFull({ steps }) {
                 {group.items.map((item) => (
                   <li key={item}>
                     <span
-                      className={`inline-block pill-label px-s12 py-s3 rounded-full border
-                        rule-pill [--rule-cap:16px]
+                      className={`inline-block pill-label px-s8 py-s3 rounded-full border
+                        rule-pill [--rule-cap:15px] [--fs-pill:15px]
                         transition-colors duration-200 ease-smooth
                         ${step.highlight
                           ? "[--rule-line-color:rgb(255_255_255/0.4)] text-white hover:[--rule-fill-color:rgb(255_255_255)] hover:[--rule-line-color:rgb(255_255_255)] hover:text-primary"
