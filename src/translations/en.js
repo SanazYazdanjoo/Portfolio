@@ -410,7 +410,7 @@ const en = {
   "project.media.pending": "Figure in preparation",
   "project.media.enlarge": "Enlarge figure",
   "project.media.enlargedDefault": "Enlarged figure",
-  "project.media.clickToEnlarge": "click to enlarge",
+  "project.media.clickToEnlarge": "Click to enlarge",
   "project.media.whatItShows": "What it shows",
   "project.media.openFullPage": "Open full page",
   "project.media.opensNewTab": "opens the full document in a new tab",

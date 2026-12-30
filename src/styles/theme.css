@@ -66,6 +66,8 @@
 
     /* Paper — warm off-white for the About/Bridge alternate surface band */
     --color-paper-50: #faf8f4;
+    --color-paper-300: #cfc9bb; /* soft frame line around figures and stat boxes */
+    --color-ink-800: #3b3733;   /* long-form body copy: 11:1 on white */
     --color-dark-surface-warm: #1c1917;
 
     /* Rose — the feminine whisper (#BF5858, Blushed Brick) */
@@ -100,6 +102,7 @@
     --color-dark-muted-surface: #262220;
     --color-dark-muted-surface-rgb: 38 34 32;
     --color-dark-line: #34302c;
+    --color-dark-frame: #4a443e;
     --color-dark-text: #f2efea;
     --color-dark-text-rgb: 242 239 234;
     --color-dark-text-muted: #c4beb6;
@@ -350,6 +353,7 @@
     --muted-surface: var(--color-paper-100);
     --border: var(--color-ink-700);    /* the one line ink — every border, seam and divider draws at ≥3:1, so no monitor can clip it away */
     --line: var(--color-paper-200);
+    --frame-line: var(--color-paper-300);
 
     /* Text — three tiers, and only three. Anything quieter than --text is one
        of these, never a `text-text/NN` alpha: an ad-hoc alpha says nothing
@@ -410,6 +414,7 @@
       --muted-rgb: var(--color-dark-muted-surface-rgb);
       --muted-surface: var(--color-dark-muted-surface);
       --line: var(--color-dark-line);
+      --frame-line: var(--color-dark-frame);
       --border: var(--color-dark-text-muted);
 
       --text: var(--color-dark-text);

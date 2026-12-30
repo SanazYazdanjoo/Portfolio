@@ -28,11 +28,12 @@ import architectureDiagram from './App-Architecture-Simplified.png';
 import beforeAfterArtefacts from './before-after.webp';
 import architectureGuarantees from './architecture-guarantees.png';
 import processStrip from './process-sketch-wireframe-shipped.svg';
-import wireframeAttendance from './wireframe-attendance-month.png';
+// Same wireframe as wireframe-attendance-month.png, greys darkened so it reads
+// as a preview.
+import wireframeAttendance from './wireframe-attendance-preview.webp';
 import wireframeHiFiAttendance from './wireframe-hifi-attendance-month.png';
 
 const DOCS = '/projects/digitalising-ibs-travel-reimbursements';
-const FULL_SIZE = { en: 'Open full size', de: 'In voller Größe öffnen' };
 const DEMO_DATA = { en: 'Desktop app, German interface, invented demo data', de: 'Desktop-App mit erfundenen Demodaten' };
 
 // Every still figure on the page is shown whole (no crop fade) at full width.
@@ -463,7 +464,6 @@ export const projectData = {
           }),
           still({
             src: beforeAfterArtefacts,
-            href: beforeAfterArtefacts,
             scrollX: true,
             title: { en: 'Before and after: four real artefacts', de: 'Vorher und nachher: vier echte Artefakte' },
             description: {
@@ -478,7 +478,6 @@ export const projectData = {
               en: 'Solved: hand-copied lists and forms. Still open: final payment status, notice after submission',
               de: 'Gelöst: von Hand übertragene Listen und Formulare. Noch offen: finaler Auszahlungsstatus, Nachricht nach dem Einreichen',
             },
-            linkLabel: FULL_SIZE,
           }),
         ],
       },
@@ -826,7 +825,6 @@ export const projectData = {
         figures: [
           still({
             src: desktopArchitecture,
-            href: desktopArchitecture,
             scrollX: true,
             title: { en: 'What the move changed, and what it kept', de: 'Was der Wechsel änderte und was blieb' },
             description: {
@@ -834,37 +832,30 @@ export const projectData = {
               de: 'Regeln, Server, Datenbank und Oberflächen kamen aus der Web-App mit. Neu sind die Windows-Hülle, automatische Updates und verschlüsselte Backups.',
             },
             alt: { en: 'Four layers: Windows app, local server, shared rules, local data', de: 'Vier Schichten: Windows-App, lokaler Server, gemeinsame Regeln, lokale Daten' },
-            linkLabel: FULL_SIZE,
           }),
           still({
             src: desktopMonthDetail,
-            href: desktopMonthDetail,
             scrollX: true,
             title: { en: 'One month, one screen', de: 'Ein Monat, ein Bildschirm' },
             description: { en: 'Six steps show what is done and what is missing.', de: 'Sechs Schritte zeigen, was erledigt ist und was fehlt.' },
             alt: { en: 'One month of one person: a six-step bar with the missing bank statement highlighted, then attendance, documents, calculation, signature, accounting and payment, demo data', de: 'Ein Monat einer Person: Leiste mit sechs Schritten, der fehlende Kontoauszug ist hervorgehoben, darunter Anwesenheit, Unterlagen, Berechnung, Unterschrift, Buchhaltung und Auszahlung, Demodaten' },
             caption: DEMO_DATA,
-            linkLabel: FULL_SIZE,
           }),
           still({
             src: desktopAttendance,
-            href: desktopAttendance,
             scrollX: true,
             title: { en: 'A whole month without scrolling', de: 'Ein ganzer Monat ohne Scrollen' },
             description: { en: 'Open days show a yellow question mark, never a zero. Names can be hidden.', de: 'Offene Tage zeigen ein gelbes Fragezeichen, nie eine Null. Namen lassen sich ausblenden.' },
             alt: { en: 'Attendance for a whole month with participant IDs, calendar weeks, open days as yellow question marks and absences in colour, demo data', de: 'Anwesenheit eines Monats mit TN-IDs, Kalenderwochen, offenen Tagen als gelben Fragezeichen und farbigen Fehltagen, Demodaten' },
             caption: DEMO_DATA,
-            linkLabel: FULL_SIZE,
           }),
           still({
             src: desktopDesignSystem,
-            href: desktopDesignSystem,
             scrollX: true,
             title: { en: 'The same parts in light and dark', de: 'Dieselben Bausteine in hell und dunkel' },
             description: { en: 'Screens are built from colour tokens, and automated checks run in both themes.', de: 'Die Oberflächen nutzen Farb-Tokens, automatische Prüfungen laufen in beiden Themes.' },
             alt: { en: 'Buttons and count tags of the app in five states (normal, hover, focus, disabled, busy), in light and dark theme', de: 'Knöpfe und Zähl-Tags der App in fünf Zuständen (normal, Hover, Fokus, gesperrt, arbeitet), im hellen und dunklen Theme' },
             caption: DEMO_DATA,
-            linkLabel: FULL_SIZE,
           }),
         ],
       },

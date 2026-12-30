@@ -22,7 +22,7 @@ export function ProductHero({ meta }) {
   return (
     <figure className="cs-product-hero m-0 mb-12">
       <div
-        className="cs-product-frame border rule-frame-in overflow-x-auto focus-ring"
+        className="cs-product-frame cs-frame overflow-x-auto focus-ring"
         role="region"
         aria-label={t("project.hero.scrollRegion")}
         tabIndex={0}

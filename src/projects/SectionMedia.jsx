@@ -124,28 +124,21 @@ function ClickToLoadEmbed({ figure, prefersReducedMotion }) {
   const gate = (
     <div
       data-embed-gate=""
-      className={`relative flex w-full flex-col items-center justify-center gap-3 bg-surface px-6 text-center print:hidden ${
-        preview ? "py-8" : "aspect-[4/3] sm:aspect-video"
-      }`}
+      data-over-preview={preview ? "" : undefined}
+      className={`cs-embed-gate print:hidden ${preview ? "" : "aspect-[4/3] sm:aspect-video"}`}
     >
-      <button
-        type="button"
-        onClick={() => setRequested(true)}
-        className="inline-flex items-center gap-2 border-2 border-text bg-bg px-5 py-3 text-2xs font-black uppercase text-text transition-colors duration-200 hover:border-primary-600 hover:text-primary-600 focus-ring"
-      >
-        {label}
-      </button>
-      <p className="max-w-md text-sm leading-relaxed text-text-meta">{notice}</p>
-      <a
-        href={external}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-1.5 font-mono text-2xs font-bold uppercase text-primary-600 underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-primary-500 hover:decoration-current focus-ring"
-      >
-        {figure.openLabel || t("project.embed.openNewTab")}
-        <HandArrow direction="up-right" className="h-3 w-3" />
-        {figure.openLabel && <NewTabHint />}
-      </a>
+      <div className="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" onClick={() => setRequested(true)} className="cs-embed-btn cs-embed-btn--primary focus-ring">
+          <span aria-hidden="true" className="cs-play" />
+          {label}
+        </button>
+        <a href={external} target="_blank" rel="noopener noreferrer" className="cs-embed-btn focus-ring">
+          {figure.openLabel || t("project.embed.openNewTab")}
+          <HandArrow direction="up-right" className="h-3 w-3" />
+          {figure.openLabel && <NewTabHint />}
+        </a>
+      </div>
+      <p className="m-0 max-w-xl text-sm leading-relaxed text-text-meta">{notice}</p>
     </div>
   );
   if (!preview) return gate;
@@ -157,7 +150,7 @@ function ClickToLoadEmbed({ figure, prefersReducedMotion }) {
         loading="lazy"
         decoding="async"
         {...imageDims(preview.src)}
-        className="block h-auto w-full bg-white"
+        className="block h-auto max-h-[640px] w-full bg-white object-cover object-top"
       />
       {gate}
     </>
@@ -231,7 +224,7 @@ function ZoomOverlay({ figure, onClose }) {
           src={figure.src}
           alt={figure.alt}
           onClick={(e) => e.stopPropagation()}
-          className="mx-auto block h-auto w-full max-w-[1800px]"
+          className={`mx-auto block h-auto w-full max-w-[1800px] ${figure.scrollX ? "min-w-[1100px] md:min-w-0" : ""}`}
         />
         {figure.caption && (
           <p className="mx-auto mt-4 max-w-3xl text-center font-mono text-2xs uppercase leading-relaxed text-white/70">
@@ -283,11 +276,31 @@ export default function SectionMedia({ items, flat = false }) {
 // Tall posters are previewed, not printed in full. The crop
 // fades out at the bottom; clicking still opens the whole figure (zoom or
 // the full document), so nothing is lost, only deferred.
+//
+// The fade is anchored to the crop height, not to the picture's own: a
+// figure shorter than the crop is shown whole and never fades.
+const CROP_HEIGHT = "min(560px, 70vh)";
+const CROP_FADE = `linear-gradient(to bottom, #000 calc(${CROP_HEIGHT} - 100px), transparent ${CROP_HEIGHT})`;
 const CALM_CROP = {
-  maxHeight: "min(560px, 70vh)",
-  WebkitMaskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
-  maskImage: "linear-gradient(to bottom, #000 82%, transparent 100%)",
+  maxHeight: CROP_HEIGHT,
+  overflow: "hidden",
+  WebkitMaskImage: CROP_FADE,
+  maskImage: CROP_FADE,
 };
+
+// The strip under every figure that opens larger. It sits below the picture,
+// inside the same button or link, so it never covers a diagram's content.
+function OpenStrip({ label }) {
+  return (
+    <span aria-hidden="true" data-open-strip="" className="cs-open-strip no-print">
+      {/* data-corner-cta: the ASK AI pill steps aside while this is under it. */}
+      <span data-corner-cta="">
+        {label}
+        <HandArrow direction="up-right" className="h-3 w-3" />
+      </span>
+    </span>
+  );
+}
 
 // A muted demo loop with a visible pause control.
 //
@@ -403,9 +416,12 @@ function SectionMediaGrid({ items }) {
               loading="lazy"
               decoding="async"
               {...imageDims(isVideo ? f.poster : f.src)}
-              className={`w-full h-auto block ${f.className || ""} ${f.scrollX ? "min-w-[820px] md:min-w-0" : ""}`}
+              className={`w-full h-auto block ${f.className || ""} `}
             />
           );
+
+          const cropped = !isEmbed && !isVideo && !f.uncropped;
+          const picture = cropped ? <div style={CALM_CROP}>{media}</div> : media;
 
           return (
             <figure
@@ -438,13 +454,8 @@ function SectionMediaGrid({ items }) {
                   width and scrolls sideways. The link or zoom button inside
                   makes the scroller reachable by keyboard. */}
               <div
-                style={!isEmbed && !isVideo && !f.uncropped ? CALM_CROP : undefined}
                 data-scroll-x={f.scrollX ? "" : undefined}
-                className={`border rule-frame-in [--rule-fill-color:rgb(var(--muted-rgb)/0.3)] overflow-hidden ${
-                  isLink
-                    ? "transition-colors duration-200 hover:[--rule-line-color:var(--primary-600)]"
-                    : ""
-                }`}
+                className="cs-frame"
               >
                 {isLink ? (
                   <a
@@ -454,15 +465,8 @@ function SectionMediaGrid({ items }) {
                     aria-label={`${linkLabel}: ${f.alt} ${t("common.opensInNewTab")}`}
                     className="group relative block focus-ring"
                   >
-                    {media}
-                    <span
-                      aria-hidden="true"
-                      data-corner-cta=""
-                      className="pointer-events-none absolute right-3 top-3 inline-flex items-center gap-1.5 border rule-frame [--rule-fill-color:var(--bg)] px-2.5 py-1.5 font-mono text-2xs font-bold uppercase text-text no-print transition-colors duration-200 group-hover:[--rule-line-color:var(--primary-600)] group-hover:text-primary-600"
-                    >
-                      {linkLabel}
-                      <HandArrow direction="up-right" className="w-3 h-3" />
-                    </span>
+                    {picture}
+                    <OpenStrip label={linkLabel} />
                   </a>
                 ) : canZoom ? (
                   <button
@@ -474,10 +478,11 @@ function SectionMediaGrid({ items }) {
                     aria-label={`${t("project.media.enlarge")}: ${f.alt}`}
                     className="group block w-full cursor-zoom-in appearance-none border-0 bg-transparent p-0 focus-ring"
                   >
-                    {media}
+                    {picture}
+                    <OpenStrip label={t("project.media.clickToEnlarge")} />
                   </button>
                 ) : (
-                  media
+                  picture
                 )}
 
                 {isVideo && !prefersReducedMotion && (
@@ -492,13 +497,8 @@ function SectionMediaGrid({ items }) {
               {(f.caption || isLink) && (
                 <figcaption className="mt-2.5 font-mono text-2xs uppercase text-text-meta leading-relaxed">
                   {f.caption}
-                  {canZoom && (
-                    <span className="ml-2 normal-case tracking-normal text-text-meta print:hidden">
-                      &mdash; {t("project.media.clickToEnlarge")}
-                    </span>
-                  )}
                   {isLink && (
-                    <span className="ml-2 normal-case tracking-normal text-text-meta print:hidden">
+                    <span className={`normal-case tracking-normal text-text-meta print:hidden ${f.caption ? "ml-2" : ""}`}>
                       {f.caption && <>&mdash; </>}
                       {t("project.media.opensNewTab")}
                     </span>

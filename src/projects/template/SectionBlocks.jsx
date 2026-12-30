@@ -11,7 +11,6 @@
 import { useId } from "react";
 import { Link } from "react-router-dom";
 import SectionMedia from "../SectionMedia";
-import { Badge } from "../../components/Badge";
 import { useTranslation } from "../../context/LanguageContext";
 import { getSkillFilterHref } from "../../utils/skillEvidence";
 import { firstSentence } from "./Calm";
@@ -19,20 +18,20 @@ import { EvidenceChain } from "./EvidenceChain";
 import { MetricsStrip } from "./MetricsStrip";
 import { VerbatimList } from "./Verbatims";
 
-/** Key sentence large, the rest right below it, nothing folded away. */
+/** Lead sentence a step larger in regular weight, the rest right below it, nothing folded away. */
 export function OpenProse({ text }) {
   if (!text) return null;
   const lead = firstSentence(text);
   const rest = text.trim().slice(lead.length).trim();
   return (
     <p className="max-w-[62ch]">
-      <span className="block font-display text-lg font-semibold leading-snug tracking-tight text-text md:text-2xl">
+      <span className="cs-lead block text-lg font-normal leading-relaxed text-text">
         {lead}
       </span>
       {rest && (
         <>
           {" "}
-          <span className="mt-4 block text-base leading-[1.7] text-text-meta md:text-lg">{rest}</span>
+          <span className="mt-4 block text-base leading-[1.7] text-text-meta">{rest}</span>
         </>
       )}
     </p>
@@ -58,7 +57,7 @@ function DecisionBlock({ block }) {
         </h3>
         <dl className="m-0 flex flex-col gap-5">
           <div>
-            <dt className="cs-hand-label">{t("project.blocks.evidence")}</dt>
+            <dt className="cs-label">{t("project.blocks.evidence")}</dt>
             <dd className="m-0 text-base leading-relaxed text-text-meta">
               {finding.count && <strong className="mr-1.5 font-display text-xl font-extrabold text-text">{finding.count}</strong>}
               {finding.text}
@@ -73,12 +72,12 @@ function DecisionBlock({ block }) {
             </div>
           )}
           <div>
-            <dt className="cs-hand-label">{t("project.blocks.decision")}</dt>
+            <dt className="cs-label">{t("project.blocks.decision")}</dt>
             <dd className="m-0 text-base leading-relaxed text-text">{block.decision}</dd>
           </div>
           {block.open && (
             <div>
-              <dt className="cs-hand-label">{t("project.blocks.open")}</dt>
+              <dt className="cs-label">{t("project.blocks.open")}</dt>
               <dd className="m-0 text-base leading-relaxed text-text-meta">{block.open}</dd>
             </div>
           )}
@@ -103,7 +102,7 @@ function PaletteBlock({ block }) {
       <div className="grid gap-8 md:grid-cols-2">
         {block.groups.map((group) => (
           <div key={group.title} className={group.wide ? "md:col-span-2" : undefined}>
-            <p className="cs-hand-label m-0">{group.title}</p>
+            <p className="cs-label m-0">{group.title}</p>
             <ul className={`cs-swatches ${group.wide ? "cs-swatches--lanes" : ""}`}>
               {group.items.map((item) => (
                 <li key={item.name}>
@@ -132,10 +131,13 @@ function ColumnsBlock({ block }) {
     <div>
       <BlockTitle>{block.title}</BlockTitle>
       {block.text && <p className="m-0 mb-6 max-w-[62ch] text-base leading-relaxed text-text-meta">{block.text}</p>}
-      <div className={`grid gap-10 ${block.columns.length > 2 ? "lg:grid-cols-3" : "md:grid-cols-2"}`}>
+      {/* Two lists sit side by side. Three or more become full-width rows,
+          heading left and list right, so no list is squeezed into a third
+          of the column. */}
+      <div className={block.columns.length > 2 ? "cs-list-rows" : "grid gap-10 md:grid-cols-2"}>
         {block.columns.map((col) => (
           <div key={col.title}>
-            <h4 className="cs-hand-label m-0 mb-2">{col.title}</h4>
+            <h4 className="cs-label m-0 mb-3">{col.title}</h4>
             <ul className="m-0 flex list-disc flex-col gap-2.5 pl-5 text-base leading-relaxed text-text-meta marker:text-primary-500">
               {col.items.map((item) => <li key={item}>{item}</li>)}
             </ul>
@@ -148,11 +150,11 @@ function ColumnsBlock({ block }) {
 
 function FactsBlock({ block }) {
   return (
-    <dl className="m-0 border-t rule-t">
+    <dl className="m-0">
       {block.items.map((item) => (
-        <div key={item.label} className="grid grid-cols-1 gap-1 border-b rule-b py-4 sm:grid-cols-[180px_1fr] sm:gap-4">
-          <dt className="cs-hand-label">{item.label}</dt>
-          <dd className="m-0 max-w-[70ch] text-sm leading-relaxed text-text-meta">
+        <div key={item.label} className="cs-fact">
+          <dt className="cs-label">{item.label}</dt>
+          <dd className="m-0 max-w-[70ch] text-base leading-relaxed text-text-meta">
             {Array.isArray(item.value) ? item.value.join(" · ") : item.value}
           </dd>
         </div>
@@ -161,20 +163,19 @@ function FactsBlock({ block }) {
   );
 }
 
-// The full skill list: the header shows the core ones, this keeps the rest on the page
-// with their links into the Projects skill filter.
+// The full skill list as one quiet line of text, set like the tech-stack row.
+// The header shows the core ones as chips; each skill here keeps its link into
+// the Projects skill filter.
 function SkillsBlock({ block, tags = [] }) {
   return (
-    <div>
-      <BlockTitle>{block.title}</BlockTitle>
-      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+    <div className="cs-fact">
+      <h3 className="cs-label m-0">{block.title}</h3>
+      <ul className="cs-dot-list">
         {tags.map((tag) => {
           const href = getSkillFilterHref(tag);
           return (
             <li key={tag}>
-              {href ? (
-                <Link to={href} className="inline-block rounded-full focus-ring"><Badge tone="accent">{tag}</Badge></Link>
-              ) : <Badge tone="accent">{tag}</Badge>}
+              {href ? <Link to={href} className="focus-ring">{tag}</Link> : <span>{tag}</span>}
             </li>
           );
         })}
@@ -192,7 +193,7 @@ const RENDERERS = {
   ),
   figures: ({ block }) => <SectionMedia items={block.figures} flat />,
   quotes: ({ meta }) => <VerbatimList verbatims={meta.verbatims} />,
-  stats: ({ block }) => <MetricsStrip metrics={block.items} title={block.title} intro={block.intro} />,
+  stats: ({ block }) => <MetricsStrip metrics={block.items} title={block.title} intro={block.intro} soft />,
   decision: DecisionBlock,
   palette: PaletteBlock,
   columns: ColumnsBlock,
