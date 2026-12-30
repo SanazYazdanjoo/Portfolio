@@ -9,7 +9,9 @@
 // while the orbit does not — so the flight is a shared-layout animation
 // (framer-motion `layoutId`) rather than a crossfade between duplicates,
 // and a screen reader or a keyboard tab order never meets the same skill
-// control twice.
+// control twice. The numbered layout (`sectionBlocks`) is the exception: its
+// hero pills are a fixed, closed list and its full skill list sits in a
+// section, so there the rail pills fade in beside the text instead of flying.
 //
 // Which tags belong to which section is derived from `tagEvidence`, not
 // declared a second time — see ./tagSections.js.
@@ -32,9 +34,9 @@
 // noticed right after opening a Key insight, which merely drew the eye to
 // the rail). Motion here is reserved for arrivals, departures and flights.
 
-import { createContext, useContext, useMemo } from "react";
+import { createContext, useContext, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence, useMotionValueEvent, useReducedMotion } from "framer-motion";
 import { Badge } from "../../components/Badge";
 import { useMediaQuery } from "../../hooks/useIsMobile";
 import { useTranslation } from "../../context/LanguageContext";
@@ -64,7 +66,7 @@ export function FlownTagsProvider({ value, children }) {
  * Resolves the tags in flight for the section currently being read.
  * Returns { pills, flown } — `flown` is the Set the header consults.
  */
-export function useSkillOrbit({ tags, tagEvidence, activeId, activeSections }) {
+export function useSkillOrbit({ tags, tagEvidence, activeId, activeSections, scrollY, floatInFirst = false }) {
   const enabled = useMediaQuery(ORBIT_QUERY);
 
   const bySection = useMemo(
@@ -78,10 +80,22 @@ export function useSkillOrbit({ tags, tagEvidence, activeId, activeSections }) {
   // the same route they left by, which is the whole effect.
   const homeId = activeSections?.[0]?.id ?? null;
 
+  // With `floatInFirst` the first section gets its pills as well, but only
+  // once it is actually being read: `activeId` already names it while the
+  // hero is on screen. The line is the lower edge of the section spy's band
+  // (useSectionState), and the state only changes when that line is crossed.
+  const [firstReached, setFirstReached] = useState(false);
+  useMotionValueEvent(scrollY, "change", () => {
+    if (!enabled || !floatInFirst || !homeId) return;
+    const top = document.getElementById(homeId)?.getBoundingClientRect().top;
+    if (top !== undefined) setFirstReached(top < window.innerHeight * 0.4);
+  });
+
   const pills = useMemo(() => {
-    if (!enabled || !activeId || activeId === homeId) return [];
+    if (!enabled || !activeId) return [];
+    if (activeId === homeId && !(floatInFirst && firstReached)) return [];
     return (bySection[activeId] ?? []).slice(0, MAX_PILLS);
-  }, [enabled, activeId, homeId, bySection]);
+  }, [enabled, activeId, homeId, bySection, floatInFirst, firstReached]);
 
   const flown = useMemo(() => new Set(pills), [pills]);
 
