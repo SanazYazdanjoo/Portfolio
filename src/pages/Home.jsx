@@ -36,17 +36,18 @@ import CareerArc from "../components/CareerArc";
 import { useDocumentMeta } from "../hooks/useDocumentMeta";
 import { EmptyState } from "../components/EmptyState";
 
-// Eyebrow + heading. The eyebrow is the mono label role — the only place
-// capitals appear — and the heading is the section role, 34px, in every
-// section without exception.
+// Eyebrow + heading. The eyebrow is the handwritten .hand-kicker the case
+// studies use, and the heading is the section role, 34px, in every section
+// without exception. data-no-sketch lifts the cursor's ink trail here, so
+// the drawn curve never crosses the heading or its note.
 function SectionHeading({ eyebrow, heading, note }) {
   const [ref, inView] = useInViewReveal({ amount: 0.2 });
   return (
-    <div ref={ref} className={`${revealClass(inView)} taste-heading`} style={{ "--reveal-dur": "0.3s" }}>
+    <div ref={ref} className={`${revealClass(inView)} taste-heading`} data-no-sketch="true" style={{ "--reveal-dur": "0.3s" }}>
       <span className="taste-numeral" aria-hidden="true">{String(eyebrow).match(/^\d+/)?.[0]}</span>
-      <p className="text-label font-mono uppercase text-primary-600 mb-s8">{eyebrow}</p>
+      <p className="hand-kicker">{eyebrow}</p>
       <h2 className="text-h2 font-display font-bold text-text-display">{heading}</h2>
-      {note && <p className="mt-s12 text-small text-dim">{note}</p>}
+      {note && <p className="heading-note mt-s12 text-small text-dim">{note}</p>}
     </div>
   );
 }

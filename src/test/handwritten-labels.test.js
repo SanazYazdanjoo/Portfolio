@@ -27,4 +27,13 @@ describe("handwritten labels", () => {
       expect(read(file)).toMatch(/className="taste-numeral" aria-hidden="true"/);
     }
   });
+
+  it("the homepage and the case studies share one handwritten kicker", () => {
+    const css = read("src/styles/designer-layer.css");
+    expect(css).toMatch(/html \.hand-kicker,\s*html \.cs-page \.cs-kicker \{[^}]*var\(--font-family-hand\)[^}]*text-transform: none/);
+    const home = read("src/pages/Home.jsx");
+    expect(home).toContain('<p className="hand-kicker">{eyebrow}</p>');
+    // The cursor's ink trail must not draw across the headings.
+    expect(home).toMatch(/taste-heading`\} data-no-sketch="true"/);
+  });
 });

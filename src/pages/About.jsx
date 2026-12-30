@@ -104,8 +104,6 @@ export default function About() {
             transition={{ duration: 0.8, delay: 0.2, ease: EASE }}
           >
             <div className="relative w-full max-w-[360px]">
-              {/* Pin on the still wrapper: only the photo moves on hover. */}
-              <span className="taste-tape taste-tape-a" aria-hidden="true" />
               <div className="photo-frame rule-frame-in taste-photo">
                 <img
                   src={profileData.aboutImage}

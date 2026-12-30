@@ -93,7 +93,6 @@ export function StackedProjectCard({ project, index }) {
           defect a placeholder box was. */}
       {figure && (
         <div className="md:col-span-5 taste-card-figure" data-card-figure>
-          <span className="taste-tape taste-tape-card" aria-hidden="true" />
           <div className="card-figure rule-frame-in">
             <div className="relative w-full h-full">
               {illustrationSrc ? (
