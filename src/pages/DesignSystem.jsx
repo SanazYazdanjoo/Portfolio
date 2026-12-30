@@ -42,7 +42,7 @@ const stagger = {
 // var(--...) so they always match the CSS.
 const INK_PAPER = [
   { name: "Ink 900", varName: "--color-ink-900", hex: "#211D1C", note: "Body + display text, doodles", light: false },
-  { name: "Ink 600", varName: "--color-ink-600", hex: "#6B6560", note: "Secondary text", light: false },
+  { name: "Ink 600", varName: "--color-ink-600", hex: "#5C5751", note: "Secondary text", light: false },
   { name: "Ink 300", varName: "--color-ink-300", hex: "#B9B4AD", note: "Faint / disabled", light: true },
   { name: "Paper 100", varName: "--color-paper-100", hex: "#EBE9E1", note: "Subtle fills", light: true },
   { name: "Paper 200", varName: "--color-paper-200", hex: "#E0DDD2", note: "Hairlines", light: true },

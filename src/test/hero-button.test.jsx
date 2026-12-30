@@ -56,8 +56,8 @@ describe("Hero positioning and CTA hierarchy", () => {
   it("shows identity, current workflow and supporting statement instead of PORTFOLIO", () => {
     renderWithProviders(<Hero data={mockData} />);
 
-    // The name / role eyebrow was removed from the hero at Sanaz's request.
-    expect(screen.queryByText("UX Engineer")).not.toBeInTheDocument();
+    // The role eyebrow comes right before the headline.
+    expect(screen.getByText("UX Engineer").nextElementSibling.tagName).toBe("H1");
     expect(screen.getByText(mockData.heroNarrative.workflow)).toBeInTheDocument();
     expect(screen.getByText(mockData.heroNarrative.statement)).toBeInTheDocument();
     expect(screen.queryByText("PORTFOLIO")).not.toBeInTheDocument();

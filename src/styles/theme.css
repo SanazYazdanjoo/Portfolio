@@ -26,8 +26,8 @@
     /* Ink — warm near-black, matches the hand-drawn doodles */
     --color-ink-900: #211d1c;   /* body + display text */
     --color-ink-900-rgb: 33 29 28;
-    --color-ink-600: #6b6560;   /* secondary text */
-    --color-ink-600-rgb: 107 101 96;
+    --color-ink-600: #5c5751;   /* secondary text — ≥4.5:1 on every light surface, blush-100 included */
+    --color-ink-600-rgb: 92 87 81;
     --color-ink-300: #b9b4ad;   /* faint / disabled */
 
     /* Paper */

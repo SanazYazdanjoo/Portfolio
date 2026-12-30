@@ -195,7 +195,6 @@ const de = {
   "footer.available": "Verfügbar",
   "footer.cookieSettings": "Cookie-Einstellungen",
   "footer.legalAriaLabel": "Rechtliches",
-  "footer.viewSource": "Quellcode ansehen",
 
   // Scroll indicator
   "scroll.hero": "Start",

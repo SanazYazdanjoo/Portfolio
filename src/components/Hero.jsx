@@ -22,8 +22,17 @@ export function Hero({ data }) {
   return (
     <div className="grid-12 items-center">
       <div className="md:col-span-7 flex flex-col gap-s32">
-        <div className="flex flex-col gap-s16">
-
+        <div className="relative">
+          {/* Sits in the hero's own top padding, so the headline and the CTAs
+              below it keep their position. */}
+          {data.role && (
+            <p
+              className="enter-up absolute bottom-full left-0 mb-s8 text-label font-mono uppercase text-primary-600"
+              style={{ "--enter-delay": "0.08s" }}
+            >
+              {data.role}
+            </p>
+          )}
           <h1
             className="fx-headline enter-up text-email font-display font-bold text-text-display"
             style={{ "--enter-delay": "0.14s" }}

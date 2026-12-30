@@ -81,3 +81,24 @@ describe("accent hover stays AA in both themes", () => {
     );
   });
 });
+
+describe("quiet text tiers stay AA on every surface", () => {
+  it("light: ink-600 and ink-700 clear 4.5:1", () => {
+    for (const ink of ["--color-ink-600", "--color-ink-700"]) {
+      for (const surface of ["--color-white", "--color-paper-50", "--color-paper-100", "--color-blush-100"]) {
+        expect(contrast(token(ink), token(surface)), `${ink} on ${surface}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
+  it("dark: muted text clears 4.5:1", () => {
+    for (const surface of ["--color-dark-bg", "--color-dark-surface", "--color-dark-muted-surface", "--color-dark-surface-warm"]) {
+      expect(contrast(token("--color-dark-text-muted"), token(surface)), surface).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("the ink-600 RGB triplet matches its hex", () => {
+    const rgb = theme.match(/--color-ink-600-rgb:\s*([\d ]+);/)[1].trim().split(" ").map(Number);
+    expect(rgb).toEqual(token("--color-ink-600"));
+  });
+});
