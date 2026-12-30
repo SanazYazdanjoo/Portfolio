@@ -84,7 +84,7 @@ export const RENDERED_FIELDS = [
   // differ from the card's, typed blocks per section
   // (template/SectionBlocks.jsx) and the single collapsible at the end
   // (template/MethodologyAppendix.jsx).
-  "heroCallouts", "heroCaption", "heroStats", "heroTags", "sectionBlocks", "appendix",
+  "heroCallouts", "heroCaption", "heroStats", "heroTags", "heroCta", "sectionBlocks", "appendix",
   // Homepage card only (StackedProjectCard.jsx) — `year` and `context` are the
   // metadata row, `cardTags` the capped signal subset of `tags`, `cardOutcome`
   // the one-sentence result line.

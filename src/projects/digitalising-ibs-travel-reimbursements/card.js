@@ -21,8 +21,8 @@ export default {
     de: 'Ein Erstattungsprozess, von innen erforscht, in Anforderungen übersetzt und als funktionierende Anwendung neu gebaut.',
   },
   role: {
-    en: 'Solo UX Engineer — research, design system, full-stack & desktop',
-    de: 'Alleinverantwortlich als UX Engineer — Research, Designsystem, Full-Stack & Desktop',
+    en: 'Solo UX Engineer — Research, Design System & Full-Stack',
+    de: 'Alleinverantwortlich als UX Engineer — Research, Designsystem & Full-Stack',
   },
   year: '2026',
   context: {

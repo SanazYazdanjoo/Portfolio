@@ -123,8 +123,8 @@ const LIVE_DEMO = {
   preview: {
     src: demoPreview,
     alt: {
-      en: 'Dashboard of the web version in the admin role: overdue claims first, then open tasks, with fictional demo data',
-      de: 'Dashboard der Web-Version in der Admin-Rolle: zuerst überfällige Anträge, dann offene Aufgaben, mit fiktiven Demodaten',
+      en: 'Dashboard of the web version in the admin role: open work grouped by task, then the project month by month, with fictional demo data',
+      de: 'Dashboard der Web-Version in der Admin-Rolle: offene Arbeit nach Aufgabe, darunter das Projekt Monat für Monat, mit fiktiven Demodaten',
     },
   },
 };
@@ -208,12 +208,20 @@ export const projectData = {
   ],
   heroTags: [
     'UX Research',
-    'Requirements Engineering',
+    'Requirements Traceability',
     'Design Systems',
-    'React / TypeScript',
-    'Fastify / SQLite',
-    { en: 'Automated Testing', de: 'Automatisierte Tests' },
+    'React',
+    'TypeScript',
+    'Node.js / Fastify',
+    'Vitest',
+    'Usability Evaluation',
   ],
+  // Button under the tagline. A plain link, so nothing loads from Vercel
+  // before the visitor chooses it.
+  heroCta: {
+    href: LIVE_DEMO.externalHref,
+    label: { en: 'Open Live Demo', de: 'Live-Demo öffnen' },
+  },
 
   stage: {
     en: 'Desktop app · tested with real data',
@@ -545,8 +553,8 @@ export const projectData = {
         type: 'columns',
         title: { en: 'What the automated tests enforce', de: 'Was die automatisierten Tests absichern' },
         text: {
-          en: 'The web version and the desktop app come from one code base with 1,977 automated tests. The number matters less than what makes the build fail.',
-          de: 'Web-Version und Desktop-App entstehen aus einer Codebasis mit 1.977 automatisierten Tests. Wichtiger als die Zahl ist, was den Build scheitern lässt.',
+          en: 'The web version and the desktop app come from one code base with 1,975 automated tests. The number matters less than what makes the build fail.',
+          de: 'Web-Version und Desktop-App entstehen aus einer Codebasis mit 1.975 automatisierten Tests. Wichtiger als die Zahl ist, was den Build scheitern lässt.',
         },
         columns: [
           {
@@ -708,8 +716,8 @@ export const projectData = {
     {
       stage: { en: 'Quality', de: 'Qualität' },
       note: {
-        en: '1,977 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code.',
-        de: '1.977 automatisierte Tests plus End-to-End-Test bei jedem Build, automatisierte Barrierefreiheitsprüfungen, verschlüsselte Backups, nur lokal gehaltene Teilnehmendendaten und Privacy-Scans auf echte Daten im Code.',
+        en: '1,975 automated tests plus an end-to-end test on every build, automated accessibility checks, encrypted backups, local-only participant data, and privacy scans for real data in the code.',
+        de: '1.975 automatisierte Tests plus End-to-End-Test bei jedem Build, automatisierte Barrierefreiheitsprüfungen, verschlüsselte Backups, nur lokal gehaltene Teilnehmendendaten und Privacy-Scans auf echte Daten im Code.',
       },
     },
     {
@@ -805,8 +813,8 @@ export const projectData = {
         type: 'prose',
         title: { en: 'From web app to desktop app', de: 'Von der Web-App zur Desktop-App' },
         text: {
-          en: 'The desktop app has almost no running cost, works offline, updates itself and makes encrypted backups. In December 2026 I improved it on real data: the most urgent cases come first on the start page, a follow-up message to a participant takes one click, and attendance can be entered on weekends with a warning.',
-          de: 'Die Desktop-App verursacht fast keine laufenden Kosten, funktioniert offline, aktualisiert sich selbst und erstellt verschlüsselte Backups. Im Dezember 2026 verbesserte ich sie an echten Daten: Die dringendsten Fälle stehen auf der Startseite oben, eine Nachfrage an Teilnehmende braucht einen Klick, und Anwesenheit lässt sich mit Warnhinweis auch am Wochenende eintragen.',
+          en: 'The desktop app has almost no running cost, works offline, updates itself and makes encrypted backups. In December 2026 I improved it on real data: the start page groups open work by task, a follow-up message to a participant takes one click, and attendance can be entered on weekends with a warning.',
+          de: 'Die Desktop-App verursacht fast keine laufenden Kosten, funktioniert offline, aktualisiert sich selbst und erstellt verschlüsselte Backups. Im Dezember 2026 verbesserte ich sie an echten Daten: Die Startseite bündelt offene Arbeit nach Aufgabe, eine Nachfrage an Teilnehmende braucht einen Klick, und Anwesenheit lässt sich mit Warnhinweis auch am Wochenende eintragen.',
         },
       },
       {
@@ -839,8 +847,8 @@ export const projectData = {
             href: desktopAttendance,
             scrollX: true,
             title: { en: 'A whole month without scrolling', de: 'Ein ganzer Monat ohne Scrollen' },
-            description: { en: 'Open days show a question mark, never a zero. Names can be hidden.', de: 'Offene Tage zeigen ein Fragezeichen, nie eine Null. Namen lassen sich ausblenden.' },
-            alt: { en: 'Attendance for a whole month with participant IDs, calendar weeks, open days as question marks and absences in colour, demo data', de: 'Anwesenheit eines Monats mit TN-IDs, Kalenderwochen, offenen Tagen als Fragezeichen und farbigen Fehltagen, Demodaten' },
+            description: { en: 'Open days show a yellow question mark, never a zero. Names can be hidden.', de: 'Offene Tage zeigen ein gelbes Fragezeichen, nie eine Null. Namen lassen sich ausblenden.' },
+            alt: { en: 'Attendance for a whole month with participant IDs, calendar weeks, open days as yellow question marks and absences in colour, demo data', de: 'Anwesenheit eines Monats mit TN-IDs, Kalenderwochen, offenen Tagen als gelben Fragezeichen und farbigen Fehltagen, Demodaten' },
             caption: DEMO_DATA,
             linkLabel: FULL_SIZE,
           }),
@@ -876,7 +884,7 @@ export const projectData = {
     { tag: 'React', evidence: 'prototype tech stack + solution: working role-based application', status: 'evidenced' },
     { tag: 'TypeScript', evidence: 'prototype tech stack: shared calculation rules and state logic', status: 'evidenced' },
     { tag: 'Node.js / Fastify', evidence: 'prototype tech stack and architecture figure: implemented server target', status: 'evidenced' },
-    { tag: 'Automated Testing (Vitest)', evidence: 'prototype: 1,977 tests in the code base behind the web version and the desktop app, and what they enforce', status: 'evidenced' },
+    { tag: 'Automated Testing (Vitest)', evidence: 'prototype: 1,975 tests in the code base behind the web version and the desktop app, and what they enforce', status: 'evidenced' },
     { tag: 'Privacy by Design', evidence: 'prototype: fictional public demo data, access controls, bundle scans, institute-controlled storage; results: pseudonymous local evaluation log', status: 'evidenced' },
   ],
 };
