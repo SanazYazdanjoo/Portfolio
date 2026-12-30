@@ -420,3 +420,195 @@
     margin-top: 2.5rem;
   }
 }
+
+/* ── Numbered, product-first layout (sectionBlocks) ────────────────────── */
+
+.cs-page .cs-index[data-numbered] ol button > span {
+  display: inline;
+  font-size: 13px;
+}
+
+.cs-page .cs-metrics[data-hero] {
+  max-width: 860px;
+}
+
+.cs-page .cs-metrics[data-hero] > div > div:last-child {
+  max-width: 28ch;
+  font-size: 0.875rem;
+}
+
+.cs-page .cs-hand-label {
+  font-family: var(--font-family-hand);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--primary-600);
+}
+
+.cs-page .cs-product-frame {
+  box-shadow: 0 18px 40px -24px rgb(33 29 28 / 0.35);
+}
+
+.cs-page .cs-pin-letter {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  translate: -50% -50%;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  background: var(--primary-600);
+  color: var(--on-primary-600);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 2px 6px rgb(33 29 28 / 0.35);
+}
+
+.cs-page .cs-pin-letter--key {
+  position: static;
+  flex: none;
+  translate: none;
+}
+
+/* Tighter than the classic layout: five sections, each with several blocks,
+   so the air goes between blocks instead of around empty section edges. */
+.cs-page .cs-section:has(.cs-blocks) {
+  padding-top: clamp(56px, 7vw, 104px);
+}
+
+.cs-page .cs-section:has(.cs-blocks)::before {
+  margin-bottom: clamp(48px, 6vw, 88px);
+}
+
+.cs-page .cs-section:has(.cs-blocks) .cs-heading {
+  margin-bottom: 2rem;
+}
+
+.cs-page .cs-block {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.cs-page .cs-block > [data-section-media],
+.cs-page .cs-decision-media > [data-section-media],
+.cs-page .cs-block > .mt-8 {
+  margin-top: 0;
+}
+
+/* The push-pin sits on the frame's edge here: these are product screens,
+   and a pin inside the frame would cover their titles. */
+.cs-page .cs-blocks [data-section-media] figure > div.overflow-hidden::before {
+  top: -10px;
+}
+
+@media (max-width: 767px) {
+  .cs-page [data-section-media] figure > div.overflow-hidden[data-scroll-x] {
+    overflow-x: auto !important;
+  }
+
+  .cs-page [data-section-media] figure > div.overflow-hidden[data-scroll-x]::before {
+    display: none;
+  }
+}
+
+/* Bottom corner, not top: the top of a diagram is where its headers are. */
+.cs-page .cs-blocks [data-corner-cta] {
+  top: auto;
+  bottom: 12px;
+}
+
+/* The longest German title word is wider than a phone at the shared size. */
+@media (max-width: 639px) {
+  .cs-page:has(.cs-blocks) .cs-header h1 {
+    font-size: clamp(1.75rem, 8.8vw, 2.5rem) !important;
+  }
+}
+
+.cs-page [data-block="quotes"] > div {
+  max-width: none;
+}
+
+@media (min-width: 768px) {
+  .cs-page [data-block="quotes"] > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}
+
+.cs-page .cs-decision dd > div {
+  margin-top: 0;
+}
+
+.cs-page .cs-decision-media {
+  margin-top: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .cs-page .cs-decision[data-layout="beside"] {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 64px;
+    align-items: center;
+  }
+
+  .cs-page .cs-decision[data-layout="beside"] .cs-decision-media {
+    margin-top: 0;
+  }
+
+  .cs-page .cs-decision[data-layout="stacked"] dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 40px;
+  }
+}
+
+.cs-page .cs-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-page .cs-swatches li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cs-page .cs-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--text-meta);
+}
+
+@media (min-width: 768px) {
+  .cs-page .cs-swatches--lanes {
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .cs-page .cs-swatches--lanes li {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cs-page .cs-swatches--lanes .cs-swatch {
+    width: 100%;
+    height: 40px;
+    border-radius: 2px;
+  }
+}
+
+.cs-page .cs-state {
+  border-left: 4px solid;
+  border-radius: 4px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}

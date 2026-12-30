@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { screen } from "@testing-library/react";
 import { renderWithProviders } from "./renderWithProviders";
 import ProjectTemplate from "../projects/ProjectTemplate";
-import { projectData as ibsData } from "../projects/digitalising-ibs-travel-reimbursements/digitalising-ibs-travel-reimbursements.data";
+import { classicData } from "./classicFixture";
 import { projectData as gazeData } from "../projects/gaze-assisted-input/gaze-assisted-input.data";
 
 // Ported from PR #12: the case-study header repeats the card's proof points,
@@ -11,8 +11,8 @@ import { projectData as gazeData } from "../projects/gaze-assisted-input/gaze-as
 // the header can never show a number the card doesn't.
 describe("ProjectHeader — proof points from cardStats", () => {
   it("renders every card stat in the case-study header", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
-    for (const stat of ibsData.cardStats) {
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
+    for (const stat of classicData.cardStats) {
       expect(screen.getAllByText(stat.label.en).length).toBeGreaterThan(0);
     }
   });

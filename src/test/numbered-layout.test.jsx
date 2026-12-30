@@ -1,0 +1,84 @@
+// The numbered, product-first layout (`sectionBlocks`), tested on the one case
+// study that uses it.
+import { describe, it, expect, afterEach } from "vitest";
+import { screen, within, fireEvent } from "@testing-library/react";
+import { renderWithProviders } from "./renderWithProviders";
+import ProjectTemplate from "../projects/ProjectTemplate";
+import { projectData as ibs } from "../projects/digitalising-ibs-travel-reimbursements/digitalising-ibs-travel-reimbursements.data";
+
+const IDS = ["challenge", "solution", "design", "prototype", "results"];
+const render = () => renderWithProviders(<ProjectTemplate meta={ibs} />);
+
+afterEach(() => window.localStorage.removeItem("portfolio-lang"));
+
+describe("numbered case-study layout", () => {
+  it.each(["en", "de"])("%s: exactly five sections, numbered the same in the contents and the kickers", (lang) => {
+    window.localStorage.setItem("portfolio-lang", lang);
+    const { container } = render();
+    const index = container.querySelector(".cs-index[data-numbered]");
+    const buttons = within(index).getAllByRole("button");
+    expect(buttons.map((b) => b.dataset.sectionId)).toEqual(IDS);
+    IDS.forEach((id, i) => {
+      const number = String(i + 1).padStart(2, "0");
+      expect(buttons[i].textContent).toMatch(new RegExp(`^${number}`));
+      expect(container.querySelector(`#${id} .cs-kicker`).textContent).toBe(ibs.sectionTitles[id].kicker[lang]);
+      expect(ibs.sectionTitles[id].kicker[lang]).toMatch(new RegExp(`^${number} · `));
+    });
+  });
+
+  it("folds nothing away except the one appendix, which stays in the DOM", () => {
+    const { container } = render();
+    expect(screen.queryByRole("button", { name: /read more|more figures|more skills/i })).toBeNull();
+    const toggle = screen.getByRole("button", { name: ibs.appendix.title.en });
+    const body = container.querySelector("#appendix-body");
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(body).toHaveAttribute("hidden");
+    expect(body.textContent).toContain(ibs.appendix.blocks[0].text.en);
+    fireEvent.click(toggle);
+    expect(body).not.toHaveAttribute("hidden");
+  });
+
+  it("shows each survey quote once, outside the appendix", () => {
+    const { container } = render();
+    const quotes = [...container.querySelectorAll("blockquote")].map((q) => q.querySelector("p").textContent);
+    expect(quotes).toHaveLength(3);
+    expect(new Set(quotes).size).toBe(3);
+  });
+
+  it("makes no third-party request before consent, and shows a local preview for every embed", () => {
+    const { container } = render();
+    expect(container.querySelector("iframe")).toBeNull();
+    const gates = [...container.querySelectorAll("[data-embed-gate]")];
+    expect(gates).toHaveLength(3);
+    for (const gate of gates) {
+      const img = gate.previousElementSibling;
+      expect(img.tagName).toBe("IMG");
+      expect(img.getAttribute("src")).not.toMatch(/^https?:/);
+      expect(img.alt.length).toBeGreaterThan(10);
+    }
+    expect(screen.getByRole("link", { name: /open live demo/i })).toHaveAttribute("href", "https://ibs-fktn.vercel.app/");
+  });
+
+  it("keeps the AI disclosure and the image credit in section 04, not in the header", () => {
+    const { container } = render();
+    const engineering = within(container.querySelector("#prototype"));
+    expect(engineering.getByText(ibs.aiAssistance.en)).toBeInTheDocument();
+    expect(engineering.getByText(/Google Gemini/)).toBeInTheDocument();
+    expect(container.querySelector(".cs-header").textContent).not.toContain(ibs.aiAssistance.en);
+  });
+
+  it("keeps every skill tag on the page", () => {
+    const { container } = render();
+    const section = container.querySelector("#prototype [data-block='skills']");
+    for (const tag of ibs.tags) expect(within(section).getByText(tag)).toBeInTheDocument();
+  });
+
+  it("keeps the scope limits visible outside the appendix", () => {
+    const { container } = render();
+    const page = container.querySelector("article").cloneNode(true);
+    page.querySelector("#appendix").remove();
+    for (const limit of [/formal usability test has not run yet/, /payment step is still manual/, /only partly built/, /fictional data/, /minimum for one traced claim, not an average/]) {
+      expect(page.textContent).toMatch(limit);
+    }
+  });
+});

@@ -5,18 +5,18 @@ import ProjectTemplate from "../projects/ProjectTemplate";
 import SectionMedia from "../projects/SectionMedia";
 import { registerImageDims } from "../utils/imageDims";
 import { projectData as deskbirdData } from "../projects/deskbird-hybrid-work/deskbird-hybrid-work.data";
-import { projectData as ibsData } from "../projects/digitalising-ibs-travel-reimbursements/digitalising-ibs-travel-reimbursements.data";
+import { classicData } from "./classicFixture";
 
 describe("Lighter case-study layout", () => {
   it("opens with an 'In 30 seconds' summary with its own sentences when the project writes them", () => {
-    renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    renderWithProviders(<ProjectTemplate meta={classicData} />);
     const glance = screen.getByRole("region", { name: "In 30 seconds" });
-    expect(within(glance).getByText(ibsData.glance.problem.en)).toBeInTheDocument();
-    expect(within(glance).getByText(ibsData.glance.did.en)).toBeInTheDocument();
+    expect(within(glance).getByText(classicData.glance.problem.en)).toBeInTheDocument();
+    expect(within(glance).getByText(classicData.glance.did.en)).toBeInTheDocument();
   });
 
   it("drops the process gallery when the evidence chain already tells that story", () => {
-    const { container } = renderWithProviders(<ProjectTemplate meta={ibsData} />);
+    const { container } = renderWithProviders(<ProjectTemplate meta={classicData} />);
     expect(container.querySelector("section#process")).toBeNull();
     expect(container.querySelector("section#about")).not.toBeNull();
   });

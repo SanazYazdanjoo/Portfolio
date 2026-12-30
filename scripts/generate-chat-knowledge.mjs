@@ -41,8 +41,11 @@ const DROP_KEYS = new Set([
   "figures", "heroImage", "heroIsGenerated", "thumbnail", "thumbnailWebp",
   "cardImage", "imagePath", "poster", "src", "aboutImage", "image",
   "navLinks", "derivedFrom", "id", "order", "conclusion", "tagEvidence",
-  "prototype", "className", "span", "alt", "file", "thumb",
+  "prototype", "className", "span", "layout", "alt", "file", "thumb",
 ]);
+
+// Blocks that say something the other fields do not already carry.
+const BLOCKS_WITH_TEXT = new Set(["decision", "columns", "stats"]);
 
 const prune = (v) => {
   if (Array.isArray(v)) return v.map(prune);
@@ -125,6 +128,15 @@ async function main() {
         process: proj.process,
         verbatims: proj.verbatims,
         cardOutcome: proj.cardOutcome,
+        heroStats: proj.heroStats,
+        // The numbered layout keeps most of its copy in typed blocks. Flat
+        // lists: DROP_KEYS would drop the block group named "prototype".
+        pageSections: proj.sectionBlocks && Object.entries(proj.sectionBlocks).map(([id, blocks]) => ({
+          section: proj.sectionTitles?.[id]?.heading,
+          text: id === "prototype" ? proj.prototype : undefined, // the others are fields above
+          blocks: blocks.filter((b) => BLOCKS_WITH_TEXT.has(b.type)),
+        })),
+        appendix: proj.appendix?.blocks.filter((b) => b.type === "prose"),
       }))
     );
 

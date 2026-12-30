@@ -12,14 +12,16 @@ import { EARLY_VIEWPORT, SETTLED, settleFrom } from "../../utils/reveal";
 // <button> nests inside the <h2> rather than the reverse: <h2> is not
 // permitted content inside <button>, and this matches the ARIA Authoring
 // Practices accordion example.
-export function CollapsibleSectionHead({ id, kicker, heading, isOpen, onToggle }) {
+export function CollapsibleSectionHead({ id, kicker, heading, isOpen, onToggle, keepNumber = false }) {
   // Most sections provide an unnumbered kicker and let the template prepend
   // the live section number. A project may also provide a deliberately
   // pre-numbered kicker when its editorial sequence needs custom wording.
   // Detect that case so the UI never renders "03 — 03 · Evidence".
   // Kickers carry no section number: the heading already says where the
   // reader is, and the numbers added one more thing to read per section.
-  const displayKicker = String(kicker ?? "").replace(/^\s*\d{1,2}\s*[·—-]\s*/, "");
+  // `keepNumber` is the exception: a page whose contents list is numbered
+  // too, so the "02" there and the "02" here are the same signpost.
+  const displayKicker = keepNumber ? kicker : String(kicker ?? "").replace(/^\s*\d{1,2}\s*[·—-]\s*/, "");
 
   return (
     <>
@@ -54,7 +56,7 @@ export function CollapsibleSectionHead({ id, kicker, heading, isOpen, onToggle }
 // brief window right after "Collapse/Expand all" fires, so every panel
 // settles in sequence instead of snapping together; a single section's own
 // toggle always stays instant.
-export function ContentSection({ id, number, kicker, heading, isOpen, onToggle, staggerDelayMs = 0, children }) {
+export function ContentSection({ id, number, kicker, heading, isOpen, onToggle, staggerDelayMs = 0, keepNumber = false, children }) {
   const prefersReducedMotion = useReducedMotion();
   // On a phone this is a plain <section>: no entrance animation, no
   // in-view observer, no inline opacity or transform — nothing framer-motion
@@ -77,7 +79,7 @@ export function ContentSection({ id, number, kicker, heading, isOpen, onToggle, 
     <>
       <CollapsibleSectionHead
         id={id} number={number} kicker={kicker} heading={heading}
-        isOpen={isOpen} onToggle={onToggle}
+        isOpen={isOpen} onToggle={onToggle} keepNumber={keepNumber}
       />
 
       <div

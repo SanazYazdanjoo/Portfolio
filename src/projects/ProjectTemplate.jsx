@@ -77,6 +77,9 @@ import { ProjectNavCard } from "./template/ProjectNavCard";
 import { ProjectHeader } from "./template/ProjectHeader";
 import { EvidenceChain } from "./template/EvidenceChain";
 import { ProjectHero } from "./template/ProjectHero";
+import { ProductHero } from "./template/ProductHero";
+import { SectionBlocks } from "./template/SectionBlocks";
+import { MethodologyAppendix } from "./template/MethodologyAppendix";
 import { FlownTagsProvider, SkillOrbitRail, useSkillOrbit } from "./template/SkillOrbit";
 import { useSectionState } from "./template/useSectionState";
 import { useScrollProgress } from "./template/useScrollProgress";
@@ -93,6 +96,12 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
 
   const meta = useLocalizedProfile(rawMeta);
   const profileData = useLocalizedProfile(rawProfile);
+
+  // A project that writes `sectionBlocks` gets the numbered, product-first
+  // layout: short open prose plus typed blocks per section, numbers in the
+  // kickers and the contents list, and one appendix at the end.
+  const blocksFor = (id) => meta.sectionBlocks?.[id];
+  const numbered = !!meta.sectionBlocks;
 
   // The at-a-glance strip renders from whichever field is actually present,
   // rather than from a boolean. `resultsAtAGlance` is the per-project
@@ -181,7 +190,8 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
   // live in this tree: the header row the pills leave, and the rail track
   // they land in.
   const orbit = useSkillOrbit({
-    tags: meta.tags,
+    // The numbered layout lists every skill once, in its own section.
+    tags: numbered ? undefined : meta.tags,
     tagEvidence: meta.tagEvidence,
     activeId,
     activeSections,
@@ -312,13 +322,15 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
             >
               <FlownTagsProvider value={orbit.flown}>
                 <ProjectHeader meta={meta} tags={tags} />
-                <AtAGlance meta={meta} />
-                {hasHeroImage && <ProjectHero meta={meta} scrollY={scrollY} inline />}
+                {!numbered && <AtAGlance meta={meta} />}
+                {meta.heroCallouts
+                  ? <ProductHero meta={meta} />
+                  : hasHeroImage && <ProjectHero meta={meta} scrollY={scrollY} inline />}
               </FlownTagsProvider>
 
               {/* Phone section index — in flow, scrolls away with the header
                   (see template/SectionNav.jsx for why it is not a sticky bar). */}
-              <MobileSectionIndex sections={activeSections} onNavigate={navigateToSection} />
+              <MobileSectionIndex numbered={numbered} sections={activeSections} onNavigate={navigateToSection} />
 
               {/* Deliberately NOT `isolate`: isolating this subtree while it
                   overlapped the old composited pill bar made iOS composite
@@ -376,7 +388,10 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   <ContentSection key={id} id={id} number={sectionNumber(id)}
                     isOpen={openSections.has(id)} onToggle={() => toggleSection(id)}
                     staggerDelayMs={staggerDelayFor(id)}
-                    kicker={kickerFor(id)} heading={headingFor(id)}>
+                    kicker={kickerFor(id)} heading={headingFor(id)} keepNumber={numbered}>
+                    {blocksFor(id) ? (
+                      <SectionBlocks text={meta[textKey]} blocks={blocksFor(id)} meta={meta} />
+                    ) : (
                     <Prose text={meta[textKey]} quote={meta[quoteKey]} rail={rail || !!meta[quoteKey]}>
                       {verbatimsIn(id) && <VerbatimList verbatims={meta.verbatims} />}
                       {/* Participant voices argue the brief, so they sit
@@ -391,6 +406,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                       )}
                       <SectionMedia items={meta.figures?.[id]} />
                     </Prose>
+                    )}
                   </ContentSection>
                 ) : null
               )}
@@ -449,7 +465,11 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                 <ContentSection id="prototype" number={sectionNumber("prototype")}
                   isOpen={openSections.has("prototype")} onToggle={() => toggleSection("prototype")}
                   staggerDelayMs={staggerDelayFor("prototype")}
-                  kicker={kickerFor("prototype")} heading={headingFor("prototype")}>
+                  kicker={kickerFor("prototype")} heading={headingFor("prototype")} keepNumber={numbered}>
+                  {blocksFor("prototype") ? (
+                    <SectionBlocks text={meta.prototype} blocks={blocksFor("prototype")} meta={meta} />
+                  ) : (
+                  <>
                   {meta.prototype && <CalmProse text={meta.prototype} defaultOpen={meta.openProse?.includes("prototype")} />}
 
                   {meta.prototypeUrl && (
@@ -464,6 +484,8 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   {/* Fallback home for Methods + Tech Stack when there is no
                       Methodology section to carry them (see methodsAndStack). */}
                   {!meta.methodology && methodsAndStack}
+                  </>
+                  )}
                 </ContentSection>
               )}
 
@@ -519,7 +541,11 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                 <ContentSection id="results" number={sectionNumber("results")}
                   isOpen={openSections.has("results")} onToggle={() => toggleSection("results")}
                   staggerDelayMs={staggerDelayFor("results")}
-                  kicker={kickerFor("results")} heading={headingFor("results")}>
+                  kicker={kickerFor("results")} heading={headingFor("results")} keepNumber={numbered}>
+                  {blocksFor("results") ? (
+                    <SectionBlocks text={meta.results} blocks={blocksFor("results")} meta={meta} />
+                  ) : (
+                  <>
                   {/* `metrics` always stays in the data even when the strip here
                       renders from `resultsAtAGlance` instead — the project card
                       reads `metrics` for its own "Impact at a glance" row. The
@@ -553,6 +579,8 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   <NotBuiltBlock notBuilt={meta.notBuilt} />
 
                   <OutcomeBlock outcome={meta.outcome} />
+                  </>
+                  )}
                 </ContentSection>
               )}
 
@@ -614,6 +642,8 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   <SectionMedia items={meta.conclusion} />
                 </ContentSection>
               )}
+
+              <MethodologyAppendix meta={meta} />
 
               {/* Escape hatch for per-project custom content */}
               {children}

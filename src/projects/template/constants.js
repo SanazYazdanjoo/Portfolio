@@ -79,6 +79,12 @@ export const RENDERED_FIELDS = [
   "heroBelowHeader",
   // A real product screenshot shown as the hero instead of the illustration.
   "heroScreenshot", "heroScreenshotAlt",
+  // Numbered, product-first layout (IBS, 2026-12): the hero product shot with
+  // callouts (template/ProductHero.jsx), header proof points and pills that
+  // differ from the card's, typed blocks per section
+  // (template/SectionBlocks.jsx) and the single collapsible at the end
+  // (template/MethodologyAppendix.jsx).
+  "heroCallouts", "heroCaption", "heroStats", "heroTags", "sectionBlocks", "appendix",
   // Homepage card only (StackedProjectCard.jsx) — `year` and `context` are the
   // metadata row, `cardTags` the capped signal subset of `tags`, `cardOutcome`
   // the one-sentence result line.

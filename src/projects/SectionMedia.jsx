@@ -118,10 +118,15 @@ function ClickToLoadEmbed({ figure, prefersReducedMotion }) {
   const notice = t("project.embed.notice").replaceAll("{host}", host).replaceAll("{provider}", provider);
   const external = figure.externalHref || figure.src;
 
-  return (
+  // With a static `preview` the reader sees the content before deciding: our
+  // own image, served from this site, so still no third-party request.
+  const preview = figure.preview;
+  const gate = (
     <div
       data-embed-gate=""
-      className="relative flex w-full aspect-[4/3] sm:aspect-video flex-col items-center justify-center gap-3 bg-surface px-6 text-center print:hidden"
+      className={`relative flex w-full flex-col items-center justify-center gap-3 bg-surface px-6 text-center print:hidden ${
+        preview ? "py-8" : "aspect-[4/3] sm:aspect-video"
+      }`}
     >
       <button
         type="button"
@@ -137,10 +142,25 @@ function ClickToLoadEmbed({ figure, prefersReducedMotion }) {
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 font-mono text-2xs font-bold uppercase text-primary-600 underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:text-primary-500 hover:decoration-current focus-ring"
       >
-        {t("project.embed.openNewTab")}
+        {figure.openLabel || t("project.embed.openNewTab")}
         <HandArrow direction="up-right" className="h-3 w-3" />
+        {figure.openLabel && <NewTabHint />}
       </a>
     </div>
+  );
+  if (!preview) return gate;
+  return (
+    <>
+      <img
+        src={preview.src}
+        alt={preview.alt}
+        loading="lazy"
+        decoding="async"
+        {...imageDims(preview.src)}
+        className="block h-auto w-full bg-white"
+      />
+      {gate}
+    </>
   );
 }
 
@@ -383,7 +403,7 @@ function SectionMediaGrid({ items }) {
               loading="lazy"
               decoding="async"
               {...imageDims(isVideo ? f.poster : f.src)}
-              className={`w-full h-auto block ${f.className || ""}`}
+              className={`w-full h-auto block ${f.className || ""} ${f.scrollX ? "min-w-[820px] md:min-w-0" : ""}`}
             />
           );
 
@@ -391,7 +411,7 @@ function SectionMediaGrid({ items }) {
             <figure
               key={i}
               className={`m-0 ${f.span === 2 ? "sm:col-span-2" : ""} ${
-                f.printHidden || needsArtwork || isEmbed ? "print:hidden" : ""
+                f.printHidden || needsArtwork || (isEmbed && !f.preview) ? "print:hidden" : ""
               }`}
             >
               {(f.label || f.title || f.description) && (
@@ -414,8 +434,12 @@ function SectionMediaGrid({ items }) {
                 </div>
               )}
 
+              {/* `scrollX`: on a phone a wide diagram keeps a readable
+                  width and scrolls sideways. The link or zoom button inside
+                  makes the scroller reachable by keyboard. */}
               <div
                 style={!isEmbed && !isVideo && !f.uncropped ? CALM_CROP : undefined}
+                data-scroll-x={f.scrollX ? "" : undefined}
                 className={`border rule-frame-in [--rule-fill-color:rgb(var(--muted-rgb)/0.3)] overflow-hidden ${
                   isLink
                     ? "transition-colors duration-200 hover:[--rule-line-color:var(--primary-600)]"
