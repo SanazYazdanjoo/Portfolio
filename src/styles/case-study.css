@@ -820,3 +820,25 @@ html:not([data-theme="dark"]) .cs-page {
   font-size: 0.875rem;
   font-weight: 700;
 }
+
+/* Paper grain behind the content instead of over it, on the numbered layout.
+   The site-wide layer (body::before in index.css) multiplies over everything
+   and greys the white of the app screenshots, so they no longer match the
+   product. Here the same noise is painted into the page's own background. */
+@media screen and (min-width: 768px) {
+  body:has(.cs-page[data-layout="numbered"])::before {
+    display: none;
+  }
+
+  .app-shell:has(.cs-page[data-layout="numbered"]) {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='0.3' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 240px auto;
+    background-blend-mode: multiply;
+  }
+
+  .app-shell:has(.cs-page[data-layout="numbered"]) > header,
+  .cs-page[data-layout="numbered"],
+  .cs-page[data-layout="numbered"] > .bg-bg {
+    background-color: transparent;
+  }
+}

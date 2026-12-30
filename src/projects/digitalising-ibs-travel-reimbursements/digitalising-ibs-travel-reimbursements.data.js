@@ -18,7 +18,7 @@ import formulaTrace from './formula-trace.webp';
 import mobileUpload from './mobile-upload.webp';
 import mobileStatus from './mobile-status.webp';
 import demoPreview from './demo-preview.webp';
-import adminTable from './web-overview.webp';
+import webOverview from './web-overview.webp';
 import umlPreview from './UML-preview.png';
 import fiveW1HFrame from './5W1H.png';
 import stakeholderMap from './Stakeholders.png';
@@ -163,29 +163,29 @@ export const projectData = {
   ...card,
 
   // ── Hero ────────────────────────────────────────────────────────────────
-  heroScreenshot: desktopOverview,
+  heroScreenshot: webOverview,
   heroScreenshotAlt: {
-    en: 'Desktop app, monthly overview with documents, attendance, amounts and status for invented demo participants',
-    de: 'Desktop-App, Monatsübersicht mit Belegen, Anwesenheit, Beträgen und Status für erfundene Demo-Teilnehmende',
+    en: 'Web version, monthly overview with one row per participant: transport, documents, signature, attendance, amount, status and days waiting, for invented demo participants',
+    de: 'Web-Version, Monatsübersicht mit einer Zeile pro Person: Verkehrsmittel, Belege, Unterschrift, Anwesenheit, Betrag, Status und Liegezeit, für erfundene Demo-Teilnehmende',
   },
   heroCaption: {
-    en: 'Desktop app, monthly overview. German interface, invented demo data.',
-    de: 'Desktop-App, Monatsübersicht mit erfundenen Demodaten.',
+    en: 'Web version, monthly overview. German interface, invented demo data.',
+    de: 'Web-Version, Monatsübersicht mit erfundenen Demodaten.',
   },
   // x / y: position of the pin on the screenshot, in percent.
   heroCallouts: [
     {
-      x: 46, y: 30.3,
+      x: 45.3, y: 32.6,
       title: { en: 'Missing documents stand out', de: 'Fehlende Belege fallen auf' },
       text: { en: 'Each person’s proofs are checked in their row.', de: 'Die Nachweise jeder Person stehen geprüft in ihrer Zeile.' },
     },
     {
-      x: 73, y: 30.3,
+      x: 73.6, y: 32.6,
       title: { en: 'Unknown is never zero', de: 'Unbekannt ist nie null' },
       text: { en: 'Without attendance the amount stays open and shows “?”.', de: 'Ohne Anwesenheit bleibt der Betrag offen und zeigt „?“.' },
     },
     {
-      x: 94.7, y: 27,
+      x: 94.8, y: 29.5,
       title: { en: 'Waiting time is visible', de: 'Die Liegezeit ist sichtbar' },
       text: { en: 'Status and days waiting sit side by side.', de: 'Status und Wartetage stehen nebeneinander.' },
     },
@@ -450,18 +450,6 @@ export const projectData = {
           de: 'Der letzte Schritt, die Auszahlung, ist weiterhin manuell, und die Bestätigung nach dem Einreichen ist nur teilweise umgesetzt.',
         },
         figures: [
-          still({
-            src: adminTable,
-            scrollX: true,
-            alt: {
-              en: 'Monthly overview of the web version with one row per participant: transport, documents, signature, attendance, amount, status and days waiting',
-              de: 'Monatsübersicht der Web-Version mit einer Zeile pro Person: Verkehrsmittel, Belege, Unterschrift, Anwesenheit, Betrag, Status und Liegezeit',
-            },
-            caption: {
-              en: 'Solved: no more piecing the month together from separate files. Web version, fictional data',
-              de: 'Gelöst: Der Monat wird nicht mehr aus getrennten Dateien zusammengesetzt. Web-Version, fiktive Daten',
-            },
-          }),
           still({
             src: beforeAfterArtefacts,
             scrollX: true,
@@ -832,6 +820,14 @@ export const projectData = {
               de: 'Regeln, Server, Datenbank und Oberflächen kamen aus der Web-App mit. Neu sind die Windows-Hülle, automatische Updates und verschlüsselte Backups.',
             },
             alt: { en: 'Four layers: Windows app, local server, shared rules, local data', de: 'Vier Schichten: Windows-App, lokaler Server, gemeinsame Regeln, lokale Daten' },
+          }),
+          still({
+            src: desktopOverview,
+            scrollX: true,
+            title: { en: 'The monthly overview in the desktop app', de: 'Die Monatsübersicht in der Desktop-App' },
+            description: { en: 'The same table as in the web version, inside the Windows app.', de: 'Dieselbe Tabelle wie in der Web-Version, in der Windows-App.' },
+            alt: { en: 'Desktop app, monthly overview with documents, attendance, amounts and status, demo data', de: 'Desktop-App, Monatsübersicht mit Belegen, Anwesenheit, Beträgen und Status, Demodaten' },
+            caption: DEMO_DATA,
           }),
           still({
             src: desktopMonthDetail,
