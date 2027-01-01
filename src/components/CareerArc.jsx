@@ -4,8 +4,8 @@
 // central to the story.
 //
 //   variant="full"    - About page: numeral, label, years, summary, skills
-//   variant="compact" - homepage: date, label, Academic/Industry marker and a
-//                       one-line proof point (industry entries only)
+//   variant="compact" - homepage, five columns in one row: date, label,
+//                       Academic/Industry and a proof point (industry only)
 
 import React from "react";
 import { useInViewReveal, revealClass } from "../hooks/useReveal";
@@ -132,30 +132,22 @@ function CareerArcCompact({ steps }) {
   return (
     <ol
       ref={ref}
-      className={`${revealClass(inView)} flex flex-col list-none m-0 p-0 w-full`}
+      className={`${revealClass(inView)} grid md:grid-cols-5 md:gap-x-s32 list-none m-0 p-0 w-full`}
       style={{ "--reveal-dur": "0.4s" }}
     >
-      {steps.map((step, i) => (
+      {steps.map((step) => (
         <li
           key={step.phase}
-          className={`flex items-baseline gap-s24 py-s16 ${i > 0 ? "border-t rule-t" : ""}`}
+          className="flex flex-col gap-s6 border-t rule-t pt-s16 pb-s24 md:pb-0"
         >
-          <span
-            className={`w-timeline-date shrink-0 whitespace-nowrap text-date font-mono ${
-              step.highlight ? "text-primary-600" : "text-dim"
-            }`}
-          >
+          <span className={`text-small ${step.highlight ? "text-primary-600" : "text-dim"}`}>
             {step.years}
           </span>
-          <div className="flex flex-col gap-s2">
-            <span className={`text-body ${step.highlight ? "font-medium text-primary-600" : "text-text"}`}>
-              {step.shortLabel}
-            </span>
-            {step.track && (
-              <span className="text-badge font-mono uppercase text-text-meta">{step.track}</span>
-            )}
-            {step.proof && <span className="text-small text-dim">{step.proof}</span>}
-          </div>
+          <span className={`text-body font-medium ${step.highlight ? "text-primary-600" : "text-text"}`}>
+            {step.shortLabel}
+          </span>
+          {step.track && <span className="text-small text-dim">{step.track}</span>}
+          {step.proof && <span className="text-small text-dim">{step.proof}</span>}
         </li>
       ))}
     </ol>

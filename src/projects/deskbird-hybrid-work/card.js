@@ -3,7 +3,7 @@
 // spreads this object and loads with the detail route's chunk.
 import thumbnailImg from './Project-2.png';
 import thumbnailWebp from './Project-2.webp';
-import cardInterestPicker from './media/card-interest-picker.webp';
+import cardInterests from './media/card-interests.webp';
 
 export default {
   id: "deskbird-hybrid-work",
@@ -39,20 +39,20 @@ export default {
   // the evidence base and the format. The case-study header keeps the vote as
   // a stat of its own (`heroStats` in the data file).
   cardOutcome: {
-    en: "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into five design directions and three concepts, with deskbird's stakeholders selecting mine for high-fidelity prototyping.",
-    de: "Warum geht hybriden Teams der informelle Austausch verloren? Aus einer Umfrage mit 57 Personen und 6 Contextual Inquiries entstanden fünf Designrichtungen und daraus drei Konzepte; deskbirds Stakeholder wählten meines für den High-Fidelity-Prototyp.",
+    en: "A 57-person survey and 6 contextual inquiries led to three concepts; deskbird's stakeholders chose mine.",
+    de: "57 Befragte und 6 Contextual Inquiries führten zu drei Konzepten; deskbirds Stakeholder wählten meines.",
   },
   cardStats: [
     { value: "57", label: { en: "survey respondents", de: "Umfrageteilnehmende" } },
     { value: "6", label: { en: "contextual inquiries", de: "Contextual Inquiries" } },
     { value: "B2B SaaS", label: { en: "· Figma prototype", de: "· Figma-Prototyp" } },
   ],
-  cardImage: cardInterestPicker,
+  cardImage: cardInterests,
   // Alt text for the real artefact the homepage card shows.
   // The illustration shown on hover stays decorative (alt="").
   cardImageAlt: {
-    en: 'Interest picker from the hybrid-work concept: rounded chips for interests such as Running, Cinema, Travel, Foods and Hiking, each with a count of colleagues; Movies and Yoga are selected and filled in purple',
-    de: 'Interessen-Auswahl aus dem Hybrid-Work-Konzept: abgerundete Chips für Interessen wie Laufen, Kino, Reisen, Essen und Wandern, jeweils mit der Zahl der Kolleg:innen; Filme und Yoga sind ausgewählt und lila gefüllt',
+    en: 'The hybrid-work concept inside the deskbird app: an interests dialog over the weekly schedule, where people pick interests such as Movies and Yoga and see how many colleagues share them',
+    de: 'Das Hybrid-Work-Konzept in der deskbird-App: ein Interessen-Dialog über dem Wochenplan, in dem man Interessen wie Filme und Yoga auswählt und sieht, wie viele Kolleg:innen sie teilen',
   },
   thumbnail: thumbnailImg,
   thumbnailWebp,

@@ -3,11 +3,11 @@
 //
 // Structure, section by section, exactly as the reference lays it out:
 //
-//   hero      72px top / 88px bottom · text cols 1-7 · portrait cols 9-12
+//   hero      72px top / 32px bottom · text cols 1-7 · portrait cols 9-12
 //   work      88px · heading and context note, 56px below it the flagship
 //             cards, then the compact "More Experiments" rows
 //   about     88px · warm band, ruled top and bottom
-//             heading full width · bio cols 1-6 · timeline cols 8-12 ·
+//             heading full width · bio cols 1-9 · timeline full width ·
 //             expertise in three pipeline groups, 4 cols each
 //   build     48px · the colophon strip, on plain paper
 //   contact   88px · warm band, ruled top
@@ -45,7 +45,6 @@ function SectionHeading({ eyebrow, heading, note }) {
   const [ref, inView] = useInViewReveal({ amount: 0.2 });
   return (
     <div ref={ref} className={`${revealClass(inView)} taste-heading`} data-no-sketch="true" style={{ "--reveal-dur": "0.3s" }}>
-      <span className="taste-numeral" aria-hidden="true">{String(eyebrow).match(/^\d+/)?.[0]}</span>
       <p className="hand-kicker">{eyebrow}</p>
       <h2 className="text-h2 font-display font-bold text-text-display">{heading}</h2>
       {note && <p className="heading-note mt-s12 text-small text-dim">{note}</p>}
@@ -74,13 +73,13 @@ export default function Home() {
     <div className="w-full">
 
       {/* Hero — the one section the reference gives a different top pad. */}
-      <section id="Hero-Section" className="pb-s88" style={{ paddingTop: "var(--hero-pad-top)" }}>
+      <section id="Hero-Section" className="pb-s32" style={{ paddingTop: "var(--hero-pad-top)" }}>
         <Hero data={profileData} />
       </section>
 
       <section id="projects" className="section-pad scroll-mt-s56">
-        <div className="grid-12 mb-s56">
-          <div className="md:col-span-7">
+        <div className="grid-12 mb-s48">
+          <div className="md:col-span-12">
             <SectionHeading
               eyebrow={t("home.projects.kicker")}
               heading={t("projects.heading")}
@@ -94,11 +93,11 @@ export default function Home() {
             {flagship.map((project, i) => (
               <StackedProjectCard key={project.slug} project={project} index={i} />
             ))}
-            {comingSoon.map((project, i) => (
-              <ComingSoonRow key={project.slug} project={project} index={flagship.length + i} />
+            {comingSoon.map((project) => (
+              <ComingSoonRow key={project.slug} project={project} />
             ))}
             {secondary.length > 0 && (
-              <div className="pt-s48">
+              <div>
                 <div className="grid-12">
                   <h3 className="md:col-span-12 text-card-title font-display font-bold text-text border-t rule-t pt-s32">
                     {t("home.projects.more")}
@@ -119,10 +118,9 @@ export default function Home() {
         )}
       </section>
 
-      {/* About — the heading runs the full width above the content rather
-          than sitting in a sidebar beside it. Below it the bio takes cols
-          1-6 (the measure comes from the columns and not from a max-width)
-          and the timeline takes cols 8-12, wide enough for its proof lines. */}
+      {/* About: the bio, then the career as one row of five steps across the
+          full width, then the expertise. Each block uses the whole row, so
+          no column is left standing empty beside a longer one. */}
       <section
         id="about"
         className="section-pad scroll-mt-s56 bg-surface-warm border-y rule-tb"
@@ -131,10 +129,10 @@ export default function Home() {
           <div className="md:col-span-12 mb-s48">
             <SectionHeading eyebrow={t("home.about.kicker")} heading={t("about.heading")} />
           </div>
-          <div className="md:col-span-6">
+          <div className="md:col-span-9">
             <AboutBio data={profileData} />
           </div>
-          <div className="md:col-start-8 md:col-span-5 mt-s48 md:mt-0">
+          <div className="md:col-span-12 mt-s48">
             <CareerArc variant="compact" />
           </div>
           {/* Core expertise, grouped by the same three stages the hero's

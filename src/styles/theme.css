@@ -233,7 +233,6 @@
    longest date, "2022 – Present", is 14 characters, and at --fs-label in the
    widest mono this stack resolves to (Courier New, .600em) that is 101px.
    108px clears it without wrapping in any of the three faces. */
---timeline-date: 108px;
 
 /* Roles the reference does not set, kept for pages this pass does not
    re-render. Each is pinned to a value above rather than to a curve of
@@ -780,15 +779,15 @@
   .section-pad { padding-block: var(--section-pad); }
 
   /* ─────────────────────────────────────────────────────────────────────
-     CASE STUDY FIGURE — a fixed 4:3 box, the paper tint behind it, one
+     CASE STUDY FIGURE — a fixed 16:10 box, the paper tint behind it, one
      hairline around it, and object-fit: CONTAIN. Never cover: a UI
      screenshot may not be cropped by its container. The assets are already
-     cropped to the detail each plate names and already 4:3, so contain
+     cropped to the detail each plate names and already 16:10, so contain
      fills the box exactly (see scripts/generate-card-crops.mjs); an asset
      of any other ratio letterboxes onto the tint rather than losing an edge.
      ───────────────────────────────────────────────────────────────────── */
   /* ONE definition. Every plate on the page is this box and nothing else:
-     full width of its column, 4:3, 12px of padding, the paper tint behind,
+     full width of its column, 16:10, the paper tint behind,
      one hairline around, and the image contained inside it. Because the box
      is driven only by its own width and ratio, all three plates resolve to
      exactly the same height and the left column aligns down the list.
@@ -803,8 +802,7 @@
      text, and instruction text is not UI. */
   .card-figure {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    padding: var(--space-12);
+    aspect-ratio: 16 / 10;
     background: var(--color-paper-100);
     border: 1px solid transparent;
     overflow: hidden;
@@ -813,11 +811,8 @@
     display: block;
     width: 100%;
     height: 100%;
-    /* CONTAIN, never cover. The assets are cropped to a clean detail and
-       extended to 4:3 on this same paper tint by
-       scripts/generate-card-crops.mjs, so they fill the box without a
-       visible letterbox — and an asset of any other ratio would letterbox
-       rather than lose an edge. */
+    /* CONTAIN, never cover. The assets are made at this same 16:10 by
+       scripts/generate-card-crops.mjs, so they fill the box edge to edge. */
     object-fit: contain;
   }
 

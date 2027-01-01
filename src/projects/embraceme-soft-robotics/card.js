@@ -8,7 +8,7 @@
 // build (report Fig. 16), per the real-artefact card policy.
 import thumbnailImg from './Project-3.png';
 import thumbnailWebp from './Project-3.webp';
-import cardFinalBuild from './media/card-final-build.webp';
+import cardRobot from './media/card-robot.webp';
 
 export default {
   id: "embraceme-soft-robotics",
@@ -41,7 +41,7 @@ export default {
     en: "The hug delighted visitors — but without signifiers nobody could start one unprompted; the interaction, not the hardware, fell short.",
     de: "Die Umarmung begeisterte — doch ohne Signifier konnte niemand sie unaufgefordert beginnen; die Interaktion scheiterte, nicht die Hardware.",
   },
-  cardImage: cardFinalBuild,
+  cardImage: cardRobot,
   // Alt text for the real artefact the homepage card shows.
   // The illustration shown on hover stays decorative (alt="").
   cardImageAlt: {
