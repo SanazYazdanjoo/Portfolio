@@ -26,8 +26,6 @@ const de = {
   "home.contact.kicker": "03 · Kontakt aufnehmen",
   "home.projects.note": "Aktuelle Fallstudien aus Research und Engineering. Meine frühere Berufserfahrung in Frontend und QA (2015–2022) ist im Lebenslauf zusammengefasst.",
   "home.projects.more": "Weitere Experimente",
-  "home.career.academic": "Studium",
-  "home.career.industry": "Berufspraxis",
   "home.build.label": "Wie diese Website entstanden ist",
   "home.build.lead": "Von Grund auf entwickelt.",
   "home.build.body": "Gestaltet und umgesetzt mit React, Vite und Tailwind CSS.",

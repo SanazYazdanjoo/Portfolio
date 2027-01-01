@@ -1396,7 +1396,6 @@
           "en": "2010 – 2015",
           "de": "2010 – 2015"
         },
-        "track": "academic",
         "summary": {
           "en": "Built the technical foundation through a B.E. in Software Engineering: systems, software structure and turning requirements into working code.",
           "de": "Technisches Fundament im B.E. Software Engineering aufgebaut: Systeme, Softwarestruktur und die Übersetzung von Anforderungen in funktionierenden Code."
@@ -1425,7 +1424,6 @@
           "en": "2015 – 2019",
           "de": "2015 – 2019"
         },
-        "track": "industry",
         "proof": {
           "en": "Built & shipped 10+ production client websites",
           "de": "10+ Kundenwebsites entwickelt und live gebracht"
@@ -1459,7 +1457,6 @@
           "en": "2020 – 2022",
           "de": "2020 – 2022"
         },
-        "track": "industry",
         "proof": {
           "en": "Built manual acceptance-testing workflows & heuristic audits",
           "de": "Manuelle Abnahmetest-Workflows und heuristische Audits aufgebaut"
@@ -1496,7 +1493,6 @@
           "en": "2021 – 2026",
           "de": "2021 – 2026"
         },
-        "track": "academic",
         "summary": {
           "en": "Learned to answer those questions empirically through qualitative and quantitative research, controlled studies and usability evaluation.",
           "de": "Gelernt, diese Fragen empirisch zu beantworten — mit qualitativer und quantitativer Forschung, kontrollierten Studien und Usability-Evaluation."
@@ -1527,7 +1523,6 @@
           "en": "2024 – Present",
           "de": "2024 – heute"
         },
-        "track": "industry",
         "proof": {
           "en": "Digitalising internal workflows & building React tools",
           "de": "Interne Workflows digitalisieren und React-Tools entwickeln"

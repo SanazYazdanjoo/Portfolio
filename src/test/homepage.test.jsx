@@ -41,11 +41,11 @@ describe("homepage", () => {
     expect(smartHome.href).toBe("/projects/smart-home-control");
   });
 
-  it("marks each career entry Academic or Industry, with a proof line on industry ones", () => {
+  it("lists the career steps with a proof line on the jobs, without Academic or Industry labels", () => {
     const { container } = renderWithProviders(<Home />);
     const about = within(container.querySelector("#about"));
-    expect(about.getAllByText(en["home.career.academic"])).toHaveLength(2);
-    expect(about.getAllByText(en["home.career.industry"])).toHaveLength(3);
+    expect(container.querySelectorAll("#about ol > li")).toHaveLength(5);
+    expect(about.queryByText(/^(Academic|Industry)$/)).toBeNull();
     expect(about.getByText("Built & shipped 10+ production client websites")).toBeInTheDocument();
   });
 
