@@ -6,11 +6,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useInViewReveal, revealClass } from "../hooks/useReveal";
-import { useTranslation } from "../context/LanguageContext";
-import { HandArrow } from "./HandArrow";
 
 export function CompactProjectCard({ project }) {
-  const { t } = useTranslation();
   const [ref, inView] = useInViewReveal({ amount: 0.05 });
   // The real artefact when there is one, like the cards above it.
   const figure = project.cardImage || project.thumbnailWebp || project.thumbnail;
@@ -50,13 +47,6 @@ export function CompactProjectCard({ project }) {
         {project.cardOutcome && (
           <p className="text-body text-text">{project.cardOutcome}</p>
         )}
-        <span
-          aria-hidden="true"
-          className="mt-s8 text-cta font-medium uppercase text-primary-600 inline-flex items-center gap-s8"
-        >
-          {t("project.card.readCaseStudy")}
-          <HandArrow />
-        </span>
       </div>
     </article>
   );

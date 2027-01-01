@@ -84,7 +84,7 @@ const MOTION_RULES = [
 // is where the glyph works today; "bench" glyphs are drawn and waiting so a
 // future control never has to reach for a library icon.
 const GLYPH_SPECIMENS = [
-  { name: "HandArrow", el: <HandArrow />, job: "Hero CTA, every “Read case study”" },
+  { name: "HandArrow", el: <HandArrow />, job: "Hero CTA, “View projects” and similar links" },
   { name: "HandArrow up-right", el: <HandArrow direction="up-right" />, job: "External links: LinkedIn, GitHub, CV" },
   { name: "HandArrow back", el: <HandArrow direction="back" />, job: "“All projects”, back links" },
   { name: "HandBubbleTail", el: <HandBubbleTail />, job: "Hero: the portrait's speech bubble" },

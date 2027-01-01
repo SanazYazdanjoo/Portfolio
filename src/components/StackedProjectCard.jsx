@@ -2,7 +2,7 @@
 //
 //   article   grid-12, 48px top and bottom, one hairline above
 //   figure    cols 1-5   — fixed 4:3, paper tint, 1px border, CONTAIN
-//   text      cols 6-12  — num/badge, title, meta, outcome, tags, CTA
+//   text      cols 6-12  — num/badge, title, meta, outcome, tags
 //
 // Every card has the same anatomy: there is no lead variant and no
 // text-only variant, so every title starts on the same x-axis and no grid
@@ -19,7 +19,6 @@ import { Link } from "react-router-dom";
 import { useInViewReveal, revealClass } from "../hooks/useReveal";
 import { useTranslation } from "../context/LanguageContext";
 import { SkillTagRow } from "./SkillTagRow";
-import { HandArrow } from "./HandArrow";
 
 export function StackedProjectCard({ project, index }) {
   const [illustrationSrc, setIllustrationSrc] = useState(
@@ -136,6 +135,8 @@ export function StackedProjectCard({ project, index }) {
           )}
         </div>
 
+        {/* The stretched title link is the card's one control: it covers the
+            figure and the text, so the card carries no separate link line. */}
         <h3 className="text-card-title font-display font-bold text-text">
           <Link to={`/projects/${project.id}`} className="stretched-link focus-ring">
             {project.title}
@@ -164,15 +165,6 @@ export function StackedProjectCard({ project, index }) {
         )}
 
         <SkillTagRow tags={tags} className="mt-s8" />
-
-        {/* Visual affordance only — the stretched title link is the control. */}
-        <span
-          aria-hidden="true"
-          className="mt-s12 text-cta font-medium uppercase text-primary-600 inline-flex items-center gap-s8"
-        >
-          {isInProgress ? t("project.card.readInProgress") : t("project.card.readCaseStudy")}
-          <HandArrow />
-        </span>
       </div>
     </article>
   );

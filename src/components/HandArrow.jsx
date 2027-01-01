@@ -1,6 +1,6 @@
 // The hand-drawn arrow, in three directions.
 //
-//   forward   the hero's primary button, every "Read case study" link
+//   forward   the hero's primary button, "View projects" and similar links
 //   up-right  the external-link mark on LinkedIn, GitHub, CV, View source
 //   back      "All projects", the prev half of prev/next case-study nav
 //

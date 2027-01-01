@@ -33,7 +33,7 @@ const en = {
   "home.career.industry": "Industry",
   "home.build.label": "How this site was built",
   "home.build.lead": "Built from scratch.",
-  "home.build.body": "Designed and engineered with React, Vite, and Tailwind CSS—no templates or site builders.",
+  "home.build.body": "Designed and engineered with React, Vite, and Tailwind CSS.",
   "home.build.link": "Inspect the source on GitHub",
   "projects.title": "Projects",
   "projects.viewProject": "View Case Study",
@@ -404,8 +404,6 @@ const en = {
   "project.nav.label": "Project navigation",
   "project.nav.previous": "Previous project",
   "project.nav.next": "Next project",
-  "project.card.readCaseStudy": "Read case study",
-  "project.card.readInProgress": "Read work in progress",
 
   // Project detail — figure viewer chrome
   "project.media.playVideo": "Play video",
