@@ -1,5 +1,5 @@
 // One ink line above Core expertise: it starts in loose loops around paper
-// forms, relaxes, and ends as a straight line into a ticked box. Its three
+// forms and open questions, relaxes, and ends as a straight line into a ticked box. Its three
 // stretches sit over the three expertise columns.
 //
 // The ink is a filled ribbon, like every drawn mark on the site. To draw it
@@ -40,6 +40,9 @@ function Drawing({ art, id, className }) {
     >
       {art.paper.map((s, i) => (
         <Stroke key={i} stroke={s} id={`${id}-p${i}`} delay={0.06 * i} duration={0.45} />
+      ))}
+      {art.marks.map((s, i) => (
+        <Stroke key={i} stroke={s} id={`${id}-m${i}`} delay={0.9 + 0.2 * i} duration={0.3} />
       ))}
       <Stroke stroke={art.line} id={`${id}-l`} delay={0.35} duration={2.4} />
       <Stroke stroke={art.box} id={`${id}-b`} delay={2.5} duration={0.45} />
