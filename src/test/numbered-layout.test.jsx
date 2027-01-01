@@ -74,17 +74,17 @@ describe("numbered case-study layout", () => {
     }
   });
 
-  it("keeps the AI disclosure and the image credit in section 04, not in the header", () => {
+  it("keeps the AI disclosure and the image credit at the end of the page, not in the header", () => {
     const { container } = render();
-    const engineering = within(container.querySelector("#prototype"));
-    expect(engineering.getByText(ibs.aiAssistance.en)).toBeInTheDocument();
-    expect(engineering.getByText(/Google Gemini/)).toBeInTheDocument();
+    const closing = within(container.querySelector("#results"));
+    expect(closing.getByText(ibs.aiAssistance.en)).toBeInTheDocument();
+    expect(closing.getByText(/Google Gemini/)).toBeInTheDocument();
     expect(container.querySelector(".cs-header").textContent).not.toContain(ibs.aiAssistance.en);
   });
 
   it("keeps every skill tag on the page", () => {
     const { container } = render();
-    const section = container.querySelector("#prototype [data-block='skills']");
+    const section = container.querySelector("#results [data-block='skills']");
     for (const tag of ibs.tags) expect(within(section).getByText(tag)).toBeInTheDocument();
   });
 
@@ -127,7 +127,7 @@ describe("numbered case-study layout", () => {
 
   it("lists the skills as text links, not chips", () => {
     const { container } = render();
-    const skills = container.querySelector("#prototype [data-block='skills']");
+    const skills = container.querySelector("#results [data-block='skills']");
     expect(skills.querySelectorAll("li")).toHaveLength(ibs.tags.length);
     expect(skills.querySelector(".rule-pill")).toBeNull();
   });
@@ -145,5 +145,34 @@ describe("numbered case-study layout", () => {
     expect(bands).toHaveLength(1);
     expect(bands[0].querySelectorAll("[data-embed-gate]")).toHaveLength(1);
     expect(within(bands[0]).getByRole("link", { name: /open live demo/i })).toBeInTheDocument();
+  });
+
+  it("shows results and limits before the demo and the technical details", () => {
+    const { container } = render();
+    const text = container.querySelector("article").textContent;
+    const at = (s) => text.indexOf(s);
+    expect(at("94/120")).toBeGreaterThan(-1);
+    expect(at("94/120")).toBeLessThan(at("Limits of the evidence"));
+    expect(at("Limits of the evidence")).toBeLessThan(at("Try the web version"));
+    expect(at("Try the web version")).toBeLessThan(at("Tech stack"));
+    expect(container.querySelector(".cs-metrics").textContent).toContain("94/120");
+  });
+
+  it("shows each replaced artefact as its own before and after pair", () => {
+    const { container } = render();
+    const pairs = container.querySelectorAll(".cs-pair");
+    expect(pairs).toHaveLength(4);
+    for (const pair of pairs) {
+      expect(pair.querySelectorAll("figure img")).toHaveLength(2);
+      expect(pair.textContent).toMatch(/Still open:/);
+    }
+  });
+
+  it("gives every note on the top picture its own phone crop", () => {
+    for (const callout of ibs.heroCallouts) expect(callout.phone).toBeTruthy();
+    const { container } = render();
+    const notes = container.querySelectorAll(".cs-product-hero figcaption li");
+    expect(notes).toHaveLength(ibs.heroCallouts.length);
+    for (const note of notes) expect(note.querySelector("img")).toHaveClass("md:hidden");
   });
 });

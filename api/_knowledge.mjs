@@ -745,8 +745,8 @@ export default {
      "label": "actors in the old process, role views in the web version"
     },
     {
-     "value": "1",
-     "label": "shared rule engine: live calculation with a visible formula"
+     "value": "94/120",
+     "label": "comparable amounts matched the old Excel files to the cent; this shows correct calculation, not time saved"
     }
    ],
    "pageSections": [

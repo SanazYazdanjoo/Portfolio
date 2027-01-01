@@ -4,7 +4,7 @@
 // this layout. Detail a first-pass reader does not need goes into a `fold`
 // beside the point it supports, or to the MethodologyAppendix at the end.
 //
-// Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, palette, columns, facts,
+// Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, pairs, palette, columns, facts,
 // skills, chain, prose, fold (other blocks behind one labelled toggle). An unknown type throws in tests (projects.test.js)
 // rather than rendering nothing.
 
@@ -12,6 +12,8 @@ import { useId } from "react";
 import { Link } from "react-router-dom";
 import SectionMedia from "../SectionMedia";
 import { useTranslation } from "../../context/LanguageContext";
+import { HandArrow } from "../../components/HandArrow";
+import { NewTabHint } from "../../components/NewTabHint";
 import { getSkillFilterHref } from "../../utils/skillEvidence";
 import { Disclosure, firstSentence } from "./Calm";
 import { EvidenceChain } from "./EvidenceChain";
@@ -83,10 +85,48 @@ function DecisionBlock({ block }) {
           )}
         </dl>
       </div>
-      <div className={`cs-decision-media ${block.layout === "stacked" ? "cs-stage" : ""}`}>
-        <SectionMedia items={block.figures} flat />
-      </div>
+      {block.figures?.length > 0 && (
+        <div className={`cs-decision-media ${block.layout === "stacked" ? "cs-stage" : ""}`}>
+          <SectionMedia items={block.figures} flat />
+        </div>
+      )}
     </article>
+  );
+}
+
+// Before/after pairs: two pictures side by side at a readable size, with what
+// changed and what is still open in text, not inside the picture.
+function PairsBlock({ block }) {
+  const { t } = useTranslation();
+  return (
+    <div>
+      <BlockTitle>{block.title}</BlockTitle>
+      {block.text && <p className="m-0 max-w-[62ch] text-base leading-relaxed text-text-meta">{block.text}</p>}
+      {block.pairs.map((pair) => (
+        <section key={pair.title} className="cs-pair" aria-label={pair.title}>
+          <h4 className="m-0 mb-2 font-display text-lg font-extrabold tracking-tight text-text">{pair.title}</h4>
+          <p className="m-0 max-w-[68ch] text-base leading-relaxed text-text">{pair.text}</p>
+          {pair.open && (
+            <p className="m-0 mt-2 max-w-[68ch] text-base leading-relaxed text-text-meta">
+              <strong className="font-bold text-text">{t("project.blocks.open")}:</strong> {pair.open}
+            </p>
+          )}
+          <SectionMedia items={pair.figures} flat />
+        </section>
+      ))}
+      {block.link && (
+        <a
+          href={block.link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="no-print mt-8 inline-flex items-center gap-1 text-sm font-bold text-primary-600 hover:text-primary-500 focus-ring"
+        >
+          {block.link.label}
+          <HandArrow direction="up-right" className="h-3 w-3" />
+          <NewTabHint />
+        </a>
+      )}
+    </div>
   );
 }
 
@@ -204,6 +244,7 @@ const RENDERERS = {
   quotes: ({ meta }) => <VerbatimList verbatims={meta.verbatims} />,
   stats: ({ block }) => <MetricsStrip metrics={block.items} title={block.title} intro={block.intro} soft />,
   decision: DecisionBlock,
+  pairs: PairsBlock,
   palette: PaletteBlock,
   columns: ColumnsBlock,
   facts: FactsBlock,

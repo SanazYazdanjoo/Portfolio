@@ -22,10 +22,21 @@ import webOverview from './web-overview.webp';
 import umlPreview from './UML-preview.png';
 import fiveW1HFrame from './5W1H.png';
 import stakeholderMap from './Stakeholders.png';
-import personaPreview from './Persona-preview.png';
+import roleProfilesEn from './role-profiles-en.webp';
+import roleProfilesDe from './role-profiles-de.webp';
 import designSystemSheet from './IBS-Design-System.png';
 import architectureDiagram from './App-Architecture-Simplified.png';
 import beforeAfterArtefacts from './before-after.webp';
+import trackerBefore from './tracker-before.webp';
+import trackerAfter from './tracker-after.webp';
+import attendanceBefore from './attendance-before.webp';
+import attendanceAfter from './attendance-after.webp';
+import formBefore from './form-before.webp';
+import formAfter from './form-after.webp';
+import submissionBefore from './submission-before.webp';
+import submissionAfter from './submission-after.webp';
+import overviewAmount from './overview-amount.webp';
+import overviewWaiting from './overview-waiting.webp';
 import architectureGuarantees from './architecture-guarantees.png';
 import processStrip from './process-sketch-wireframe-shipped.svg';
 // Same wireframe as wireframe-attendance-month.png, greys darkened so it reads
@@ -38,6 +49,10 @@ const DEMO_DATA = { en: 'Desktop app, German interface, invented demo data', de:
 
 // Every still figure on the page is shown whole (no crop fade) at full width.
 const still = (figure) => ({ type: 'image', span: 2, uncropped: true, ...figure });
+
+// The two halves of a before/after pair.
+const before = (src, alt) => still({ src, alt, span: 1, caption: { en: 'Before', de: 'Vorher' } });
+const after = (src, alt) => still({ src, alt, span: 1, caption: { en: 'After', de: 'Nachher' } });
 
 // Third-party embeds. SectionMedia loads them only after a click; `preview`
 // is our own static image, shown above the consent gate.
@@ -172,22 +187,26 @@ export const projectData = {
     en: 'Web version, monthly overview. German interface, invented demo data.',
     de: 'Web-Version, Monatsübersicht mit erfundenen Demodaten.',
   },
-  // x / y: position of the pin on the screenshot, in percent.
+  // x / y: position of the pin on the screenshot, in percent. `phone`: the same
+  // spot cut out of the screenshot, shown instead of it on a phone.
   heroCallouts: [
     {
       x: 45.1, y: 31,
       title: { en: 'Missing documents stand out', de: 'Fehlende Belege fallen auf' },
       text: { en: 'Each person’s proofs are checked in their row.', de: 'Die Nachweise jeder Person stehen geprüft in ihrer Zeile.' },
+      phone: trackerAfter,
     },
     {
       x: 73, y: 31,
       title: { en: 'Unknown is never zero', de: 'Unbekannt ist nie null' },
       text: { en: 'Without attendance the amount stays open and shows “?”.', de: 'Ohne Anwesenheit bleibt der Betrag offen und zeigt „?“.' },
+      phone: overviewAmount,
     },
     {
       x: 94.1, y: 27.8,
       title: { en: 'Waiting time is visible', de: 'Die Liegezeit ist sichtbar' },
       text: { en: 'Status and days waiting sit side by side.', de: 'Status und Wartetage stehen nebeneinander.' },
+      phone: overviewWaiting,
     },
   ],
   heroStats: [
@@ -203,8 +222,11 @@ export const projectData = {
       label: { en: 'actors in the old process, role views in the web version', de: 'Akteure im alten Prozess, Rollenansichten in der Web-Version' },
     },
     {
-      value: '1',
-      label: { en: 'shared rule engine: live calculation with a visible formula', de: 'gemeinsames Regelwerk: Live-Berechnung mit sichtbarer Formel' },
+      value: '94/120',
+      label: {
+        en: 'comparable amounts matched the old Excel files to the cent; this shows correct calculation, not time saved',
+        de: 'vergleichbare Beträge stimmten auf den Cent mit den alten Excel-Dateien überein; das zeigt richtiges Rechnen, keine Zeitersparnis',
+      },
     },
   ],
   heroTags: [
@@ -225,8 +247,8 @@ export const projectData = {
   },
 
   stage: {
-    en: 'Desktop app · tested with real data',
-    de: 'Desktop-App · mit echten Daten getestet',
+    en: 'Desktop app + web demo',
+    de: 'Desktop-App + Web-Demo',
   },
   timeline: {
     en: '2026 · ongoing',
@@ -349,12 +371,12 @@ export const projectData = {
             type: 'figures',
             figures: [
               still({
-                src: personaPreview,
+                src: { en: roleProfilesEn, de: roleProfilesDe },
                 href: `${DOCS}/Personas/Persona.html`,
                 scrollX: true,
                 title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
                 description: {
-                  en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it.',
+                  en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it. Quotes are translated from German.',
                   de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
                 },
                 alt: {
@@ -455,25 +477,92 @@ export const projectData = {
           en: 'The final payment step is still manual, and confirmation after submission is only partly built.',
           de: 'Der letzte Schritt, die Auszahlung, ist weiterhin manuell, und die Bestätigung nach dem Einreichen ist nur teilweise umgesetzt.',
         },
-        figures: [
-          still({
-            src: beforeAfterArtefacts,
-            scrollX: true,
-            title: { en: 'Before and after: four real artefacts', de: 'Vorher und nachher: vier echte Artefakte' },
-            description: {
-              en: 'Tracker, attendance list, reimbursement form and document submission, each beside the screen that replaces it. Open gaps are marked in the figure. The app screens show the current web version with fictional data.',
-              de: 'Tracker, Anwesenheitsliste, Erstattungsformular und Einreichung, jeweils neben der Oberfläche, die sie ersetzt. Offene Lücken sind in der Abbildung markiert (Beschriftung auf Englisch). Die App-Ansichten zeigen die aktuelle Web-Version mit fiktiven Daten.',
+      },
+      {
+        type: 'pairs',
+        title: { en: 'Before and after: four real artefacts', de: 'Vorher und nachher: vier echte Artefakte' },
+        text: {
+          en: 'The old artefacts are real, with names and signatures blurred. The app screens show the web version in German with invented data.',
+          de: 'Die alten Artefakte sind echt, Namen und Unterschriften sind unkenntlich gemacht. Die App-Ansichten zeigen die Web-Version mit erfundenen Daten.',
+        },
+        pairs: [
+          {
+            title: { en: 'The tracker', de: 'Der Tracker' },
+            text: {
+              en: 'Missing documents were tracked on sticky notes and in folder names. Now each one is named in the person’s row.',
+              de: 'Fehlende Belege standen auf Haftnotizen und in Ordnernamen. Jetzt ist jeder in der Zeile der Person benannt.',
             },
-            alt: {
-              en: 'Four-row before-and-after comparison pairing the old tracker, attendance list, reimbursement form and submission channel with the screens that replace them',
-              de: 'Vierzeiliger Vorher-Nachher-Vergleich von Tracker, Anwesenheitsliste, Erstattungsformular und Einreichungskanal mit den Oberflächen, die sie ersetzen',
+            open: { en: 'The app does not yet learn when a claim is paid.', de: 'Die App erfährt noch nicht, wann ein Antrag ausgezahlt ist.' },
+            figures: [
+              before(trackerBefore, {
+                en: 'The old Excel tracker: a dense sheet with colour-coded cells, names blurred',
+                de: 'Der alte Excel-Tracker: eine dichte Tabelle mit farbig markierten Zellen, Namen unkenntlich',
+              }),
+              after(trackerAfter, {
+                en: 'Overview in the app: one row per participant, with each document marked as present or missing',
+                de: 'Übersicht in der App: eine Zeile pro Person, jeder Beleg als vorhanden oder fehlend markiert',
+              }),
+            ],
+          },
+          {
+            title: { en: 'The attendance list', de: 'Die Anwesenheitsliste' },
+            text: {
+              en: 'Signed paper lists often arrived after the deadline, with corrections in three pen colours. Now attendance is recorded once and feeds the calculation.',
+              de: 'Unterschriebene Papierlisten kamen oft nach der Frist, mit Korrekturen in drei Stiftfarben. Jetzt wird die Anwesenheit einmal erfasst und fließt in die Berechnung ein.',
             },
-            caption: {
-              en: 'Solved: hand-copied lists and forms. Still open: final payment status, notice after submission',
-              de: 'Gelöst: von Hand übertragene Listen und Formulare. Noch offen: finaler Auszahlungsstatus, Nachricht nach dem Einreichen',
+            open: { en: 'A medical certificate that arrives late is still entered by hand.', de: 'Eine spät eingereichte Krankschreibung wird weiterhin von Hand nachgetragen.' },
+            figures: [
+              before(attendanceBefore, {
+                en: 'Photo of a paper attendance list with ticks, crosses and handwritten corrections, names blurred',
+                de: 'Foto einer Anwesenheitsliste auf Papier mit Häkchen, Kreuzen und handschriftlichen Korrekturen, Namen unkenntlich',
+              }),
+              after(attendanceAfter, {
+                en: 'Attendance month in the app: one mark per half-day and the monthly total for each person',
+                de: 'Anwesenheitsmonat in der App: ein Zeichen pro halbem Tag und die Monatssumme pro Person',
+              }),
+            ],
+          },
+          {
+            title: { en: 'The form', de: 'Das Formular' },
+            text: {
+              en: 'Amounts and dates were written in by hand. Now the form is filled from stored data once four checks have passed.',
+              de: 'Beträge und Daten wurden von Hand eingetragen. Jetzt füllt sich das Formular aus gespeicherten Daten, sobald vier Prüfungen bestanden sind.',
             },
-          }),
+            open: { en: 'It is still signed on paper.', de: 'Unterschrieben wird weiterhin auf Papier.' },
+            figures: [
+              before(formBefore, {
+                en: 'Photo of the printed reimbursement form with empty lines to fill in by pen, personal details blurred',
+                de: 'Foto des gedruckten Abrechnungsformulars mit leeren Zeilen zum Ausfüllen, persönliche Angaben unkenntlich',
+              }),
+              after(formAfter, {
+                en: 'The same form generated by the app, with an invented person, the ticket price, the attendance deduction and the total filled in',
+                de: 'Dasselbe Formular aus der App, ausgefüllt mit erfundener Person, Ticketpreis, Abzug für Anwesenheit und Gesamtbetrag',
+              }),
+            ],
+          },
+          {
+            title: { en: 'The submission', de: 'Die Einreichung' },
+            text: {
+              en: 'None of the six survey respondents used the shared cloud folder; they sent e-mails or paper. Now there is one way in, and the status of the claim is visible.',
+              de: 'Niemand der sechs Befragten nutzte den gemeinsamen Cloud-Ordner; sie schickten E-Mails oder Papier. Jetzt gibt es einen Weg, und der Status des Antrags ist sichtbar.',
+            },
+            open: { en: 'Confirmation after submitting is only partly built.', de: 'Die Bestätigung nach dem Einreichen ist nur teilweise umgesetzt.' },
+            figures: [
+              before(submissionBefore, {
+                en: 'The shared cloud folder with a generic upload menu and no claim status',
+                de: 'Der gemeinsame Cloud-Ordner mit allgemeinem Upload-Menü und ohne Antragsstatus',
+              }),
+              after(submissionAfter, {
+                en: 'Participant view in the app: 63.00 euros on the way, the steps from submitted to paid, and the attendance of the month',
+                de: 'Ansicht für Teilnehmende in der App: 63,00 Euro unterwegs, die Schritte von eingereicht bis ausgezahlt und die Anwesenheit des Monats',
+              }),
+            ],
+          },
         ],
+        link: {
+          href: beforeAfterArtefacts,
+          label: { en: 'Open the full figure with all notes', de: 'Gesamte Abbildung mit allen Anmerkungen öffnen (auf Englisch)' },
+        },
       },
     ],
 
@@ -615,22 +704,6 @@ export const projectData = {
           },
         ],
       },
-      { type: 'showcase', figures: [LIVE_DEMO] },
-      {
-        type: 'facts',
-        items: [
-          { label: { en: 'Tech stack', de: 'Tech-Stack' }, value: TECH_STACK },
-          { label: { en: 'AI assistance', de: 'KI-Unterstützung' }, value: AI_ASSISTANCE },
-          {
-            label: { en: 'Image credit', de: 'Bildnachweis' },
-            value: {
-              en: 'The illustration on this project’s card was generated with Google Gemini. The app screens on this page are real.',
-              de: 'Die Illustration auf der Projektkarte wurde mit Google Gemini generiert. Die App-Oberflächen auf dieser Seite sind echt.',
-            },
-          },
-        ],
-      },
-      { type: 'skills', title: { en: 'All skills used', de: 'Alle eingesetzten Fähigkeiten' } },
     ],
 
     results: [
@@ -696,6 +769,23 @@ export const projectData = {
           },
         ],
       },
+      // The demo and the technical details close the page, after the results.
+      { type: 'showcase', figures: [LIVE_DEMO] },
+      {
+        type: 'facts',
+        items: [
+          { label: { en: 'Tech stack', de: 'Tech-Stack' }, value: TECH_STACK },
+          { label: { en: 'AI assistance', de: 'KI-Unterstützung' }, value: AI_ASSISTANCE },
+          {
+            label: { en: 'Image credit', de: 'Bildnachweis' },
+            value: {
+              en: 'The illustration on this project’s card was generated with Google Gemini. The app screens on this page are real.',
+              de: 'Die Illustration auf der Projektkarte wurde mit Google Gemini generiert. Die App-Oberflächen auf dieser Seite sind echt.',
+            },
+          },
+        ],
+      },
+      { type: 'skills', title: { en: 'All skills used', de: 'Alle eingesetzten Fähigkeiten' } },
     ],
   },
 
