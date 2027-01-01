@@ -105,7 +105,6 @@ describe("project page on a phone", () => {
   it("mounts no scroll-spy and no scroll-progress bar", () => {
     renderWithProviders(<ProjectTemplate meta={projectData} />);
     expect(spyObservers()).toHaveLength(0);
-    // The progress bar portals to <body> as a fixed strip driven by scaleX.
     expect(document.body.querySelector(".fixed.top-0.h-\\[5px\\]")).toBeNull();
   });
 
@@ -139,9 +138,9 @@ describe("project page on a phone", () => {
 describe("project page on a desktop", () => {
   beforeEach(() => stubViewport({ mobile: false }));
 
-  it("keeps the scroll-spy and the progress bar", () => {
+  it("keeps the scroll-spy and leaves the progress line to MotionEffects", () => {
     renderWithProviders(<ProjectTemplate meta={projectData} />);
     expect(spyObservers()).toHaveLength(1);
-    expect(document.body.querySelector(".fixed.top-0.h-\\[5px\\]")).not.toBeNull();
+    expect(document.body.querySelector(".fixed.top-0.h-\\[5px\\]")).toBeNull();
   });
 });
