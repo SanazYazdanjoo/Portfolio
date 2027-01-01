@@ -1,7 +1,7 @@
 // Static (non-expanding) list row for the Projects page's List view. Same
-// data and domain-spine language as StackedProjectCard, but a single row
-// that routes straight to the case study instead of a hover-to-expand
-// panel.
+// data as StackedProjectCard, but a single row that routes straight to the
+// case study instead of a hover-to-expand panel. Only the line between rows:
+// a second line down the left side read as a half-open box.
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
@@ -15,13 +15,6 @@ import { EASE } from "../utils/motion";
 import { EARLY_VIEWPORT, SETTLED, settleFrom } from "../utils/reveal";
 
 
-const DOMAIN_SPINES = {
-  attention:     "var(--primary)",
-  collaboration: "var(--highlight)",
-  affective:     "var(--secondary)",
-  _default:      "var(--blush)",
-};
-
 export function ProjectListRow({ project, index }) {
   const [imgError, setImgError] = useState(false);
   const reduce = useReducedMotion();
@@ -33,7 +26,6 @@ export function ProjectListRow({ project, index }) {
   if (!project || project.status === "coming-soon" || !project.id) return null;
 
   const isInProgress = project.status === "in-progress";
-  const spine = DOMAIN_SPINES[project.domain] || DOMAIN_SPINES._default;
   // Real work before illustration; the illustration covers projects without one.
   const image = project.cardImage || project.thumbnail;
   const hasImage = image && !imgError;
@@ -54,19 +46,8 @@ export function ProjectListRow({ project, index }) {
     >
       <Link
         to={`/projects/${project.id}`}
-        style={{ "--row-spine": spine }}
-        className="group relative flex flex-col sm:flex-row items-start sm:items-center gap-4 md:gap-8 pl-6 pr-4 md:px-8 py-6 bg-bg border-t rule-t
- transition-colors duration-200 hover:bg-primary/[0.03] outline-none focus-ring"
+        className="group relative flex flex-col sm:flex-row items-start sm:items-center gap-4 md:gap-8 px-1 md:pr-8 py-6 bg-bg border-t rule-t transition-colors duration-200 hover:bg-primary/[0.03] outline-none focus-ring"
       >
-        {/* Domain spine — neutral at rest, fills with its color on hover so
-            the color reads as a hover affordance, not a permanent decoration.
-            Colour only: the width is fixed, like every other stroke here. */}
-        <span
-          aria-hidden="true"
-          className="absolute left-0 top-0 bottom-0 w-[5px] bg-border rule-stroke-v transition-colors duration-200
-                     group-hover:bg-[var(--row-spine)]"
-        />
-
         <span className="font-mono text-xs font-bold text-primary-600 tabular-nums shrink-0 self-start mt-1">
           {String(index + 1).padStart(2, "0")}
         </span>
