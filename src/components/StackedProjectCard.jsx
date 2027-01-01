@@ -10,10 +10,9 @@
 // the reference's own plate in cols 1-5 — the same box, carrying the crop
 // the plate specifies — rather than collapsing the column.
 //
-// The figure uses the illustrated project thumbnail as its first impression.
-// On fine-pointer hover, or keyboard focus within the card, it dissolves into
-// the real project artefact with a gentle settling motion. Touch devices never
-// depend on this preview: they keep the illustration and navigate on tap.
+// The figure shows the real project artefact: a screen, a chart, a prototype.
+// On fine-pointer hover it dissolves into the drawn illustration. Touch and
+// keyboard readers keep the artefact, which is the part that is evidence.
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
@@ -27,8 +26,7 @@ export function StackedProjectCard({ project, index }) {
     project?.thumbnailWebp || project?.thumbnail || null
   );
   const [artefactAvailable, setArtefactAvailable] = useState(Boolean(project?.cardImage));
-  const [pointerPreview, setPointerPreview] = useState(false);
-  const [focusPreview, setFocusPreview] = useState(false);
+  const [hovered, setHovered] = useState(false);
   const { t } = useTranslation();
   const [ref, inView] = useInViewReveal({ amount: 0.05 });
 
@@ -36,12 +34,12 @@ export function StackedProjectCard({ project, index }) {
 
   const isInProgress = project.status === "in-progress";
   const artefact = artefactAvailable ? project.cardImage : null;
-  const figure = illustrationSrc || artefact;
-  const canPreviewArtefact = Boolean(illustrationSrc && artefact);
-  const showArtefact = canPreviewArtefact && (pointerPreview || focusPreview);
+  const figure = artefact || illustrationSrc;
+  const canSwap = Boolean(illustrationSrc && artefact);
+  const showIllustration = !artefact || (canSwap && hovered);
   const tags = project.cardTags || [];
   const meta = [project.year, project.context, project.role].filter(Boolean);
-  const previewTransition = {
+  const swapTransition = {
     transitionProperty: "opacity, transform",
     transitionDuration: "1400ms",
     transitionTimingFunction: "var(--timing-smooth)",
@@ -52,17 +50,7 @@ export function StackedProjectCard({ project, index }) {
     Boolean(window.matchMedia?.("(hover: hover) and (pointer: fine)")?.matches);
 
   const handleMouseEnter = () => {
-    if (canPreviewArtefact && supportsFineHover()) setPointerPreview(true);
-  };
-
-  const handleMouseLeave = () => setPointerPreview(false);
-
-  const handleFocusCapture = () => {
-    if (canPreviewArtefact) setFocusPreview(true);
-  };
-
-  const handleBlurCapture = (event) => {
-    if (!event.currentTarget.contains(event.relatedTarget)) setFocusPreview(false);
+    if (canSwap && supportsFineHover()) setHovered(true);
   };
 
   const handleIllustrationError = () => {
@@ -83,9 +71,7 @@ export function StackedProjectCard({ project, index }) {
       style={{ "--reveal-delay": `${Math.min(index, 2) * 0.05}s` }}
       className={`${revealClass(inView)} grid-12 relative group py-s48 border-t rule-t`}
       onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      onFocusCapture={handleFocusCapture}
-      onBlurCapture={handleBlurCapture}
+      onMouseLeave={() => setHovered(false)}
     >
       {/* A card with no asset renders no figure column and no plate. Its text
           takes all twelve columns rather than leaving cols 1-5 standing
@@ -95,7 +81,23 @@ export function StackedProjectCard({ project, index }) {
         <div className="md:col-span-5 taste-card-figure" data-card-figure>
           <div className="card-figure rule-frame-in">
             <div className="relative w-full h-full">
-              {illustrationSrc ? (
+              {artefact && (
+                <img
+                  src={artefact}
+                  /* Real project artefact: described, unlike the illustration. */
+                  alt={project.cardImageAlt || ""}
+                  loading="lazy"
+                  onError={() => setArtefactAvailable(false)}
+                  style={swapTransition}
+                  className={`block w-full h-full object-contain motion-reduce:transform-none ${
+                    showIllustration
+                      ? "opacity-0 scale-[0.97] -translate-y-[4px]"
+                      : "opacity-100 scale-100 translate-y-0"
+                  }`}
+                />
+              )}
+
+              {illustrationSrc && (
                 <img
                   src={illustrationSrc}
                   /* Decorative: the title beside it already names the case study. */
@@ -103,36 +105,9 @@ export function StackedProjectCard({ project, index }) {
                   loading="lazy"
                   decoding="async"
                   onError={handleIllustrationError}
-                  style={previewTransition}
-                  className={`block w-full h-full object-contain motion-reduce:transform-none ${
-                    showArtefact
-                      ? "opacity-0 scale-[0.97] -translate-y-[4px]"
-                      : "opacity-100 scale-100 translate-y-0"
-                  }`}
-                />
-              ) : (
-                <img
-                  src={artefact}
-                  /* Real project artefact: described, unlike the illustration. */
-                  alt={project.cardImageAlt || ""}
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setArtefactAvailable(false)}
-                  className="block w-full h-full object-contain"
-                />
-              )}
-
-              {canPreviewArtefact && (
-                <img
-                  src={artefact}
-                  /* Real project artefact: described, unlike the illustration. */
-                  alt={project.cardImageAlt || ""}
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setArtefactAvailable(false)}
-                  style={previewTransition}
-                  className={`absolute inset-0 block w-full h-full object-contain pointer-events-none motion-reduce:transform-none ${
-                    showArtefact
+                  style={swapTransition}
+                  className={`${artefact ? "absolute inset-0 pointer-events-none " : ""}block w-full h-full object-contain motion-reduce:transform-none ${
+                    showIllustration
                       ? "opacity-100 scale-100 translate-y-0"
                       : "opacity-0 scale-[1.03] translate-y-[4px]"
                   }`}

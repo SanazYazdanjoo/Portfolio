@@ -12,7 +12,8 @@ import { HandArrow } from "./HandArrow";
 export function CompactProjectCard({ project }) {
   const { t } = useTranslation();
   const [ref, inView] = useInViewReveal({ amount: 0.05 });
-  const figure = project.thumbnailWebp || project.thumbnail;
+  // The real artefact when there is one, like the cards above it.
+  const figure = project.cardImage || project.thumbnailWebp || project.thumbnail;
   const meta = [project.year, project.context, project.role].filter(Boolean);
 
   return (
@@ -20,10 +21,11 @@ export function CompactProjectCard({ project }) {
       {figure && (
         <div className="md:col-span-3" data-card-figure>
           <div className="card-figure rule-frame-in">
-            {/* Decorative: the title beside it already names the case study. */}
+            {/* An artefact is described. An illustration is decorative: the
+                title beside it already names the case study. */}
             <img
               src={figure}
-              alt=""
+              alt={(project.cardImage && project.cardImageAlt) || ""}
               loading="lazy"
               decoding="async"
               className="block w-full h-full object-contain"

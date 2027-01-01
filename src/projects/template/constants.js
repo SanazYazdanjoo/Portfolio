@@ -79,6 +79,8 @@ export const RENDERED_FIELDS = [
   "heroBelowHeader",
   // A real product screenshot shown as the hero instead of the illustration.
   "heroScreenshot", "heroScreenshotAlt",
+  // Process steps as one sentence each, the detail folded (ProcessGallery.jsx).
+  "processCompact",
   // Numbered, product-first layout (IBS, 2026-12): the hero product shot with
   // callouts (template/ProductHero.jsx), header proof points and pills that
   // differ from the card's, typed blocks per section

@@ -340,25 +340,31 @@ export const projectData = {
           { value: '4/6', label: { en: 'only waited for the money or did not check whether documents had arrived', de: 'warteten nur auf das Geld oder prüften nicht, ob Unter\u00ADlagen angekommen waren' } },
         ],
       },
-      { type: 'facts', items: [{ label: { en: 'Methods', de: 'Methoden' }, value: METHODS }] },
       {
-        type: 'figures',
-        figures: [
-          still({
-            src: personaPreview,
-            href: `${DOCS}/Personas/Persona.html`,
-            scrollX: true,
-            title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
-            description: {
-              en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it.',
-              de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
-            },
-            alt: {
-              en: 'Set of seven composite role-profile cards with role labels and research quotes',
-              de: 'Set aus sieben zusammengesetzten Rollenprofilen mit Rollenbezeichnungen und Forschungszitaten',
-            },
-            linkLabel: { en: 'Open the role profiles', de: 'Rollenprofile öffnen' },
-          }),
+        type: 'fold',
+        label: { en: 'Methods and the seven role profiles', de: 'Methoden und die sieben Rollenprofile' },
+        blocks: [
+          { type: 'facts', items: [{ label: { en: 'Methods', de: 'Methoden' }, value: METHODS }] },
+          {
+            type: 'figures',
+            figures: [
+              still({
+                src: personaPreview,
+                href: `${DOCS}/Personas/Persona.html`,
+                scrollX: true,
+                title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
+                description: {
+                  en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it.',
+                  de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
+                },
+                alt: {
+                  en: 'Set of seven composite role-profile cards with role labels and research quotes',
+                  de: 'Set aus sieben zusammengesetzten Rollenprofilen mit Rollenbezeichnungen und Forschungszitaten',
+                },
+                linkLabel: { en: 'Open the role profiles', de: 'Rollenprofile öffnen' },
+              }),
+            ],
+          },
         ],
       },
     ],
@@ -528,9 +534,12 @@ export const projectData = {
               de: 'Dreiteiliger Streifen mit dem Anwesenheitsmonat als Skizze, Wireframe und fertige Oberfläche',
             },
           }),
-          FIGMA_WIREFRAMES,
-          FIGMA_DESIGN_SYSTEM,
         ],
+      },
+      {
+        type: 'fold',
+        label: { en: 'Open the wireframes and the design system', de: 'Wireframes und Designsystem öffnen' },
+        blocks: [{ type: 'figures', figures: [FIGMA_WIREFRAMES, FIGMA_DESIGN_SYSTEM] }],
       },
     ],
 
@@ -582,22 +591,28 @@ export const projectData = {
         ],
       },
       {
-        type: 'figures',
-        figures: [
-          still({
-            src: architectureGuarantees,
-            scrollX: true,
-            title: { en: 'Enforced, or only a convention?', de: 'Erzwungen oder nur Konvention?' },
-            description: {
-              en: 'Four of five boundaries fail the build when crossed. One still relies on discipline, and the table says so.',
-              de: 'Vier von fünf Grenzen lassen den Build scheitern, wenn sie verletzt werden. Eine beruht weiter auf Disziplin, und die Tabelle sagt das auch (Beschriftung auf Englisch).',
-            },
-            alt: {
-              en: 'Engineering enforcement table: rules, storage, server and shared code are enforced by tests; the screens layer is a convention only',
-              de: 'Engineering-Tabelle: Regeln, Speicher, Server und gemeinsamer Code sind durch Tests abgesichert; die Oberflächen-Schicht ist nur Konvention',
-            },
-            caption: { en: 'Engineering enforcement table, web version', de: 'Engineering-Tabelle, Web-Version' },
-          }),
+        type: 'fold',
+        label: { en: 'See which boundaries are enforced by tests', de: 'Zeigen, welche Grenzen Tests erzwingen' },
+        blocks: [
+          {
+            type: 'figures',
+            figures: [
+              still({
+                src: architectureGuarantees,
+                scrollX: true,
+                title: { en: 'Enforced, or only a convention?', de: 'Erzwungen oder nur Konvention?' },
+                description: {
+                  en: 'Four of five boundaries fail the build when crossed. One still relies on discipline, and the table says so.',
+                  de: 'Vier von fünf Grenzen lassen den Build scheitern, wenn sie verletzt werden. Eine beruht weiter auf Disziplin, und die Tabelle sagt das auch (Beschriftung auf Englisch).',
+                },
+                alt: {
+                  en: 'Engineering enforcement table: rules, storage, server and shared code are enforced by tests; the screens layer is a convention only',
+                  de: 'Engineering-Tabelle: Regeln, Speicher, Server und gemeinsamer Code sind durch Tests abgesichert; die Oberflächen-Schicht ist nur Konvention',
+                },
+                caption: { en: 'Engineering enforcement table, web version', de: 'Engineering-Tabelle, Web-Version' },
+              }),
+            ],
+          },
         ],
       },
       { type: 'showcase', figures: [LIVE_DEMO] },
@@ -739,7 +754,7 @@ export const projectData = {
   methods: METHODS,
   techStack: TECH_STACK,
 
-  // ── The page's one collapsible ──────────────────────────────────────────
+  // ── Background for a second reading ──────────────────────────────────────────
   appendix: {
     title: { en: 'Methodology & Evidence Appendix', de: 'Anhang: Methodik & Evidenz' },
     summary: {

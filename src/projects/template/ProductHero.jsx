@@ -1,13 +1,14 @@
-// The product itself, inside the header under the call to action: one real
-// screenshot at full column width with two or three callouts pinned to it. Used instead of
-// ProjectHero by a project that writes `heroCallouts`.
+// The work itself, inside the header right under the title: one real picture
+// at full column width. Every case study that writes `heroScreenshot` opens
+// this way; ProjectHero (the illustration) is the fallback for one that has none.
 //
-// The pins carry letters, not numbers, because the page's sections are
-// numbered. Each letter is repeated in the caption list below, which is also
-// what a screen reader gets: the pins themselves are aria-hidden.
+// `heroCallouts` pins two or three lettered notes to the picture. Letters, not
+// numbers, because the page's sections can be numbered. Each letter is repeated
+// in the caption list below, which is also what a screen reader gets: the pins
+// themselves are aria-hidden.
 //
-// On a phone the screenshot keeps a readable minimum width and scrolls
-// sideways inside its frame, rather than shrinking to a thumbnail.
+// On a phone a picture with callouts keeps a readable minimum width and scrolls
+// sideways inside its frame. One without callouts simply fits the screen.
 
 import { imageDims } from "../../utils/imageDims";
 import { useTranslation } from "../../context/LanguageContext";
@@ -19,21 +20,20 @@ const LETTERS = ["A", "B", "C", "D"];
 export function ProductHero({ meta }) {
   const { t } = useTranslation();
   const callouts = meta.heroCallouts || [];
+  const pans = callouts.length > 0;
   return (
     <figure className="cs-product-hero m-0 mb-12">
       <div className="cs-stage">
         <div
-          className="cs-product-frame cs-frame overflow-x-auto focus-ring"
-          role="region"
-          aria-label={t("project.hero.scrollRegion")}
-          tabIndex={0}
+          className={`cs-product-frame cs-frame ${pans ? "overflow-x-auto focus-ring" : "overflow-hidden"}`}
+          {...(pans ? { role: "region", "aria-label": t("project.hero.scrollRegion"), tabIndex: 0 } : {})}
         >
-          <div className="relative min-w-[820px] md:min-w-0">
+          <div className={`relative ${pans ? "min-w-[820px] md:min-w-0" : ""}`}>
             <img
               src={meta.heroScreenshot}
               alt={meta.heroScreenshotAlt || ""}
               {...imageDims(meta.heroScreenshot)}
-              decoding="async"
+              fetchpriority="high"
               className="block h-auto w-full"
             />
             {callouts.map((c, i) => (
@@ -50,17 +50,19 @@ export function ProductHero({ meta }) {
         </div>
       </div>
       <figcaption>
-        <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3 md:gap-8">
-          {callouts.map((c, i) => (
-            <li key={c.title} className="flex gap-3">
-              <span aria-hidden="true" className="cs-pin-letter cs-pin-letter--key">{LETTERS[i]}</span>
-              <span className="text-sm leading-relaxed text-text-meta">
-                <strong className="block text-base font-bold text-text">{c.title}</strong>
-                {c.text}
-              </span>
-            </li>
-          ))}
-        </ul>
+        {pans && (
+          <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3 md:gap-8">
+            {callouts.map((c, i) => (
+              <li key={c.title} className="flex gap-3">
+                <span aria-hidden="true" className="cs-pin-letter cs-pin-letter--key">{LETTERS[i]}</span>
+                <span className="text-sm leading-relaxed text-text-meta">
+                  <strong className="block text-base font-bold text-text">{c.title}</strong>
+                  {c.text}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="mt-5 text-sm text-text-meta">
           {meta.heroCaption}{" "}
           <a
@@ -74,6 +76,14 @@ export function ProductHero({ meta }) {
             <NewTabHint />
           </a>
         </p>
+        {meta.heroIsGenerated && (
+          <p className="mt-2 text-sm text-text-meta">{t("project.media.cardCredit")}</p>
+        )}
+        {/* How client artefacts on this page were treated (redactions,
+            anonymisation): a provenance line, read once, at the top. */}
+        {meta.assetDisclosure && (
+          <p className="mt-2 text-sm text-text-meta">{meta.assetDisclosure}</p>
+        )}
       </figcaption>
     </figure>
   );

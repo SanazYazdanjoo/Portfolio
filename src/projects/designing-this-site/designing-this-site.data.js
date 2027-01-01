@@ -23,13 +23,23 @@
 // route's own chunk.
 
 import card from './card';
+import homepageScreenshot from './assets/homepage.webp';
 import wireframeXl from './assets/wireframe-case-study-xl.svg';
 import wireframeMobile from './assets/wireframe-case-study-mobile.svg';
 
 export const projectData = {
   ...card,
   timeline: { en: "Ongoing · continuously iterated", de: "Laufend · kontinuierlich iteriert" },
-  heroIsGenerated: true, // hero generated with Google Gemini — renders the credit
+  heroIsGenerated: true, // the card illustration was generated with Google Gemini — renders the credit
+  heroScreenshot: homepageScreenshot,
+  heroScreenshotAlt: {
+    en: "The homepage of this portfolio: the headline \"I connect user evidence with technical implementation\" beside a framed portrait, with hand-drawn lines",
+    de: "Die Startseite dieses Portfolios in der englischen Version: die Überschrift „I connect user evidence with technical implementation“ neben einem gerahmten Porträt, mit handgezeichneten Linien",
+  },
+  heroCaption: {
+    en: "The homepage on a laptop screen.",
+    de: "Die Startseite auf einem Laptop-Bildschirm.",
+  },
 
   // No research-method chips here: the 5-second test, first-click test and
   // moderated sessions are planned, not run (the Metrics section says so),

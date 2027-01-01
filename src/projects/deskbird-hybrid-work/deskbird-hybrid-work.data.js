@@ -28,7 +28,6 @@
 //    ./media/ convention. Rename to match your exports.
 // ─────────────────────────────────────────────────────────────────────────────
 import card from './card';
-import thumbnailImg from './Project-2.png';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // MEDIA RESOLUTION — read this before adding images
@@ -71,8 +70,16 @@ export const projectData = {
     { value: "1 of 3", label: { en: "concepts chosen by the client — mine", de: "Konzepte vom Kunden gewählt — meines" } },
   ],
   timeline: "10/2023 – 03/2024",
-  heroImage: thumbnailImg,
-  heroIsGenerated: true, // hero generated with Google Gemini — renders the credit
+  heroIsGenerated: true, // the card illustration was generated with Google Gemini — renders the credit
+  heroScreenshot: media('p10_interests-modal.png'),
+  heroScreenshotAlt: {
+    en: "Interest-Based Communities prototype — the Interests modal in deskbird, where employees pick shared interests and see how many colleagues share each one",
+    de: "Interest-Based-Communities-Prototyp — das Interessen-Modal in deskbird, in dem Mitarbeitende geteilte Interessen wählen und sehen, wie viele Kolleg:innen jedes Interesse teilen",
+  },
+  heroCaption: {
+    en: "High-fidelity prototype: employees pick their interests and see how many colleagues share them.",
+    de: "High-Fidelity-Prototyp: Mitarbeitende wählen ihre Interessen und sehen, wie viele Kolleg:innen sie teilen.",
+  },
 
   partners: {
     client: "deskbird",
@@ -560,6 +567,8 @@ export const projectData = {
   },
 
   // Process gallery
+  // Ten steps: each shows its finding, the detail opens on request.
+  processCompact: true,
   process: [
     {
       phase: "discover",
@@ -702,6 +711,10 @@ export const projectData = {
       annotation: {
         en: "Before scoping anything we wrote our own working definition: social features within deskbird are the functionalities that facilitate communication, collaboration, and community-building among employees in a hybrid workspace. Five candidate types sat inside it — centralised activity feeds, virtual or physical collaboration spaces, in-app messaging, customisable user profiles, and automated notifications and alerts.",
         de: "Bevor wir irgendetwas eingrenzten, formulierten wir eine eigene Arbeitsdefinition: Social Features innerhalb von deskbird sind die Funktionen, die Kommunikation, Zusammenarbeit und Gemeinschaftsbildung unter Mitarbeitenden in einem hybriden Arbeitsraum ermöglichen. Fünf Kandidatentypen fielen darunter — zentrale Aktivitäts-Feeds, virtuelle oder physische Kollaborationsräume, In-App-Messaging, anpassbare Nutzerprofile sowie automatisierte Benachrichtigungen und Hinweise.",
+      },
+      summary: {
+        en: "Feeds, messaging and notifications would each add a channel, against the stakeholders' wish for something non-intrusive. The concept work built on customisable user profiles instead.",
+        de: "Feeds, Messaging und Benachrichtigungen hätten jeweils einen weiteren Kanal hinzugefügt, entgegen dem Wunsch der Stakeholder nach etwas Unaufdringlichem. Die Konzeptarbeit baute stattdessen auf anpassbaren Nutzerprofilen auf.",
       },
       insight: {
         en: "Naming the five types made the trade-off visible. Three of them — feeds, messaging, notifications — add a channel, which ran against the stakeholder mandate for something non-intrusive and free of extra browser tabs. Customisable user profiles was the type the concept work ended up building on.",
@@ -989,6 +1002,10 @@ export const projectData = {
         // stakeholder review round on all five → narrowing to three.
         en: "Each of the three affinity sections was taken through visioning and then into concepts, and the pooled results were consolidated into five directions: efficient and engaging communication, interest-based events and social networking, personalised and optimised breaks, intelligent notifications and alerts, and well-being and productivity. Each direction was owned by one team member, who took it through a concept pack — background verbatims, a jobs-to-be-done statement, target users, target companies, a concept-level competitor review, a feature MVP breakdown, and a storyboard — and defended it in a review round where every concept received written feedback and a clarity check. Interest-based events and social networking was mine. Narrowing five to three was a scoping decision made in a brainstorming session as the project neared its end, not a scored comparison: personalised breaks and well-being overlapped enough to be merged by their owners into Flows & Breaks, intelligent notifications was dropped by group consensus, and the remaining three went to deskbird's stakeholders as Chat2Meet, Flows & Breaks, and Interest-Based Communities.",
         de: "Jede der drei Affinity-Sektionen durchlief Visioning und anschließend die Konzeptphase; die gebündelten Ergebnisse wurden zu fünf Richtungen verdichtet: effiziente und ansprechende Kommunikation, interessenbasierte Events und Social Networking, personalisierte und optimierte Pausen, intelligente Benachrichtigungen und Hinweise sowie Wohlbefinden und Produktivität. Jede Richtung lag bei einer Person im Team, die sie in einem Konzeptpaket ausarbeitete — Hintergrundzitate, Jobs-to-be-done-Statement, Zielnutzende, Zielunternehmen, Wettbewerbsanalyse auf Konzeptebene, Feature-MVP-Aufschlüsselung und Storyboard — und in einer Review-Runde vertrat, in der jedes Konzept schriftliches Feedback und eine Verständlichkeitsprüfung erhielt. Interessenbasierte Events und Social Networking war meines. Die Verdichtung von fünf auf drei war eine Scoping-Entscheidung aus einer Brainstorming-Sitzung gegen Projektende, kein bewerteter Vergleich: Personalisierte Pausen und Wohlbefinden überschnitten sich so weit, dass ihre Verantwortlichen sie zu Flows & Breaks zusammenführten, intelligente Benachrichtigungen entfiel im Konsens, und die verbleibenden drei gingen als Chat2Meet, Flows & Breaks und Interest-Based Communities an deskbirds Stakeholder.",
+      },
+      summary: {
+        en: "My first idea matched two profiles by shared interests. We cut the matching because it could read as a dating app, and kept interests on the profile and events built from them.",
+        de: "Meine erste Idee verband zwei Profile über geteilte Interessen. Das Matching strichen wir, weil es wie eine Dating-App wirken konnte. Interessen im Profil und daraus entstehende Events blieben.",
       },
       insight: {
         // Replaced. The earlier softened version was fine but generic; this one

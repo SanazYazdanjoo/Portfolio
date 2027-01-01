@@ -14,7 +14,6 @@
 // ./card.js — eagerly aggregated site-wide — and are spread here so the
 // detail page sees one object.
 import card from './card';
-import thumbnailImg from './media/smarthome.png';
 
 // v1 — the tested prototype
 // The flow map is the full tested set laid out with torn-paper arrows —
@@ -70,8 +69,16 @@ export const projectData = {
   ...card,
   timeline: "SoSe 2023",
 
-  heroImage: thumbnailImg,
-  heroIsGenerated: true, // hero generated with Google Gemini — renders the credit
+  heroIsGenerated: true, // the card illustration was generated with Google Gemini — renders the credit
+  heroScreenshot: v2FlowMap,
+  heroScreenshotAlt: {
+    en: "The revised v2 paper prototype laid out as a flow map with torn-paper arrows: home, living room, smart light, device settings and both bottom sheets across the middle; manage residents with the remove-user/make-admin overlay at the top; the onboarding flow with the normalised five-name roster down the left; profile with view-all in the section header at the centre",
+    de: "Der überarbeitete v2-Papierprototyp als ausgelegte Flow-Karte mit Pfeilen aus gerissenem Papier: Home, Wohnzimmer, Smart Light, Geräteeinstellungen und beide Bottom Sheets in der Mitte; Manage Residents mit dem Remove-User/Make-Admin-Overlay oben; der Onboarding-Flow mit der normalisierten Fünf-Namen-Liste links; Profil mit View-all im Abschnittskopf in der Mitte",
+  },
+  heroCaption: {
+    en: "The revised paper prototype, laid out as one flow.",
+    de: "Der überarbeitete Papierprototyp, als ein Ablauf ausgelegt.",
+  },
 
   methods: [
     { en: "Questionnaire study (N=24)",              de: "Fragebogenstudie (N=24)" },

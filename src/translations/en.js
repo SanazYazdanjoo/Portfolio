@@ -240,6 +240,8 @@ const en = {
   "project.process.swipe": "Swipe to explore →",
   "project.process.keyInsight": "Key insight",
   "project.process.hideInsight": "Hide insight",
+  "project.process.details": "How we did it",
+  "project.process.hideDetails": "Show less",
   "project.process.ariaLabel": "Research process steps",
 
   "project.phase.discover": "Discover",
@@ -414,6 +416,7 @@ const en = {
   "project.media.whatItShows": "What it shows",
   "project.media.openFullPage": "Open full page",
   "project.media.opensNewTab": "opens the full document in a new tab",
+  "project.media.cardCredit": "The illustration on this project’s card was generated with Google Gemini.",
   "project.media.heroCredit": "Illustration generated with Google Gemini.",
 
   // Credentials

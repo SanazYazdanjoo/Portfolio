@@ -12,7 +12,7 @@
 // detail page sees one object. This file carries only the prose and media
 // that load with the route's own chunk.
 import card from './card';
-import thumbnailImg from './Project-3.png';
+import finalBuildHero from './media/card-final-build.webp';
 import finalBuildJpg from './media/final-build.jpg';
 import sketchBackpack from './media/sketch-backpack-concept.jpg';
 import sketchStandalone from './media/sketch-standalone-concept.jpg';
@@ -31,12 +31,18 @@ export const projectData = {
   // localizes the whole meta object, so { en, de } resolves like any field.
   timeline: { en: "Summer semester 2023", de: "SoSe 2023" },
 
-  // The Gemini-generated illustration as the hero banner, by owner decision (2026-08-24) —
-  // heroIsGenerated renders the visible generation credit, so it never
-  // passes as documentation. The real photographs carry the evidence in the
-  // figures below and on the homepage card.
-  heroImage: thumbnailImg,
-  heroIsGenerated: true,
+  // The page opens with the team's own photograph of the build. The generated
+  // illustration stays on the project card; the flag renders its credit.
+  heroIsGenerated: true, // the card illustration was generated with Google Gemini — renders the credit
+  heroScreenshot: finalBuildHero,
+  heroScreenshotAlt: {
+    en: "The final EmbraceMe build: a plush, skin-toned torso with two inflatable arms on a black mannequin stand, an orange heart marking the touch sensor on the chest",
+    de: "Der finale EmbraceMe-Aufbau: ein plüschiger, hautfarbener Torso mit zwei aufblasbaren Armen auf einem schwarzen Schaufensterpuppen-Ständer, ein oranges Herz markiert den Berührungssensor auf der Brust",
+  },
+  heroCaption: {
+    en: "The final build on its stand, as exhibited.",
+    de: "Der finale Aufbau auf dem Ständer, wie ausgestellt.",
+  },
 
   methods: [
     { en: "Literature Review",                                  de: "Literaturrecherche" },
