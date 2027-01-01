@@ -104,11 +104,8 @@ function CareerArcFull({ steps }) {
                     <span
                       className={`inline-block pill-label px-s8 py-s3 rounded-full border
                         rule-pill [--rule-cap:15px] [--fs-pill:15px]
-                        transition-colors duration-200 ease-smooth
-                        ${step.highlight
-                          ? "[--rule-line-color:rgb(255_255_255/0.4)] text-white hover:[--rule-fill-color:rgb(255_255_255)] hover:[--rule-line-color:rgb(255_255_255)] hover:text-primary"
-                          : "text-text hover:[--rule-fill-color:var(--primary-600)] hover:[--rule-line-color:var(--primary-600)] hover:[color:var(--on-primary-600)]"
-                        }`}
+                        text-primary-600 [--rule-line-color:var(--primary-600)]
+                        ${step.highlight ? "bg-bg" : "[--rule-fill-color:var(--bg)]"}`}
                     >
                       {item}
                     </span>

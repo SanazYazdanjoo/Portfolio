@@ -1095,12 +1095,6 @@ html:not([data-theme="dark"]) .cs-page {
   box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.6);
 }
 
-/* The skill tags float past both bands, so they carry their own ground. */
-.cs-page[data-layout="numbered"] .cs-orbit a,
-.cs-page[data-layout="numbered"] .cs-orbit span {
-  background-color: var(--bg);
-}
-
 @media (max-width: 767px) {
   .cs-page[data-layout="numbered"] .cs-metrics {
     row-gap: 1.75rem;
