@@ -275,7 +275,7 @@ export const projectData = {
     design: {
       label: { en: 'Design system', de: 'Designsystem' },
       kicker: { en: '03 · Design system & evolution', de: '03 · Designsystem & Entwicklung' },
-      heading: { en: 'The research colours became the interface', de: 'Die Farben der Forschung wurden zur Oberfläche' },
+      heading: { en: 'Structure first, colour last', de: 'Erst die Struktur, dann die Farbe' },
     },
     prototype: {
       label: { en: 'Engineering', de: 'Engineering' },
@@ -299,8 +299,8 @@ export const projectData = {
     de: 'Jede Entscheidung beginnt mit einem Befund und endet in einer Oberfläche. Was noch nicht gelöst ist, steht direkt daneben.',
   },
   design: {
-    en: 'An actor looks the same in the process map and in the app. The lane colours of the map became the role colours of the interface. Layout was settled in wireframes before any styling.',
-    de: 'Ein Akteur sieht in der Prozesskarte und in der App gleich aus. Die Spurfarben der Karte wurden zu den Rollenfarben der Oberfläche. Der Aufbau stand in Wireframes fest, bevor die Gestaltung begann.',
+    en: 'The layout was settled in wireframes before any styling. Colour and states came after that, in one design system.',
+    de: 'Der Aufbau stand in Wireframes fest, bevor die Gestaltung begann. Farbe und Zustände kamen danach, in einem gemeinsamen Designsystem.',
   },
   prototype: {
     en: 'Amounts are never stored as fixed values; one shared module recalculates them from the inputs. When IT’s hosting quote came in above the budget, I turned the web app into a Windows desktop app and kept the same rules, server and screens.',
@@ -614,46 +614,6 @@ export const projectData = {
     ],
 
     design: [
-      {
-        type: 'palette',
-        title: { en: 'From swimlane to role colour', de: 'Von der Swimlane zur Rollenfarbe' },
-        groups: [
-          {
-            wide: true,
-            title: { en: 'Lanes in the process map', de: 'Spuren in der Prozesskarte' },
-            items: [
-              { name: { en: 'Participant', de: 'Teilnehmende' }, color: '#346280' },
-              { name: { en: 'Lecturer', de: 'Dozent:in' }, color: '#408B8B' },
-              { name: { en: 'Internship', de: 'Praktikum' }, color: '#3B8080' },
-              { name: 'Admin', color: '#BD6E6E' },
-              { name: 'eDoc', color: '#89916F' },
-              { name: 'KST 0098', color: '#647B26' },
-              { name: { en: 'Approver', de: 'Genehmiger' }, color: '#425F0B' },
-              { name: { en: 'Finance', de: 'Finanzen' }, color: '#2E400C' },
-              { name: 'EKN', color: '#212F05' },
-            ],
-          },
-          {
-            title: { en: 'Roles in the app', de: 'Rollen in der App' },
-            items: [
-              { name: { en: 'Participant', de: 'Teilnehmer:in' }, color: '#346280' },
-              { name: { en: 'Lecturer', de: 'Dozent:in' }, color: '#408B8B' },
-              { name: 'Admin', color: '#BD6E6E' },
-              { name: { en: 'Manager (approver lane)', de: 'Manager (Spur Genehmiger)' }, color: '#425F0B' },
-              { name: { en: 'Accounting (finance lane)', de: 'Buchhaltung (Spur Finanzen)' }, color: '#2E400C' },
-            ],
-          },
-          {
-            title: { en: 'States, always with a word', de: 'Zustände, immer mit Wort' },
-            items: [
-              { name: { en: 'Note', de: 'Hinweis' }, color: '#FBEFEE', ink: '#8e3b34' },
-              { name: { en: 'Problem', de: 'Problem' }, color: '#F6D2CE', ink: '#8a3320' },
-              { name: { en: 'Gate', de: 'Prüfung' }, color: '#F2E4BE', ink: '#6b4e12' },
-              { name: { en: 'Win', de: 'Gelöst' }, color: '#DDE8C4', ink: '#42621f' },
-            ],
-          },
-        ],
-      },
       {
         type: 'figures',
         figures: [

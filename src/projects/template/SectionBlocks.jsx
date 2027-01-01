@@ -4,7 +4,7 @@
 // this layout. Detail a first-pass reader does not need goes into a `fold`
 // beside the point it supports, or to the MethodologyAppendix at the end.
 //
-// Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, pairs, profiles, palette, columns, facts,
+// Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, pairs, profiles, columns, facts,
 // skills, chain, prose, fold (other blocks behind one labelled toggle). An unknown type throws in tests (projects.test.js)
 // rather than rendering nothing.
 
@@ -131,42 +131,6 @@ function PairsBlock({ block }) {
   );
 }
 
-// Lane colours of the research map above, what each became in the interface
-// below. The colour never stands alone: every swatch has its name beside it
-// (WCAG 1.4.1), and names sit on the page ground because white fails 4.5:1
-// on two of the lane fills.
-function PaletteBlock({ block }) {
-  return (
-    <div className="cs-palette">
-      <BlockTitle>{block.title}</BlockTitle>
-      {block.text && <p className="m-0 mb-6 max-w-[62ch] text-base leading-relaxed text-text-meta">{block.text}</p>}
-      <div className="grid gap-8 md:grid-cols-2">
-        {block.groups.map((group) => (
-          <div key={group.title} className={group.wide ? "md:col-span-2" : undefined}>
-            <p className="cs-label m-0">{group.title}</p>
-            <ul className={`cs-swatches ${group.wide ? "cs-swatches--lanes" : ""}`}>
-              {group.items.map((item) => (
-                <li key={item.name}>
-                  {item.ink ? (
-                    <span className="cs-state" style={{ background: item.color, color: item.ink, borderColor: item.ink }}>
-                      {item.name}
-                    </span>
-                  ) : (
-                    <>
-                      <span aria-hidden="true" className="cs-swatch" style={{ background: item.color }} />
-                      <span className="text-sm font-semibold text-text">{item.name}</span>
-                    </>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function ColumnsBlock({ block }) {
   return (
     <div>
@@ -247,7 +211,6 @@ const RENDERERS = {
   decision: DecisionBlock,
   pairs: PairsBlock,
   profiles: ProfilesBlock,
-  palette: PaletteBlock,
   columns: ColumnsBlock,
   facts: FactsBlock,
   skills: ({ block, meta }) => <SkillsBlock block={block} tags={meta.tags} />,
