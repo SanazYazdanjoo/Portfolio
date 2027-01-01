@@ -259,30 +259,32 @@ export default function About() {
               {t("about.beyondTheBrief")}
             </motion.p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2">
+            {/* One entry per line with a full-width rule above it, like the
+                Projects list. Not links, so no hover fill. */}
+            <ul className="m-0 list-none p-0">
               {voluntaryItems.map((item, i) => (
-                <motion.div
+                <motion.li
                   key={item.id}
                   custom={i}
                   variants={fadeUp}
                   initial="hidden"
                   whileInView="show"
                   viewport={EARLY_VIEWPORT}
-                  className={`group border-t bg-bg px-5 py-5 rule-t transition-colors duration-300 hover:bg-blush-weak dark:hover:bg-[var(--color-blush-100)] ${
-                    i % 2 === 1 ? "md:border-l md:rule-l" : ""
-                  }`}
+                  className="grid gap-x-8 gap-y-2 border-t rule-t py-6 md:grid-cols-12 md:items-baseline"
                 >
-                  <div className="mb-1.5 flex items-baseline justify-between">
-                    <h3 className="text-sm font-black text-text transition-colors duration-300 dark:group-hover:text-[var(--color-ink-900)]">{item.title}</h3>
-                    <span className="ml-4 shrink-0 text-2xs font-semibold uppercase text-secondary-600 transition-colors duration-300 dark:group-hover:text-[var(--color-rose-600)]">
-                      {formatPeriod(item.year, t)}
-                    </span>
+                  <span className="text-date font-mono text-primary-600 md:col-span-2">
+                    {formatPeriod(item.year, t)}
+                  </span>
+                  <div className="md:col-span-4">
+                    <h3 className="text-body font-bold text-text">{item.title}</h3>
+                    <p className="mt-1 text-small text-dim">{item.org}</p>
                   </div>
-                  <p className="mb-1.5 text-2xs font-bold uppercase text-dim transition-colors duration-300 dark:group-hover:text-[var(--color-ink-700)]">{item.org}</p>
-                  {item.desc && <p className="text-xs leading-relaxed text-dim transition-colors duration-300 dark:group-hover:text-[var(--color-ink-700)]">{item.desc}</p>}
-                </motion.div>
+                  {item.desc && (
+                    <p className="text-small leading-relaxed text-text-meta md:col-span-6">{item.desc}</p>
+                  )}
+                </motion.li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
       )}

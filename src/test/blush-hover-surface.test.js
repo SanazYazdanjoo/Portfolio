@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 
 const theme = readFileSync("src/styles/theme.css", "utf8");
-const about = readFileSync("src/pages/About.jsx", "utf8");
 const careerArc = readFileSync("src/components/CareerArc.jsx", "utf8");
 
 const lum = ([r, g, b]) => {
@@ -38,13 +37,6 @@ describe("light blush hover surfaces stay readable in dark mode", () => {
         `${foreground} must clear 4.5:1 on --color-blush-100`
       ).toBeGreaterThanOrEqual(4.5);
     }
-  });
-
-  it("About voluntary cards switch both the hover surface and its text palette", () => {
-    expect(about).toContain("dark:hover:bg-[var(--color-blush-100)]");
-    expect(about).toContain("dark:group-hover:text-[var(--color-ink-900)]");
-    expect(about).toContain("dark:group-hover:text-[var(--color-ink-700)]");
-    expect(about).toContain("dark:group-hover:text-[var(--color-rose-600)]");
   });
 
   it("CareerArc rebinds semantic text tokens when a dark-mode card turns blush", () => {
