@@ -819,7 +819,7 @@ export default {
     },
     {
      "section": "One set of rules, guarded by tests",
-     "text": "Amounts are never stored as fixed values; one shared module recalculates them from the inputs. When IT’s hosting quote came in above the budget, I turned the web app into a Windows desktop app and kept the same rules, server and screens.",
+     "text": "One shared module calculates the amounts from the inputs. When IT’s hosting quote came in above the budget, I turned the web app into a Windows desktop app and kept the same rules, server and screens.",
      "blocks": [
       {
        "type": "columns",

@@ -30,7 +30,6 @@ import profileLecturer from './profile-lecturer.webp';
 import profileApprovers from './profile-approvers.webp';
 import profileFinance from './profile-finance.webp';
 import designSystemSheet from './IBS-Design-System.png';
-import architectureDiagram from './App-Architecture-Simplified.png';
 import beforeAfterArtefacts from './before-after.webp';
 import trackerBefore from './tracker-before.webp';
 import trackerAfter from './tracker-after.webp';
@@ -303,8 +302,8 @@ export const projectData = {
     de: 'Der Aufbau stand in Wireframes fest, bevor die Gestaltung begann. Farbe und Zustände kamen danach, in einem gemeinsamen Designsystem.',
   },
   prototype: {
-    en: 'Amounts are never stored as fixed values; one shared module recalculates them from the inputs. When IT’s hosting quote came in above the budget, I turned the web app into a Windows desktop app and kept the same rules, server and screens.',
-    de: 'Beträge werden nie als feste Werte gespeichert; ein gemeinsames Modul berechnet sie aus den Eingaben neu. Als das Hosting-Angebot der IT über dem Budget lag, machte ich aus der Web-App eine Windows-Desktop-App und behielt Regeln, Server und Oberflächen bei.',
+    en: 'One shared module calculates the amounts from the inputs. When IT’s hosting quote came in above the budget, I turned the web app into a Windows desktop app and kept the same rules, server and screens.',
+    de: 'Ein gemeinsames Modul berechnet die Beträge aus den Eingaben. Als das Hosting-Angebot der IT über dem Budget lag, machte ich aus der Web-App eine Windows-Desktop-App und behielt Regeln, Server und Oberflächen bei.',
   },
   results: {
     en: 'The desktop app is tested with real data and goes into daily use in January 2027. Colleagues liked it when I showed it, but a formal usability test has not run yet. I therefore claim no effect on time, errors or adoption.',
@@ -640,26 +639,12 @@ export const projectData = {
 
     prototype: [
       {
-        type: 'figures',
-        figures: [
-          still({
-            src: architectureDiagram,
-            scrollX: true,
-            title: { en: 'Every role gets its number from the same rules', de: 'Jede Rolle bekommt ihre Zahl aus denselben Regeln' },
-            description: {
-              en: 'Screens ask the shared rules for the amount. Access is checked on the server, and files stay in storage the institute controls.',
-              de: 'Die Oberflächen fragen die gemeinsamen Regeln nach dem Betrag. Der Server prüft den Zugriff, und Dateien bleiben in Speicher, den das Institut kontrolliert.',
-            },
-            alt: {
-              en: 'Application architecture showing shared calculation rules, browser screens, storage adapters, server access controls, SQLite, Nextcloud and one route lookup',
-              de: 'Anwendungsarchitektur mit gemeinsamen Berechnungsregeln, Browser-Oberflächen, Speicheradaptern, Server-Zugriffskontrollen, SQLite, Nextcloud und einer Routenabfrage',
-            },
-            caption: {
-              en: 'Web version, checked against the code. The Nextcloud mirror is tested against a simulated server',
-              de: 'Web-Version, am Code geprüft. Die Nextcloud-Spiegelung ist gegen einen simulierten Server getestet',
-            },
-          }),
-        ],
+        type: 'prose',
+        title: { en: 'Every amount comes from the same rules', de: 'Jeder Betrag folgt denselben Regeln' },
+        text: {
+          en: 'Every role that sees an amount gets it from the same calculation, so the numbers always match.',
+          de: 'Jede Rolle, die einen Betrag sieht, bekommt ihn aus derselben Berechnung. So stimmen die Zahlen immer überein.',
+        },
       },
       {
         type: 'columns',
