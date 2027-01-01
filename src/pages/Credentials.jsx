@@ -321,7 +321,7 @@ function CertificateCard({ cert, index, onOpenFile }) {
         {hasSkills && (
           <div className="mt-auto flex flex-wrap gap-1.5 pt-2">
             {cert.skills.map((skill) => (
-              <Badge key={skill} tone="muted">
+              <Badge key={skill} tone="tag">
                 {skill}
               </Badge>
             ))}

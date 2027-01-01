@@ -104,7 +104,7 @@ export function useSkillOrbit({ tags, tagEvidence, activeId, activeSections, scr
 
 function OrbitPill({ tag, index, reduced }) {
   const href = getSkillFilterHref(tag);
-  const badge = <Badge tone="accent">{tag}</Badge>;
+  const badge = <Badge tone={href ? "accent" : "tag"}>{tag}</Badge>;
 
   return (
     <motion.div

@@ -9,9 +9,10 @@ const TagChip = ({ name, count, onRemove }) => {
   return (
     <div
       className={`group inline-flex items-center rounded-full border-[1.5px] rule-pill [--rule-cap:17px] bg-transparent pill-label m-1
+                  [--rule-line-color:var(--primary-600)] [--rule-fill-color:var(--bg)] text-primary-600
                   ${interactive
-                    ? "[--rule-line-color:var(--primary-600)] text-primary-600 transition-colors duration-200 ease-smooth hover:[--rule-fill-color:var(--primary-600)] hover:[color:var(--on-primary-600)]"
-                    : "[--rule-line-color:var(--text-meta)] text-text"}`}
+                    ? "transition-colors duration-200 ease-smooth hover:[--rule-fill-color:var(--primary-600)] hover:[color:var(--on-primary-600)]"
+                    : ""}`}
     >
       {interactive ? (
         <Link to={href} className="px-3 py-1 rounded-full focus-ring">

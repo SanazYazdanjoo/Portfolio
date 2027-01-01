@@ -186,7 +186,7 @@ export function ProjectHeader({ meta, tags, hero = null }) {
                 {t("project.meta.skills")}
               </dt>
               <dd className="flex flex-wrap gap-2">
-                {heroTags?.map((tag) => <Badge key={tag} tone="accent">{tag}</Badge>)}
+                {heroTags?.map((tag) => <Badge key={tag} tone="tag">{tag}</Badge>)}
                 {!heroTags && orderedTags.map((tag, i) => {
                   const skillHref = getSkillFilterHref(tag);
 
@@ -216,7 +216,7 @@ export function ProjectHeader({ meta, tags, hero = null }) {
                           <Badge tone="accent">{tag}</Badge>
                         </Link>
                       ) : (
-                        <Badge tone="accent">{tag}</Badge>
+                        <Badge tone="tag">{tag}</Badge>
                       )}
                     </TagWrap>
                   );
