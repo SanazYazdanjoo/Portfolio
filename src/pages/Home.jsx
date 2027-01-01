@@ -20,6 +20,7 @@
 
 import React from "react";
 import { Hero } from "../components/Hero";
+import { UntangleLine } from "../components/UntangleLine";
 import { AboutBio } from "../components/AboutMe";
 import { StackedProjectCard } from "../components/StackedProjectCard";
 import { sortedProjects } from "../data/projects";
@@ -144,6 +145,7 @@ export default function Home() {
               <h3 className="text-label font-mono uppercase text-text-meta mb-s24">
                 {t("home.about.coreExpertise")}
               </h3>
+              <div className="mb-s24"><UntangleLine /></div>
             </div>
           )}
           {profileData.expertiseGroups?.map((group, i) => (
