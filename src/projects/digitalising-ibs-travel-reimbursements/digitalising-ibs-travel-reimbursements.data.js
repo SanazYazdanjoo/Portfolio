@@ -22,8 +22,13 @@ import webOverview from './web-overview.webp';
 import umlPreview from './UML-preview.png';
 import fiveW1HFrame from './5W1H.png';
 import stakeholderMap from './Stakeholders.png';
-import roleProfilesEn from './role-profiles-en.webp';
-import roleProfilesDe from './role-profiles-de.webp';
+import profileAdmin from './profile-admin.webp';
+import profileYusuf from './profile-yusuf.webp';
+import profileAesha from './profile-aesha.webp';
+import profileSylvia from './profile-sylvia.webp';
+import profileLecturer from './profile-lecturer.webp';
+import profileApprovers from './profile-approvers.webp';
+import profileFinance from './profile-finance.webp';
 import designSystemSheet from './IBS-Design-System.png';
 import architectureDiagram from './App-Architecture-Simplified.png';
 import beforeAfterArtefacts from './before-after.webp';
@@ -368,23 +373,65 @@ export const projectData = {
         blocks: [
           { type: 'facts', items: [{ label: { en: 'Methods', de: 'Methoden' }, value: METHODS }] },
           {
-            type: 'figures',
-            figures: [
-              still({
-                src: { en: roleProfilesEn, de: roleProfilesDe },
-                href: `${DOCS}/Personas/Persona.html`,
-                scrollX: true,
-                title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
-                description: {
-                  en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it. Quotes are translated from German.',
-                  de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
-                },
-                alt: {
-                  en: 'Set of seven composite role-profile cards with role labels and research quotes',
-                  de: 'Set aus sieben zusammengesetzten Rollenprofilen mit Rollenbezeichnungen und Forschungszitaten',
-                },
-                linkLabel: { en: 'Open the role profiles', de: 'Rollenprofile öffnen' },
-              }),
+            type: 'profiles',
+            title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
+            text: {
+              en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it. Quotes are translated from German.',
+              de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
+            },
+            link: { href: `${DOCS}/Personas/Persona.html`, label: { en: 'Open the full role profiles', de: 'Vollständige Rollenprofile öffnen' } },
+            // Ring colour = role, ring line = how well the profile is backed
+            // (solid, dashed, dotted), as in the linked document.
+            profiles: [
+              {
+                name: { en: 'The Admin', de: 'Admin' },
+                role: { en: 'Administration', de: 'Verwaltung' },
+                quote: { en: 'If I’m sick for a week, nine people don’t get their money on time.', de: 'Wenn ich eine Woche krank bin, bekommen neun Leute ihr Geld nicht rechtzeitig.' },
+                evidence: { en: 'own practice, confirmed by an expert', de: 'eigene Praxis, durch Fachperson bestätigt' },
+                icon: profileAdmin, ring: '#BD6E6E', line: 'solid',
+              },
+              {
+                name: { en: 'Yusuf Amini', de: 'Yusuf Amini' },
+                role: { en: 'Participant · online ticket', de: 'TN · Online-Ticket' },
+                quote: { en: 'I get no feedback. I upload everything and just have to wait.', de: 'Ich bekomme keine Rückmeldung – ich lade alles hoch und muss einfach warten.' },
+                evidence: { en: 'constructed from documents and practice', de: 'aus Dokumenten und Praxis konstruiert' },
+                icon: profileYusuf, ring: '#346280', line: 'dashed',
+              },
+              {
+                name: { en: 'Aesha Demir', de: 'Aesha Demir' },
+                role: { en: 'Participant · Abo-Karte', de: 'TN · Abo-Karte' },
+                quote: { en: 'I wait until the money is in my account.', de: 'Ich warte, bis das Geld auf dem Konto ist.' },
+                evidence: { en: 'observed case, to be confirmed', de: 'beobachteter Fall, noch zu bestätigen' },
+                icon: profileAesha, ring: '#346280', line: 'dashed',
+              },
+              {
+                name: { en: 'Sylvia Weber', de: 'Sylvia Weber' },
+                role: { en: 'Participant · car', de: 'TN · PKW' },
+                quote: { en: 'I have to sign something and make a special trip for it.', de: 'Ich muss etwas unterschreiben und dafür extra kommen.' },
+                evidence: { en: 'observed case, to be confirmed', de: 'beobachteter Fall, noch zu bestätigen' },
+                icon: profileSylvia, ring: '#346280', line: 'dashed',
+              },
+              {
+                name: { en: 'Dr. Brandt', de: 'Dr. Brandt' },
+                role: { en: 'Lecturer', de: 'Dozent' },
+                quote: { en: 'Which Tuesday three weeks ago? I honestly can’t tell you any more.', de: 'Welcher Dienstag vor drei Wochen? Das kann ich Ihnen ehrlich nicht mehr sagen.' },
+                evidence: { en: 'constructed, not validated', de: 'konstruiert, nicht validiert' },
+                icon: profileLecturer, ring: '#408B8B', line: 'dashed',
+              },
+              {
+                name: { en: 'The Approvers', de: 'Die Genehmigenden' },
+                role: { en: 'Approval / finance', de: 'Genehmiger / Finanzer' },
+                quote: { en: 'It’s really tedious that I have to look for every document on a separate platform …', de: 'Es ist wirklich mühsam, dass ich jedes Dokument auf einer eigenen Plattform suchen muss …' },
+                evidence: { en: 'interview quote, the rest constructed', de: 'Interviewzitat, der Rest konstruiert' },
+                icon: profileApprovers, ring: '#425F0B', line: 'dotted',
+              },
+              {
+                name: { en: 'Finance & Compliance', de: 'Finanzen & Compliance' },
+                role: { en: 'AWO Finance / EKN', de: 'AWO Finanzen / EKN' },
+                quote: { en: 'I think one of the biggest problems is the back and forth between different people because of missing documents or queries …', de: 'Ich glaube, eines der größten Probleme ist das Hin und Her zwischen verschiedenen Leuten wegen fehlender Unterlagen oder Rückfragen …' },
+                evidence: { en: 'interview quote, the rest a hypothesis', de: 'Interviewzitat, der Rest Hypothese' },
+                icon: profileFinance, ring: '#2E400C', line: 'dotted',
+              },
             ],
           },
         ],

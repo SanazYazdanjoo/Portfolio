@@ -125,6 +125,32 @@ describe("numbered case-study layout", () => {
     }
   });
 
+  it.each(["en", "de"])("%s: shows the seven role profiles as one scrolling row of real text", (lang) => {
+    window.localStorage.setItem("portfolio-lang", lang);
+    const { container } = render();
+    const row = container.querySelector(".cs-profiles");
+    const { profiles } = Object.values(ibs.sectionBlocks).flat().flatMap((b) => b.blocks ?? []).find((b) => b.type === "profiles");
+    const cards = row.querySelectorAll('[role="listitem"]');
+    expect(cards).toHaveLength(7);
+    cards.forEach((card, i) => {
+      for (const field of ["name", "role", "quote", "evidence"]) expect(card.textContent).toContain(profiles[i][field][lang]);
+    });
+    expect(row).toHaveAttribute("tabindex", "0");
+  });
+
+  it("scrolls the role profiles with the buttons and stops at the first one", () => {
+    const { container } = render();
+    const row = container.querySelector(".cs-profiles");
+    const calls = [];
+    row.scrollBy = (options) => calls.push(options);
+    const [previous, next] = container.querySelectorAll(".cs-profiles-button");
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(previous);
+    expect(calls).toHaveLength(0);
+    fireEvent.click(next);
+    expect(calls).toHaveLength(1);
+  });
+
   it("lists the skills as text links, not chips", () => {
     const { container } = render();
     const skills = container.querySelector("#results [data-block='skills']");

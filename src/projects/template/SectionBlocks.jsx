@@ -4,7 +4,7 @@
 // this layout. Detail a first-pass reader does not need goes into a `fold`
 // beside the point it supports, or to the MethodologyAppendix at the end.
 //
-// Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, pairs, palette, columns, facts,
+// Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, pairs, profiles, palette, columns, facts,
 // skills, chain, prose, fold (other blocks behind one labelled toggle). An unknown type throws in tests (projects.test.js)
 // rather than rendering nothing.
 
@@ -18,6 +18,7 @@ import { getSkillFilterHref } from "../../utils/skillEvidence";
 import { Disclosure, firstSentence } from "./Calm";
 import { EvidenceChain } from "./EvidenceChain";
 import { MetricsStrip } from "./MetricsStrip";
+import { ProfilesBlock } from "./ProfilesBlock";
 import { VerbatimList } from "./Verbatims";
 
 /** Lead sentence a step larger in regular weight, the rest right below it, nothing folded away. */
@@ -245,6 +246,7 @@ const RENDERERS = {
   stats: ({ block }) => <MetricsStrip metrics={block.items} title={block.title} intro={block.intro} soft />,
   decision: DecisionBlock,
   pairs: PairsBlock,
+  profiles: ProfilesBlock,
   palette: PaletteBlock,
   columns: ColumnsBlock,
   facts: FactsBlock,
