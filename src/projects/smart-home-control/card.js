@@ -6,7 +6,7 @@
 // card exists in that documentation; nothing is extrapolated.
 import thumbnailImg from './media/smarthome.png';
 import thumbnailWebp from './media/smarthome.webp';
-import cardSelectedHome from './media/v2/card-selected-home.webp';
+import cardJoshHome from './media/v2/card-josh-home.webp';
 
 export default {
   id: "smart-home-control",
@@ -39,7 +39,7 @@ export default {
     en: "Two think-aloud sessions turned verbatim quotes into four documented design changes, each shown as a before-and-after pair.",
     de: "Zwei Think-Aloud-Sitzungen machten wörtliche Zitate zu vier dokumentierten Designänderungen – jede als Vorher-Nachher-Paar belegt.",
   },
-  cardImage: cardSelectedHome,
+  cardImage: cardJoshHome,
   // Alt text for the real artefact the homepage card shows.
   // The illustration shown on hover stays decorative (alt="").
   cardImageAlt: {

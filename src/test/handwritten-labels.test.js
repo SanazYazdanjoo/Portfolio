@@ -23,9 +23,11 @@ describe("handwritten labels", () => {
     expect(css).toContain("var(--font-family-hand)");
     expect(css).toContain("user-select: none");
     expect(css).not.toContain("text-stroke");
-    for (const file of ["src/pages/Home.jsx", "src/pages/About.jsx"]) {
+    for (const file of ["src/pages/About.jsx"]) {
       expect(read(file)).toMatch(/className="taste-numeral" aria-hidden="true"/);
     }
+    // The homepage counts its sections once, in the kicker.
+    expect(read("src/pages/Home.jsx")).not.toContain("taste-numeral");
   });
 
   it("the homepage and the case studies share one handwritten kicker", () => {

@@ -153,13 +153,11 @@ describe("reference — the card figure", () => {
     expect(figure).not.toContain("object-fit: cover;");
   });
 
-  // One box, no variants: full width, 4:3, 12px padding, paper tint, one
-  // hairline. Driven only by its own width and ratio, so all three plates
+  // One box, no variants: full width, 16:10, paper tint, one hairline. Driven only by its own width and ratio, so all three plates
   // resolve to the same height and the left column aligns down the list.
   it("is a single fixed box", () => {
     expect(figure).toContain("width: 100%;");
-    expect(figure).toContain("aspect-ratio: 4 / 3;");
-    expect(figure).toContain("padding: var(--space-12);");
+    expect(figure).toContain("aspect-ratio: 16 / 10;");
     expect(figure).toContain("background: var(--color-paper-100);");
     // Exactly 1px, so the geometry holds — but transparent, because the line
     // is painted by `rule-frame-in` rather than stroked by the border.
@@ -319,9 +317,10 @@ describe("reference — lines survive any monitor", () => {
 // plate rather than as an error.
 describe("reference — the card assets", () => {
   const CARD_IMAGES = [
-    "src/projects/digitalising-ibs-travel-reimbursements/card-claim-table.webp",
-    "src/projects/deskbird-hybrid-work/media/card-interest-picker.webp",
-    "src/projects/gaze-assisted-input/media/card-large-target-panel.webp",
+    "src/projects/digitalising-ibs-travel-reimbursements/card-app.webp",
+    "src/projects/deskbird-hybrid-work/media/card-interests.webp",
+    "src/projects/gaze-assisted-input/media/card-gaze-pointing.webp",
+    "src/projects/embraceme-soft-robotics/media/card-robot.webp",
   ];
 
   // Read the WebP header directly rather than pulling in an image library:
@@ -341,13 +340,13 @@ describe("reference — the card assets", () => {
     return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
   }
 
-  it("are all exactly 4:3, so every plate renders at the same height", () => {
+  it("are all exactly 16:10, so every plate renders at the same height", () => {
     for (const path of CARD_IMAGES) {
       const { width, height } = webpSize(readFileSync(path));
       const ratio = width / height;
       expect(
-        Math.abs(ratio - 4 / 3),
-        `${path} is ${width}x${height} (${ratio.toFixed(3)}), not 4:3`
+        Math.abs(ratio - 16 / 10),
+        `${path} is ${width}x${height} (${ratio.toFixed(3)}), not 16:10`
       ).toBeLessThan(0.01);
     }
   });

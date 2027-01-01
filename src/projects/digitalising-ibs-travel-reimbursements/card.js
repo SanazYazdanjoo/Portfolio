@@ -2,7 +2,7 @@
 // digitalising-ibs-travel-reimbursements.data.js and spreads this object.
 import thumbnailImg from './Project-4.png';
 import thumbnailWebp from './Project-4.webp';
-import cardClaimTable from './card-claim-table.webp';
+import cardApp from './card-app.webp';
 
 export default {
   id: 'digitalising-ibs-travel-reimbursements',
@@ -23,6 +23,11 @@ export default {
   role: {
     en: 'Solo UX Engineer — Research, Design System & Full-Stack',
     de: 'Alleinverantwortlich als UX Engineer — Research, Designsystem & Full-Stack',
+  },
+  // The homepage card's one meta line; `role` is the full wording.
+  cardRole: {
+    en: 'Solo UX Engineer',
+    de: 'UX Engineer, alleinverantwortlich',
   },
   year: '2026',
   context: {
@@ -45,15 +50,15 @@ export default {
     { value: 'React/TS', label: { en: 'app + Vitest suite', de: 'App + Vitest-Suite' } },
   ],
   cardOutcome: {
-    en: 'Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reversed one product priority before building the React interface.',
-    de: 'Eine nachvollziehbare Web-App soll die Fahrtkostenerstattung auf Papier ablösen: Research kartierte 13 Prozessschritte, deckte 6 übersehene Probleme auf und kehrte eine Produktpriorität um, bevor die React-Oberfläche entstand.',
+    en: "I mapped a paper process, surfaced 6 overlooked problems and built the web app designed to replace it.",
+    de: "Papierprozess erfasst, 6 übersehene Probleme aufgedeckt und die Web-App gebaut, die das Papier ablösen soll.",
   },
-  cardImage: cardClaimTable,
+  cardImage: cardApp,
   // Alt text for the real artefact the homepage card shows.
   // The illustration shown on hover stays decorative (alt="").
   cardImageAlt: {
-    en: 'Excerpt from the IBS reimbursement demo, on fictional data: a participant table with ID badges (BL01 to BL03, PK01), names and the means of transport each person used, such as online ticket, car or season ticket',
-    de: 'Ausschnitt aus der IBS-Erstattungsdemo mit fiktiven Daten: eine Teilnehmendentabelle mit ID-Badges (BL01 bis BL03, PK01), Namen und dem jeweils genutzten Verkehrsmittel, etwa Online-Ticket, PKW oder Abo-Karte',
+    en: 'The IBS reimbursement app on fictional data: the monthly overview table of the web version, and in front of it a phone with a participant’s claim, its status steps and the calculated 63.00 euros',
+    de: 'Die IBS-Erstattungs-App mit fiktiven Daten: die Monatsübersicht der Web-Version, davor ein Smartphone mit dem Antrag einer teilnehmenden Person, den Statusschritten und den berechneten 63,00 Euro',
   },
   thumbnail: thumbnailImg,
   thumbnailWebp,

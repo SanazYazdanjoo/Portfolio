@@ -1,18 +1,16 @@
-// The case-study card, matching the design reference plate for plate.
+// The homepage's case-study card: one picture, one title, one meta line, a
+// short text and the skill tags. Nothing else, so the title leads.
 //
-//   article   grid-12, 48px top and bottom, one hairline above
-//   figure    cols 1-5   — fixed 4:3, paper tint, 1px border, CONTAIN
-//   text      cols 6-12  — num/badge, title, meta, outcome, tags
+//   figure    cols 1-6   — fixed 16:10, 1px border, CONTAIN
+//   text      cols 7-12  — badge (in progress only), title, role · year,
+//                          outcome, tags
 //
-// Every card has the same anatomy: there is no lead variant and no
-// text-only variant, so every title starts on the same x-axis and no grid
-// column is ever left empty. A card whose asset does not exist yet renders
-// the reference's own plate in cols 1-5 — the same box, carrying the crop
-// the plate specifies — rather than collapsing the column.
+// From the second card on, a hairline sits above the card, inside the page
+// padding, so it lines up with the text and the pictures.
 //
-// The figure shows the real project artefact: a screen, a chart, a prototype.
-// On fine-pointer hover it dissolves into the drawn illustration. Touch and
-// keyboard readers keep the artefact, which is the part that is evidence.
+// The figure shows the real project artefact: a screen, a study scene, a
+// prototype. On fine-pointer hover it dissolves into the drawn illustration.
+// Touch and keyboard readers keep the artefact, the part that is evidence.
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
@@ -37,7 +35,7 @@ export function StackedProjectCard({ project, index }) {
   const canSwap = Boolean(illustrationSrc && artefact);
   const showIllustration = !artefact || (canSwap && hovered);
   const tags = project.cardTags || [];
-  const meta = [project.year, project.context, project.role].filter(Boolean);
+  const meta = [project.cardRole || project.role, project.year].filter(Boolean);
   const swapTransition = {
     transitionProperty: "opacity, transform",
     transitionDuration: "1400ms",
@@ -68,16 +66,18 @@ export function StackedProjectCard({ project, index }) {
     <article
       ref={ref}
       style={{ "--reveal-delay": `${Math.min(index, 2) * 0.05}s` }}
-      className={`${revealClass(inView)} grid-12 relative group py-s48 border-t rule-t`}
+      className={`${revealClass(inView)} grid-12 items-center relative group pb-s56`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={() => setHovered(false)}
     >
+      {index > 0 && <div aria-hidden="true" className="md:col-span-12 border-t rule-t pb-s56" />}
+
       {/* A card with no asset renders no figure column and no plate. Its text
-          takes all twelve columns rather than leaving cols 1-5 standing
+          takes all twelve columns rather than leaving cols 1-6 standing
           empty — an empty column reads as a missing image, which is the same
           defect a placeholder box was. */}
       {figure && (
-        <div className="md:col-span-5 taste-card-figure" data-card-figure>
+        <div className="md:col-span-6 taste-card-figure" data-card-figure>
           <div className="card-figure rule-frame-in">
             <div className="relative w-full h-full">
               {artefact && (
@@ -120,20 +120,15 @@ export function StackedProjectCard({ project, index }) {
       <div
         data-card-body
         className={`flex flex-col gap-s16 ${
-          figure ? "md:col-start-6 md:col-span-7 mt-s24 md:mt-0" : "md:col-span-12"
+          figure ? "md:col-start-7 md:col-span-6 mt-s24 md:mt-0" : "md:col-span-12"
         }`}
       >
-        <div className="flex items-center gap-s12">
-          <span className="text-num font-mono text-primary-600">
-            {String(index + 1).padStart(2, "0")}
+        {isInProgress && (
+          <span className="self-start text-badge font-mono uppercase text-primary-600 border rule-frame px-s8 py-s3"
+            style={{ "--rule-line-color": "var(--primary-600)" }}>
+            {t("projects.inProgress")}
           </span>
-          {isInProgress && (
-            <span className="text-badge font-mono uppercase text-primary-600 border rule-frame px-s8 py-s3"
-              style={{ "--rule-line-color": "var(--primary-600)" }}>
-              {t("projects.inProgress")}
-            </span>
-          )}
-        </div>
+        )}
 
         {/* The stretched title link is the card's one control: it covers the
             figure and the text, so the card carries no separate link line. */}
@@ -144,24 +139,11 @@ export function StackedProjectCard({ project, index }) {
         </h3>
 
         {meta.length > 0 && (
-          <p className="text-meta font-mono text-dim">{meta.join(" · ")}</p>
+          <p className="text-small text-dim">{meta.join(" · ")}</p>
         )}
 
         {project.cardOutcome && (
           <p className="text-outcome text-text">{project.cardOutcome}</p>
-        )}
-
-        {/* Proof points, data-gated: only a card that declares cardStats
-            grows this row, so the other cards keep their anatomy. */}
-        {Array.isArray(project.cardStats) && project.cardStats.length > 0 && (
-          <dl className="flex flex-wrap gap-x-s24 gap-y-s8">
-            {project.cardStats.map((stat) => (
-              <div key={stat.value} className="flex items-baseline gap-s6">
-                <dt className="text-num font-mono text-primary-600" data-fx-target="count">{stat.value}</dt>
-                <dd className="text-meta font-mono text-dim">{stat.label}</dd>
-              </div>
-            ))}
-          </dl>
         )}
 
         <SkillTagRow tags={tags} className="mt-s8" />

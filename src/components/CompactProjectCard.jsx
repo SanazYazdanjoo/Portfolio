@@ -1,7 +1,6 @@
 // The secondary homepage row: a project that belongs on the page but not
 // beside the flagship case studies. Same parts as StackedProjectCard at a
-// smaller scale (figure cols 1-3, text cols 4-12), without number, proof
-// points or tags. A project opts in with `homeTier: "secondary"` in card.js.
+// smaller scale (figure cols 1-4, text cols 5-12), without tags. A project opts in with `homeTier: "secondary"` in card.js.
 
 import React from "react";
 import { Link } from "react-router-dom";
@@ -11,12 +10,12 @@ export function CompactProjectCard({ project }) {
   const [ref, inView] = useInViewReveal({ amount: 0.05 });
   // The real artefact when there is one, like the cards above it.
   const figure = project.cardImage || project.thumbnailWebp || project.thumbnail;
-  const meta = [project.year, project.context, project.role].filter(Boolean);
+  const meta = [project.cardRole || project.role, project.year].filter(Boolean);
 
   return (
     <article ref={ref} className={`${revealClass(inView)} grid-12 items-center relative group pt-s32`}>
       {figure && (
-        <div className="md:col-span-3" data-card-figure>
+        <div className="md:col-span-4" data-card-figure>
           <div className="card-figure rule-frame-in">
             {/* An artefact is described. An illustration is decorative: the
                 title beside it already names the case study. */}
@@ -33,7 +32,7 @@ export function CompactProjectCard({ project }) {
       <div
         data-card-body
         className={`flex flex-col gap-s8 ${
-          figure ? "md:col-start-4 md:col-span-9 mt-s20 md:mt-0" : "md:col-span-12"
+          figure ? "md:col-start-5 md:col-span-8 mt-s20 md:mt-0" : "md:col-span-12"
         }`}
       >
         <h4 className="text-lead font-display font-bold text-text">
@@ -42,7 +41,7 @@ export function CompactProjectCard({ project }) {
           </Link>
         </h4>
         {meta.length > 0 && (
-          <p className="text-meta font-mono text-dim">{meta.join(" · ")}</p>
+          <p className="text-small text-dim">{meta.join(" · ")}</p>
         )}
         {project.cardOutcome && (
           <p className="text-body text-text">{project.cardOutcome}</p>

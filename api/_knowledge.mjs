@@ -734,7 +734,7 @@ export default {
      "attribution": "Survey respondent on knowing whether submitted documents arrived · translated from German"
     }
    ],
-   "cardOutcome": "Replacing a paper-based travel reimbursement process with a traceable web app: research mapped 13 workflow steps, uncovered 6 overlooked problems, and reversed one product priority before building the React interface.",
+   "cardOutcome": "I mapped a paper process, surfaced 6 overlooked problems and built the web app designed to replace it.",
    "heroStats": [
     {
      "value": "43+ days",
@@ -1085,7 +1085,7 @@ export default {
      "insight": "Success indicators were defined up front and written to fit deskbird's own feature-launch process, which included a metric-definition step: number of interests created, profiles with interests, interest-based events, and attendees — making the feature's impact measurable post-launch."
     }
    ],
-   "cardOutcome": "Investigated why hybrid teams lose informal connection—turning a 57-person survey and 6 contextual inquiries into five design directions and three concepts, with deskbird's stakeholders selecting mine for high-fidelity prototyping.",
+   "cardOutcome": "A 57-person survey and 6 contextual inquiries led to three concepts; deskbird's stakeholders chose mine.",
    "heroStats": [
     {
      "value": "57",

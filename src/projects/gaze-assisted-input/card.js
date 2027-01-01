@@ -6,7 +6,7 @@
 // so a field lives in exactly one of the two files, never both.
 import thumbnailImg from './Project-1.png';
 import thumbnailWebp from './Project-1.webp';
-import cardLargeTargetPanel from './media/card-large-target-panel.webp';
+import cardGazePointing from './media/card-gaze-pointing.webp';
 
 export default {
   id: "gaze-assisted-input",
@@ -50,12 +50,12 @@ export default {
     { value: "20", label: { en: "formative interviews", de: "formative Interviews" } },
     { value: "60%", label: { en: "preferred the gaze technique", de: "bevorzugten die Blick-Technik" } },
   ],
-  cardImage: cardLargeTargetPanel,
+  cardImage: cardGazePointing,
   // Alt text for the real artefact the homepage card shows.
   // The illustration shown on hover stays decorative (alt="").
   cardImageAlt: {
-    en: 'Line chart from the study, large targets: mean movement time in milliseconds for the three input methods across six target distances from 875 to 3226 px. One method stays highest, rising from about 1,600 to about 2,050 ms; the other two stay between about 900 and 1,500 ms',
-    de: 'Liniendiagramm aus der Studie, große Ziele: mittlere Bewegungszeit in Millisekunden für die drei Eingabemethoden über sechs Zieldistanzen von 875 bis 3226 px. Eine Methode liegt durchgehend am höchsten und steigt von etwa 1.600 auf etwa 2.050 ms; die beiden anderen bleiben zwischen etwa 900 und 1.500 ms',
+    en: 'Drawing of the study setup from above: a person wearing eye-tracking glasses looks at a monitor beside a laptop, and a purple line of sight moves the pointer to where they look',
+    de: 'Zeichnung des Studienaufbaus von oben: Eine Person mit Eye-Tracking-Brille blickt auf einen Monitor neben einem Laptop, und eine violette Blicklinie bewegt den Zeiger dorthin',
   },
   thumbnail: thumbnailImg,
   thumbnailWebp,
