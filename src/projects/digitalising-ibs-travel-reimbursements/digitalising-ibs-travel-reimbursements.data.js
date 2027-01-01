@@ -622,8 +622,8 @@ export const projectData = {
             scrollX: true,
             title: { en: 'Sketch, wireframe, deployed screen', de: 'Skizze, Wireframe, fertige Oberfläche' },
             description: {
-              en: 'The same attendance month in three stages. The structure held; colour, states and exceptions came last.',
-              de: 'Derselbe Anwesenheitsmonat in drei Stufen. Die Struktur blieb; Farbe, Zustände und Ausnahmen kamen zuletzt.',
+              en: 'The same attendance month, week by week, in three stages. The structure held; colour, states and exceptions came last.',
+              de: 'Derselbe Anwesenheitsmonat, Woche für Woche, in drei Stufen. Die Struktur blieb; Farbe, Zustände und Ausnahmen kamen zuletzt.',
             },
             alt: {
               en: 'Three-panel strip showing the attendance-month screen as a sketch, wireframe and deployed interface',
