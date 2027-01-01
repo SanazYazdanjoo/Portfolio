@@ -30,7 +30,7 @@ describe("numbered case-study layout", () => {
     const { container } = render();
     expect(screen.queryByRole("button", { name: /read more|more figures|more skills/i })).toBeNull();
     const folds = Object.values(ibs.sectionBlocks).flat().filter((b) => b.type === "fold");
-    expect(folds).toHaveLength(3);
+    expect(folds).toHaveLength(1);
     for (const fold of folds) {
       const button = screen.getByRole("button", { name: fold.label.en });
       expect(button).toHaveAttribute("aria-expanded", "false");
@@ -74,11 +74,10 @@ describe("numbered case-study layout", () => {
     }
   });
 
-  it("keeps the AI disclosure and the image credit at the end of the page, not in the header", () => {
+  it("keeps the AI disclosure at the end of the page, not in the header", () => {
     const { container } = render();
     const closing = within(container.querySelector("#results"));
     expect(closing.getByText(ibs.aiAssistance.en)).toBeInTheDocument();
-    expect(closing.getByText(/Google Gemini/)).toBeInTheDocument();
     expect(container.querySelector(".cs-header").textContent).not.toContain(ibs.aiAssistance.en);
   });
 
@@ -149,6 +148,13 @@ describe("numbered case-study layout", () => {
     expect(calls).toHaveLength(0);
     fireEvent.click(next);
     expect(calls).toHaveLength(1);
+  });
+
+  it("shows the wireframes and the design system without a click", () => {
+    const { container } = render();
+    const gates = container.querySelectorAll("#design [data-embed-gate]");
+    expect(gates).toHaveLength(2);
+    for (const gate of gates) expect(gate.closest("[hidden]")).toBeNull();
   });
 
   it("lists the skills as text links, not chips", () => {

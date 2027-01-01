@@ -824,7 +824,6 @@ export default {
       {
        "type": "columns",
        "title": "What the automated tests enforce",
-       "text": "The web version and the desktop app come from one code base with 1,975 automated tests. The number matters less than what makes the build fail.",
        "columns": [
         {
          "title": "Rules and requirements",
