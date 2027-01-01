@@ -558,6 +558,17 @@ html:not([data-theme="dark"]) .cs-page {
   text-align: left;
 }
 
+/* Before/after pairs: each one a ruled row, text above its two pictures. */
+.cs-page .cs-pair {
+  border-top: 1px solid var(--frame-line);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+}
+
+.cs-page .cs-pair > [data-section-media] {
+  margin-top: 1.25rem;
+}
+
 /* A fold inside a section: one ruled row that opens in place. */
 .cs-page .cs-fold {
   border-block: 1px solid var(--frame-line);

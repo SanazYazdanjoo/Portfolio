@@ -7,8 +7,10 @@
 // in the caption list below, which is also what a screen reader gets: the pins
 // themselves are aria-hidden.
 //
-// On a phone a picture with callouts keeps a readable minimum width and scrolls
-// sideways inside its frame. One without callouts simply fits the screen.
+// On a phone the whole picture would be too small to read, so a callout can
+// bring its own crop (`phone`): the crops replace the picture there, each above
+// its note. Callouts without crops keep the picture at a readable minimum width,
+// scrolling sideways in its frame. A picture without callouts fits the screen.
 
 import { imageDims } from "../../utils/imageDims";
 import { useTranslation } from "../../context/LanguageContext";
@@ -20,22 +22,27 @@ const LETTERS = ["A", "B", "C", "D"];
 export function ProductHero({ meta }) {
   const { t } = useTranslation();
   const callouts = meta.heroCallouts || [];
-  const pans = callouts.length > 0;
+  const crops = callouts.length > 0 && callouts.every((c) => c.phone);
+  const pans = callouts.length > 0 && !crops;
   return (
     <figure className="cs-product-hero m-0 mb-12">
-      <div className="cs-stage">
+      <div className={`cs-stage ${crops ? "hidden md:block print:block" : ""}`}>
         <div
           className={`cs-product-frame cs-frame ${pans ? "overflow-x-auto focus-ring" : "overflow-hidden"}`}
           {...(pans ? { role: "region", "aria-label": t("project.hero.scrollRegion"), tabIndex: 0 } : {})}
         >
           <div className={`relative ${pans ? "min-w-[820px] md:min-w-0" : ""}`}>
-            <img
-              src={meta.heroScreenshot}
-              alt={meta.heroScreenshotAlt || ""}
-              {...imageDims(meta.heroScreenshot)}
-              fetchpriority="high"
-              className="block h-auto w-full"
-            />
+            <picture>
+              {/* Hidden on a phone, so point it at the crop shown there. */}
+              {crops && <source media="(max-width: 767px)" srcSet={callouts[0].phone} />}
+              <img
+                src={meta.heroScreenshot}
+                alt={meta.heroScreenshotAlt || ""}
+                {...imageDims(meta.heroScreenshot)}
+                fetchpriority="high"
+                className="block h-auto w-full"
+              />
+            </picture>
             {callouts.map((c, i) => (
               <span
                 key={c.title}
@@ -50,15 +57,26 @@ export function ProductHero({ meta }) {
         </div>
       </div>
       <figcaption>
-        {pans && (
-          <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-5 p-0 md:grid-cols-3 md:gap-8">
+        {callouts.length > 0 && (
+          <ul className="m-0 mt-6 grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-3 md:gap-8">
             {callouts.map((c, i) => (
-              <li key={c.title} className="flex gap-3">
-                <span aria-hidden="true" className="cs-pin-letter cs-pin-letter--key">{LETTERS[i]}</span>
-                <span className="text-sm leading-relaxed text-text-meta">
-                  <strong className="block text-base font-bold text-text">{c.title}</strong>
-                  {c.text}
-                </span>
+              <li key={c.title}>
+                {crops && (
+                  <img
+                    src={c.phone}
+                    alt=""
+                    {...imageDims(c.phone)}
+                    loading="lazy"
+                    className="cs-frame mb-4 block h-auto w-full md:hidden print:hidden"
+                  />
+                )}
+                <div className="flex gap-3">
+                  <span aria-hidden="true" className="cs-pin-letter cs-pin-letter--key">{LETTERS[i]}</span>
+                  <span className="text-sm leading-relaxed text-text-meta">
+                    <strong className="block text-base font-bold text-text">{c.title}</strong>
+                    {c.text}
+                  </span>
+                </div>
               </li>
             ))}
           </ul>
