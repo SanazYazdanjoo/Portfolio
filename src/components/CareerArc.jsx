@@ -104,7 +104,8 @@ function CareerArcFull({ steps }) {
                     <span
                       className={`inline-block pill-label px-s8 py-s3 rounded-full border
                         rule-pill [--rule-cap:15px] [--fs-pill:15px]
-                        text-primary-600 [--rule-line-color:var(--primary-600)] [--rule-fill-color:var(--bg)]`}
+                        text-primary-600 [--rule-line-color:var(--primary-600)]
+                        ${step.highlight ? "bg-bg" : "[--rule-fill-color:var(--bg)]"}`}
                     >
                       {item}
                     </span>
