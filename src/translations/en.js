@@ -29,8 +29,6 @@ const en = {
   "home.contact.kicker": "03 · Get in touch",
   "home.projects.note": "Recent research and engineering case studies. Earlier production frontend and QA experience (2015–2022) is summarized in my CV.",
   "home.projects.more": "More Experiments",
-  "home.career.academic": "Academic",
-  "home.career.industry": "Industry",
   "home.build.label": "How this site was built",
   "home.build.lead": "Built from scratch.",
   "home.build.body": "Designed and engineered with React, Vite, and Tailwind CSS.",

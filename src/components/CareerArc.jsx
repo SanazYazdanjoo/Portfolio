@@ -4,8 +4,8 @@
 // central to the story.
 //
 //   variant="full"    - About page: numeral, label, years, summary, skills
-//   variant="compact" - homepage, five columns in one row: date, label,
-//                       Academic/Industry and a proof point (industry only)
+//   variant="compact" - homepage, five columns in one row: date, label and
+//                       a proof point (jobs only)
 
 import React from "react";
 import { useInViewReveal, revealClass } from "../hooks/useReveal";
@@ -36,7 +36,6 @@ export function useCareerArc() {
     years: localize(phase.years),
     summary: localize(phase.summary),
     shortLabel: localize(phase.shortLabel ?? phase.label),
-    track: phase.track ? t(`home.career.${phase.track}`) : null,
     proof: phase.proof ? localize(phase.proof) : null,
     highlight: !!phase.highlight,
     skillGroups: phase.skillGroups.map((group) => ({
@@ -146,7 +145,6 @@ function CareerArcCompact({ steps }) {
           <span className={`text-body font-medium ${step.highlight ? "text-primary-600" : "text-text"}`}>
             {step.shortLabel}
           </span>
-          {step.track && <span className="text-small text-dim">{step.track}</span>}
           {step.proof && <span className="text-small text-dim">{step.proof}</span>}
         </li>
       ))}
