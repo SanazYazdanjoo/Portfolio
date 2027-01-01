@@ -237,6 +237,8 @@ const de = {
   "project.process.swipe": "Zum Entdecken wischen →",
   "project.process.keyInsight": "Kernerkenntnis",
   "project.process.hideInsight": "Erkenntnis ausblenden",
+  "project.process.details": "So sind wir vorgegangen",
+  "project.process.hideDetails": "Weniger anzeigen",
   "project.process.ariaLabel": "Schritte des Forschungsprozesses",
 
   "project.phase.discover": "Entdecken",
@@ -411,6 +413,7 @@ const de = {
   "project.media.whatItShows": "Was das zeigt",
   "project.media.openFullPage": "Ganze Seite öffnen",
   "project.media.opensNewTab": "öffnet das vollständige Dokument in einem neuen Tab",
+  "project.media.cardCredit": "Die Illustration auf der Karte dieses Projekts wurde mit Google Gemini generiert.",
   "project.media.heroCredit": "Illustration mit Google Gemini generiert.",
 
   // Zeugnisse & Zertifikate

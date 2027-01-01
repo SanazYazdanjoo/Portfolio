@@ -26,9 +26,17 @@ describe("numbered case-study layout", () => {
     });
   });
 
-  it("folds nothing away except the one appendix, which stays in the DOM", () => {
+  it("keeps the decisions open and folds only supporting detail, which stays in the DOM", () => {
     const { container } = render();
     expect(screen.queryByRole("button", { name: /read more|more figures|more skills/i })).toBeNull();
+    const folds = Object.values(ibs.sectionBlocks).flat().filter((b) => b.type === "fold");
+    expect(folds).toHaveLength(3);
+    for (const fold of folds) {
+      const button = screen.getByRole("button", { name: fold.label.en });
+      expect(button).toHaveAttribute("aria-expanded", "false");
+      expect(document.getElementById(button.getAttribute("aria-controls"))).toHaveAttribute("hidden");
+    }
+    expect(container.querySelectorAll(".cs-fold .cs-decision")).toHaveLength(0);
     const toggle = screen.getByRole("button", { name: ibs.appendix.title.en });
     const body = container.querySelector("#appendix-body");
     expect(toggle).toHaveAttribute("aria-expanded", "false");

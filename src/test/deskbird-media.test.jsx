@@ -89,7 +89,8 @@ describe("deskbird page end to end", () => {
     expect(placeholders()).toHaveLength(0);
 
     const modal = enrichedProjectData.figures.solution[0];
-    expect(screen.getByAltText(modal.alt.en)).toBeInTheDocument();
+    // Twice: it opens the page, and it illustrates the Solution.
+    expect(screen.getAllByAltText(modal.alt.en)).toHaveLength(2);
 
     // Do not pin this test to a process-array index: hiding unresolved media can
     // legitimately leave any individual step with zero figures. Instead verify
@@ -99,12 +100,13 @@ describe("deskbird page end to end", () => {
       .find((figure) => figure?.src && figure?.alt?.en && figure?.alt?.de && figure?.caption?.en && figure?.caption?.de);
 
     expect(processFigure).toBeTruthy();
-    expect(screen.getByRole("img", { name: processFigure.alt.en })).toBeInTheDocument();
+    // Folded under "How we did it", so look past the closed panel.
+    expect(screen.getByRole("img", { name: processFigure.alt.en, hidden: true })).toBeInTheDocument();
     expect(screen.getByText(processFigure.caption.en)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "toggle-lang" }));
-    expect(screen.getByAltText(modal.alt.de)).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: processFigure.alt.de })).toBeInTheDocument();
+    expect(screen.getAllByAltText(modal.alt.de)).toHaveLength(2);
+    expect(screen.getByRole("img", { name: processFigure.alt.de, hidden: true })).toBeInTheDocument();
     expect(screen.getByText(processFigure.caption.de)).toBeInTheDocument();
     expect(placeholders()).toHaveLength(0);
     expect(real()).toHaveLength(imageFigures.length);

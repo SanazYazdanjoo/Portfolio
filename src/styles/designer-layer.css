@@ -159,6 +159,10 @@ html:not([data-theme="dark"]) .cs-showcase {
   color: var(--text);
 }
 html #contact a[href^="mailto:"] { font-size: clamp(1.6rem, 3.5vw, 3rem); letter-spacing: -0.03em; }
+/* On a phone the size follows the width, so the address stays on one line. */
+@media (max-width: 480px) {
+  html #contact a[href^="mailto:"] { font-size: min(1.6rem, 5.8vw); }
+}
 /* The Work heading sits in a 7-column cell; let it span the row so its
    numeral lands on the right edge like the other two. */
 @media (min-width: 768px) {

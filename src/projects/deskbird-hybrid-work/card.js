@@ -48,8 +48,8 @@ export default {
     { value: "B2B SaaS", label: { en: "· Figma prototype", de: "· Figma-Prototyp" } },
   ],
   cardImage: cardInterestPicker,
-  // Alt text for the real artefact the homepage card reveals on hover/focus.
-  // The illustration beside it stays decorative (alt="").
+  // Alt text for the real artefact the homepage card shows.
+  // The illustration shown on hover stays decorative (alt="").
   cardImageAlt: {
     en: 'Interest picker from the hybrid-work concept: rounded chips for interests such as Running, Cinema, Travel, Foods and Hiking, each with a count of colleagues; Movies and Yoga are selected and filled in purple',
     de: 'Interessen-Auswahl aus dem Hybrid-Work-Konzept: abgerundete Chips für Interessen wie Laufen, Kino, Reisen, Essen und Wandern, jeweils mit der Zahl der Kolleg:innen; Filme und Yoga sind ausgewählt und lila gefüllt',

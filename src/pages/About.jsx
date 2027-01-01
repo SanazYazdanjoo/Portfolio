@@ -4,7 +4,7 @@
 
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { profileData as rawProfile, coreExpertise } from "../data/profile";
+import { profileData as rawProfile } from "../data/profile";
 import { SkillTagRow } from "../components/SkillTagRow";
 import { useLocalizedProfile } from "../hooks/useLocalizedProfile";
 import { voluntaryItems as rawVoluntary } from "../data/voluntary";
@@ -83,14 +83,22 @@ export default function About() {
               {profileData.bio}
             </p>
             {/* What to hire her for, before the career story explains why:
-                the first skills category in data.json, as the same chips the
-                project cards use. The supporting breadth stays on the CV. */}
-            {coreExpertise.length > 0 && (
+                the homepage's three groups, so engineering stands beside
+                research and design here too. Content: profile.expertiseGroups
+                in data.json. */}
+            {profileData.expertiseGroups?.length > 0 && (
               <div className="mt-8">
-                <p className="mb-3 text-label font-mono uppercase text-primary-600">
+                <h2 className="mb-4 text-label font-mono uppercase text-primary-600">
                   {t("cv.skillCategory.core")}
-                </p>
-                <SkillTagRow tags={coreExpertise} />
+                </h2>
+                <div className="flex flex-col gap-5">
+                  {profileData.expertiseGroups.map((group) => (
+                    <div key={group.id}>
+                      <h3 className="mb-2 font-display text-base font-bold text-text">{group.title}</h3>
+                      <SkillTagRow tags={group.items} />
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </motion.div>

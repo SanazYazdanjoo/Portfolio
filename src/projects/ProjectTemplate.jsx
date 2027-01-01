@@ -324,9 +324,9 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
               style={{ "--measure": navCollapsed ? "88ch" : "68ch" }}
             >
               <FlownTagsProvider value={orbit.flown}>
-                <ProjectHeader meta={meta} tags={tags} hero={meta.heroCallouts ? <ProductHero meta={meta} /> : null} />
+                <ProjectHeader meta={meta} tags={tags} hero={meta.heroScreenshot ? <ProductHero meta={meta} /> : null} />
                 {!numbered && <AtAGlance meta={meta} />}
-                {!meta.heroCallouts && hasHeroImage && <ProjectHero meta={meta} scrollY={scrollY} inline />}
+                {!meta.heroScreenshot && hasHeroImage && <ProjectHero meta={meta} scrollY={scrollY} inline />}
               </FlownTagsProvider>
 
               {/* Phone section index — in flow, scrolls away with the header
@@ -360,7 +360,7 @@ export default function ProjectTemplate({ meta: rawMeta, children }) {
                   same slot, and splitting them into separate guards is how the
                   gallery branch went missing before. */}
               {meta.process && meta.process.length > 0 ? (meta.evidenceChain?.length > 0 ? null : (
-                <ProcessGallerySection items={meta.process} milestones={meta.milestones} number={sectionNumber("process")}
+                <ProcessGallerySection items={meta.process} compact={meta.processCompact} milestones={meta.milestones} number={sectionNumber("process")}
                   kicker={kickerFor("process")} heading={headingFor("process")}
                   isOpen={openSections.has("process")} onToggle={() => toggleSection("process")}
                   staggerDelayMs={staggerDelayFor("process")} />

@@ -36,12 +36,25 @@ describe("Lighter case-study layout", () => {
     expect(screen.getByRole("button", { name: /enlarge figure: b$/i })).toBeInTheDocument();
   });
 
-  it("places the hero illustration under the header at a capped width, not as a banner", () => {
+  it("opens with the real picture right under the title, before the facts", () => {
     const { container } = renderWithProviders(<ProjectTemplate meta={deskbirdData} />);
-    const hero = container.querySelector(".cs-hero");
-    expect(hero).not.toBeNull();
-    expect(hero.className).toMatch(/max-w-\[760px\]/);
-    expect(container.querySelector(".cs-column").contains(hero)).toBe(true);
+    const header = container.querySelector(".cs-header");
+    const order = [...header.querySelectorAll("h1, .cs-product-hero, .cs-metrics, .cs-meta")];
+    expect(order.map((el) => el.tagName)).toEqual(["H1", "FIGURE", "DIV", "DL"]);
+    expect(container.querySelector(".cs-hero")).toBeNull();
+    // Still says which picture is generated.
+    expect(within(header).getByText(/Google Gemini/)).toBeInTheDocument();
+  });
+
+  it("shows each deskbird step as one sentence and opens the detail on request", () => {
+    const { container } = renderWithProviders(<ProjectTemplate meta={deskbirdData} />);
+    const steps = container.querySelector("#process-body");
+    const toggles = within(steps).getAllByRole("button", { name: "How we did it", hidden: true });
+    expect(toggles).toHaveLength(deskbirdData.process.length);
+    const full = within(steps).getByText(deskbirdData.process[0].annotation.en);
+    expect(full).not.toBeVisible();
+    fireEvent.click(toggles[0]);
+    expect(full).toBeVisible();
   });
 
   it("marks a very wide lead figure so the split layout can stack it", () => {

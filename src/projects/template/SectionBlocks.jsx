@@ -1,11 +1,11 @@
 // A section body made of typed blocks, for a case study that writes
 // `sectionBlocks` (keyed by section id) instead of one long paragraph per
 // section. The prose is short and always open: there is no "Read more" in
-// this layout. Everything a first-pass reader does not need goes to the one
-// MethodologyAppendix at the end of the page.
+// this layout. Detail a first-pass reader does not need goes into a `fold`
+// beside the point it supports, or to the MethodologyAppendix at the end.
 //
 // Block types: figures, showcase (figures on a full-width dark band), quotes, stats, decision, palette, columns, facts,
-// skills, chain, prose. An unknown type throws in tests (projects.test.js)
+// skills, chain, prose, fold (other blocks behind one labelled toggle). An unknown type throws in tests (projects.test.js)
 // rather than rendering nothing.
 
 import { useId } from "react";
@@ -13,7 +13,7 @@ import { Link } from "react-router-dom";
 import SectionMedia from "../SectionMedia";
 import { useTranslation } from "../../context/LanguageContext";
 import { getSkillFilterHref } from "../../utils/skillEvidence";
-import { firstSentence } from "./Calm";
+import { Disclosure, firstSentence } from "./Calm";
 import { EvidenceChain } from "./EvidenceChain";
 import { MetricsStrip } from "./MetricsStrip";
 import { VerbatimList } from "./Verbatims";
@@ -184,6 +184,14 @@ function SkillsBlock({ block, tags = [] }) {
   );
 }
 
+function FoldBlock({ block, meta }) {
+  return (
+    <Disclosure label={block.label} className="cs-fold">
+      <BlockList blocks={block.blocks} meta={meta} />
+    </Disclosure>
+  );
+}
+
 const RENDERERS = {
   prose: ({ block }) => (
     <div>
@@ -201,21 +209,26 @@ const RENDERERS = {
   facts: FactsBlock,
   skills: ({ block, meta }) => <SkillsBlock block={block} tags={meta.tags} />,
   chain: ({ meta }) => <EvidenceChain items={meta.evidenceChain} numbered={false} />,
+  fold: FoldBlock,
 };
+
+function BlockList({ blocks, meta }) {
+  return blocks.map((block, i) => {
+    const Block = RENDERERS[block.type];
+    if (!Block) throw new Error(`SectionBlocks: unknown block type "${block.type}"`);
+    return (
+      <div key={i} className="cs-block" data-block={block.type}>
+        <Block block={block} meta={meta} />
+      </div>
+    );
+  });
+}
 
 export function SectionBlocks({ text, blocks, meta }) {
   return (
     <div className="cs-blocks">
       <OpenProse text={text} />
-      {blocks.map((block, i) => {
-        const Block = RENDERERS[block.type];
-        if (!Block) throw new Error(`SectionBlocks: unknown block type "${block.type}"`);
-        return (
-          <div key={i} className="cs-block" data-block={block.type}>
-            <Block block={block} meta={meta} />
-          </div>
-        );
-      })}
+      <BlockList blocks={blocks} meta={meta} />
     </div>
   );
 }

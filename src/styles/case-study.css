@@ -520,34 +520,53 @@ html:not([data-theme="dark"]) .cs-page {
 }
 
 
-/* One left edge from the badge down to the page body. */
-.cs-page[data-layout="numbered"] .cs-header {
+/* One left edge from the badge down to the page body, on every case study. */
+.cs-page .cs-column .cs-header {
   text-align: left;
 }
 
-.cs-page[data-layout="numbered"] .cs-header h1,
-.cs-page[data-layout="numbered"] .cs-tagline,
-.cs-page[data-layout="numbered"] .cs-metrics,
-.cs-page[data-layout="numbered"] .cs-metrics > div > div:last-child {
+.cs-page .cs-column .cs-header h1,
+.cs-page .cs-column .cs-tagline,
+.cs-page .cs-column .cs-metrics,
+.cs-page .cs-column .cs-metrics > div > div:last-child {
   margin-inline: 0;
 }
 
-.cs-page[data-layout="numbered"] .cs-metrics {
+.cs-page .cs-column .cs-metrics {
   max-width: none;
   column-gap: 2rem;
 }
 
-.cs-page[data-layout="numbered"] .cs-metrics > div {
+.cs-page .cs-column .cs-metrics > div {
   padding-inline: 0;
 }
 
-.cs-page[data-layout="numbered"] .cs-meta {
+.cs-page .cs-column .cs-meta {
   transform: none;
   border-radius: 10px;
 }
 
-.cs-page[data-layout="numbered"] .cs-index ol {
+.cs-page .cs-column .cs-index ol {
   justify-content: flex-start;
+}
+
+.cs-page .cs-column .cs-glance {
+  margin-inline: 0;
+}
+
+.cs-page .cs-column .cs-glance > div > div > p:first-child {
+  text-align: left;
+}
+
+/* A fold inside a section: one ruled row that opens in place. */
+.cs-page .cs-fold {
+  border-block: 1px solid var(--frame-line);
+  padding-block: 1.25rem;
+}
+
+.cs-page .cs-fold > button {
+  font-size: 1rem;
+  text-align: left;
 }
 
 /* Label left, value right: methods, tech stack, skills. */

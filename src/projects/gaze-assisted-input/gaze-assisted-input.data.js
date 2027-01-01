@@ -8,6 +8,7 @@ import challenge from './media/challenge.png';
 import magicDemo from './media/magic-demo.mp4';
 import ninjaDemo from './media/ninja-demo.mp4';
 
+import chartMovementTime from './media/chart-movement-time.webp';
 import SUS from './media/sus.png';
 import experimentalDesign from './media/experimental_design.png';
 import threeInputMethods from './media/three_input_methods.png';
@@ -23,8 +24,16 @@ export const projectData = {
   // read as a contradiction. (F1, confirmed by the owner 2026-08-24.)
   timeline: { en: "10/2025 – 04/2026 · defence 05/2026 · grade 1.5", de: "10/2025 – 04/2026 · Verteidigung 05/2026 · Note 1,5" },
 
-  heroImage: thumbnailImg,
-  heroIsGenerated: true, // hero generated with Google Gemini — renders the credit
+  heroIsGenerated: true, // the card illustration was generated with Google Gemini — renders the credit
+  heroScreenshot: chartMovementTime,
+  heroScreenshotAlt: {
+    en: "Two line charts of mean movement time in milliseconds over six pointing distances, for large and small targets. MAGIC is slowest throughout. The mouse is fastest at short distances, and the Ninja technique is faster at 1684 and 2243 pixels",
+    de: "Zwei Liniendiagramme der mittleren Bewegungszeit in Millisekunden über sechs Zeigedistanzen, für große und kleine Ziele. MAGIC ist durchgehend am langsamsten. Die Maus ist bei kurzen Distanzen am schnellsten, die Ninja-Technik bei 1684 und 2243 Pixeln",
+  },
+  heroCaption: {
+    en: "The main result: mean movement time for each technique, distance and target size.",
+    de: "Das Hauptergebnis: mittlere Bewegungszeit je Technik, Distanz und Zielgröße.",
+  },
 
   methods: [
     { en: "Within-Subjects Experiment (3×2×6)",   de: "Within-Subjects-Experiment (3×2×6)" },

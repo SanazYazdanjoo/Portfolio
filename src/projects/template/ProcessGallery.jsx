@@ -7,6 +7,7 @@ import { HandChevron } from "../../components/HandIcons";
 import { EASE } from "./constants";
 import SectionMedia from "../SectionMedia";
 import { MilestoneRail } from "./MilestoneRail";
+import { Disclosure, firstSentence } from "./Calm";
 import { EARLY_VIEWPORT, SETTLED, settleFrom } from "../../utils/reveal";
 
 // Phase config. Labels are resolved via t() at render time; only keys live here.
@@ -21,7 +22,11 @@ const PHASE_META = {
 // naturally than a horizontal scroll rail, and fits the narrower content
 // column without needing scroll affordances (edge fades, arrows, a
 // progress dial) to tell the reader there's more.
-function ProcessStep({ item, index, total }) {
+//
+// `compact` (a project's `processCompact`): each step shows what was learned in
+// one sentence, the step's `summary` or the first sentence of its insight. How
+// it was done, the full insight and the figures open below it.
+function ProcessStep({ item, index, total, compact = false }) {
   const { t } = useTranslation();
   const [expanded, setExpanded] = useState(false);
   const insightId = useId();
@@ -80,11 +85,32 @@ function ProcessStep({ item, index, total }) {
             {item.title}
           </h3>
 
-          <p className="text-sm text-text-meta leading-relaxed">
-            {item.annotation}
-          </p>
+          {compact && (
+            <>
+              <p className="text-base text-text leading-relaxed">
+                {item.summary || firstSentence(item.insight) || firstSentence(item.annotation)}
+              </p>
+              <Disclosure label={t("project.process.details")} openLabel={t("project.process.hideDetails")} className="mt-3">
+                <p className="text-base text-text-meta leading-relaxed">{item.annotation}</p>
+                {item.insight && (
+                  <p className="mt-4 text-base text-text-meta leading-relaxed">{item.insight}</p>
+                )}
+                {item.figures?.length > 0 && (
+                  <div className="[&>[data-section-media]]:mt-6">
+                    <SectionMedia items={item.figures} />
+                  </div>
+                )}
+              </Disclosure>
+            </>
+          )}
 
-          {item.insight && (
+          {!compact && (
+            <p className="text-sm text-text-meta leading-relaxed">
+              {item.annotation}
+            </p>
+          )}
+
+          {!compact && item.insight && (
             <div className="mt-3">
               <button
                 onClick={() => setExpanded((p) => !p)}
@@ -134,7 +160,7 @@ function ProcessStep({ item, index, total }) {
               one or two full-size figures (deskbird) reads like the rest of
               the page. `imagePath` above stays as the legacy 150px thumbnail
               for the data files still using it. */}
-          {item.figures?.length > 0 && (
+          {!compact && item.figures?.length > 0 && (
             <div className="[&>[data-section-media]]:mt-6">
               <SectionMedia items={item.figures} />
             </div>
@@ -153,6 +179,7 @@ function ProcessStep({ item, index, total }) {
 export function ProcessGallerySection({
   items,
   milestones,
+  compact = false,
   number,
   isOpen,
   onToggle,
@@ -192,7 +219,7 @@ export function ProcessGallerySection({
           <MilestoneRail milestones={milestones} />
           <ol className="list-none p-0 m-0 max-w-measure transition-[max-width] duration-300 ease-smooth" role="list" aria-label={t("project.process.ariaLabel")}>
             {items.map((item, i) => (
-              <ProcessStep key={`${item.phase}-${i}`} item={item} index={i} total={items.length} />
+              <ProcessStep key={`${item.phase}-${i}`} item={item} index={i} total={items.length} compact={compact} />
             ))}
           </ol>
         </div>
