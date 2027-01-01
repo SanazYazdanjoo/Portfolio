@@ -30,7 +30,7 @@ const de = {
   "home.career.industry": "Berufspraxis",
   "home.build.label": "Wie diese Website entstanden ist",
   "home.build.lead": "Von Grund auf entwickelt.",
-  "home.build.body": "Gestaltet und umgesetzt mit React, Vite und Tailwind CSS – ohne Templates oder Website-Baukasten.",
+  "home.build.body": "Gestaltet und umgesetzt mit React, Vite und Tailwind CSS.",
   "home.build.link": "Quellcode auf GitHub ansehen",
   "projects.title": "Projekte",
   "projects.viewProject": "Fallstudie ansehen",
@@ -401,8 +401,6 @@ const de = {
   "project.nav.label": "Projektnavigation",
   "project.nav.previous": "Vorheriges Projekt",
   "project.nav.next": "Nächstes Projekt",
-  "project.card.readCaseStudy": "Fallstudie lesen",
-  "project.card.readInProgress": "Laufende Arbeit lesen",
 
   // Project detail — figure viewer chrome
   "project.media.playVideo": "Video abspielen",
