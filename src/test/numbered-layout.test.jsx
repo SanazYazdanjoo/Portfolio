@@ -30,7 +30,7 @@ describe("numbered case-study layout", () => {
     const { container } = render();
     expect(screen.queryByRole("button", { name: /read more|more figures|more skills/i })).toBeNull();
     const folds = Object.values(ibs.sectionBlocks).flat().filter((b) => b.type === "fold");
-    expect(folds).toHaveLength(3);
+    expect(folds).toHaveLength(1);
     for (const fold of folds) {
       const button = screen.getByRole("button", { name: fold.label.en });
       expect(button).toHaveAttribute("aria-expanded", "false");
@@ -74,11 +74,10 @@ describe("numbered case-study layout", () => {
     }
   });
 
-  it("keeps the AI disclosure and the image credit at the end of the page, not in the header", () => {
+  it("keeps the AI disclosure at the end of the page, not in the header", () => {
     const { container } = render();
     const closing = within(container.querySelector("#results"));
     expect(closing.getByText(ibs.aiAssistance.en)).toBeInTheDocument();
-    expect(closing.getByText(/Google Gemini/)).toBeInTheDocument();
     expect(container.querySelector(".cs-header").textContent).not.toContain(ibs.aiAssistance.en);
   });
 
@@ -123,6 +122,39 @@ describe("numbered case-study layout", () => {
       if (strip.closest("button")) expect(strip.textContent).toBe("Click to enlarge");
       else expect(strip.closest("a").getAttribute("href")).toMatch(/\.html$/);
     }
+  });
+
+  it.each(["en", "de"])("%s: shows the seven role profiles as one scrolling row of real text", (lang) => {
+    window.localStorage.setItem("portfolio-lang", lang);
+    const { container } = render();
+    const row = container.querySelector(".cs-profiles");
+    const { profiles } = Object.values(ibs.sectionBlocks).flat().flatMap((b) => b.blocks ?? []).find((b) => b.type === "profiles");
+    const cards = row.querySelectorAll('[role="listitem"]');
+    expect(cards).toHaveLength(7);
+    cards.forEach((card, i) => {
+      for (const field of ["name", "role", "quote", "evidence"]) expect(card.textContent).toContain(profiles[i][field][lang]);
+    });
+    expect(row).toHaveAttribute("tabindex", "0");
+  });
+
+  it("scrolls the role profiles with the buttons and stops at the first one", () => {
+    const { container } = render();
+    const row = container.querySelector(".cs-profiles");
+    const calls = [];
+    row.scrollBy = (options) => calls.push(options);
+    const [previous, next] = container.querySelectorAll(".cs-profiles-button");
+    expect(previous).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(previous);
+    expect(calls).toHaveLength(0);
+    fireEvent.click(next);
+    expect(calls).toHaveLength(1);
+  });
+
+  it("shows the wireframes and the design system without a click", () => {
+    const { container } = render();
+    const gates = container.querySelectorAll("#design [data-embed-gate]");
+    expect(gates).toHaveLength(2);
+    for (const gate of gates) expect(gate.closest("[hidden]")).toBeNull();
   });
 
   it("lists the skills as text links, not chips", () => {

@@ -569,6 +569,86 @@ html:not([data-theme="dark"]) .cs-page {
   margin-top: 1.25rem;
 }
 
+/* Role profiles: one row of cards that scrolls sideways. A slice of the next
+   card always shows, so it is clear there are more. */
+.cs-page .cs-profiles {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 86%;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-bottom: 0.75rem;
+  /* Without this the seven cards widen the whole section on a phone. */
+  contain: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 640px) {
+  .cs-page .cs-profiles { grid-auto-columns: calc((100% - 2rem) / 2.2); }
+}
+
+@media (min-width: 1100px) {
+  .cs-page .cs-profiles { grid-auto-columns: calc((100% - 3rem) / 3.2); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cs-page .cs-profiles { scroll-behavior: smooth; }
+}
+
+.cs-page .cs-profile {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--frame-line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 1.25rem;
+  scroll-snap-align: start;
+}
+
+/* Paper white in both themes: the icons are black line drawings. */
+.cs-page .cs-profile-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-width: 3px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.cs-page .cs-profile-icon img {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.cs-page .cs-profiles-button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--frame-line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--primary-600);
+}
+
+.cs-page .cs-profiles-button[aria-disabled="true"] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+@media print {
+  .cs-page .cs-profiles {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, 1fr);
+    overflow: visible;
+  }
+}
+
 /* A fold inside a section: one ruled row that opens in place. */
 .cs-page .cs-fold {
   border-block: 1px solid var(--frame-line);

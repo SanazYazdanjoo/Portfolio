@@ -22,8 +22,13 @@ import webOverview from './web-overview.webp';
 import umlPreview from './UML-preview.png';
 import fiveW1HFrame from './5W1H.png';
 import stakeholderMap from './Stakeholders.png';
-import roleProfilesEn from './role-profiles-en.webp';
-import roleProfilesDe from './role-profiles-de.webp';
+import profileAdmin from './profile-admin.webp';
+import profileYusuf from './profile-yusuf.webp';
+import profileAesha from './profile-aesha.webp';
+import profileSylvia from './profile-sylvia.webp';
+import profileLecturer from './profile-lecturer.webp';
+import profileApprovers from './profile-approvers.webp';
+import profileFinance from './profile-finance.webp';
 import designSystemSheet from './IBS-Design-System.png';
 import architectureDiagram from './App-Architecture-Simplified.png';
 import beforeAfterArtefacts from './before-after.webp';
@@ -37,7 +42,6 @@ import submissionBefore from './submission-before.webp';
 import submissionAfter from './submission-after.webp';
 import overviewAmount from './overview-amount.webp';
 import overviewWaiting from './overview-waiting.webp';
-import architectureGuarantees from './architecture-guarantees.png';
 import processStrip from './process-sketch-wireframe-shipped.svg';
 // Same wireframe as wireframe-attendance-month.png, greys darkened so it reads
 // as a preview.
@@ -51,8 +55,9 @@ const DEMO_DATA = { en: 'Desktop app, German interface, invented demo data', de:
 const still = (figure) => ({ type: 'image', span: 2, uncropped: true, ...figure });
 
 // The two halves of a before/after pair.
-const before = (src, alt) => still({ src, alt, span: 1, caption: { en: 'Before', de: 'Vorher' } });
-const after = (src, alt) => still({ src, alt, span: 1, caption: { en: 'After', de: 'Nachher' } });
+// Both must show the same step of the work; the captions name what each one is.
+const before = (src, what, alt) => still({ src, alt, span: 1, caption: { en: `Before: ${what.en}`, de: `Vorher: ${what.de}` } });
+const after = (src, what, alt) => still({ src, alt, span: 1, caption: { en: `After: ${what.en}`, de: `Nachher: ${what.de}` } });
 
 // Third-party embeds. SectionMedia loads them only after a click; `preview`
 // is our own static image, shown above the consent gate.
@@ -147,8 +152,8 @@ const LIVE_DEMO = {
 
 // Used twice: as project fields and inside a block.
 const AI_ASSISTANCE = {
-    en: 'AI-assisted implementation: AI coding tools supported development. Research, requirements, design decisions, architecture, and final verification were my responsibility.',
-    de: 'KI-unterstützte Umsetzung: KI-Coding-Tools unterstützten die Entwicklung. Forschung, Anforderungen, Designentscheidungen, Architektur und finale Prüfung lagen in meiner Verantwortung.',
+    en: 'AI-assisted implementation: AI coding tools supported development. Research, requirements, design decisions, architecture, and final verification were my responsibility. Automated tests check the calculations and access rights whenever the app changes.',
+    de: 'KI-unterstützte Umsetzung: KI-Coding-Tools unterstützten die Entwicklung. Forschung, Anforderungen, Designentscheidungen, Architektur und finale Prüfung lagen in meiner Verantwortung. Automatisierte Tests prüfen bei jeder Änderung an der App die Berechnungen und Zugriffsrechte.',
   };
 const METHODS = [
     { en: 'Insider process observation (>1 year)', de: 'Insider-Prozessbeobachtung (>1 Jahr)' },
@@ -368,23 +373,65 @@ export const projectData = {
         blocks: [
           { type: 'facts', items: [{ label: { en: 'Methods', de: 'Methoden' }, value: METHODS }] },
           {
-            type: 'figures',
-            figures: [
-              still({
-                src: { en: roleProfilesEn, de: roleProfilesDe },
-                href: `${DOCS}/Personas/Persona.html`,
-                scrollX: true,
-                title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
-                description: {
-                  en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it. Quotes are translated from German.',
-                  de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
-                },
-                alt: {
-                  en: 'Set of seven composite role-profile cards with role labels and research quotes',
-                  de: 'Set aus sieben zusammengesetzten Rollenprofilen mit Rollenbezeichnungen und Forschungszitaten',
-                },
-                linkLabel: { en: 'Open the role profiles', de: 'Rollenprofile öffnen' },
-              }),
+            type: 'profiles',
+            title: { en: 'Seven role profiles', de: 'Sieben Rollenprofile' },
+            text: {
+              en: 'Composite profiles, not portraits of participants. Each one states the evidence behind it. Quotes are translated from German.',
+              de: 'Zusammengesetzte Profile, keine Porträts von Teilnehmenden. Jedes nennt seine Evidenzbasis.',
+            },
+            link: { href: `${DOCS}/Personas/Persona.html`, label: { en: 'Open the full role profiles', de: 'Vollständige Rollenprofile öffnen' } },
+            // Ring colour = role, ring line = how well the profile is backed
+            // (solid, dashed, dotted), as in the linked document.
+            profiles: [
+              {
+                name: { en: 'The Admin', de: 'Admin' },
+                role: { en: 'Administration', de: 'Verwaltung' },
+                quote: { en: 'If I’m sick for a week, nine people don’t get their money on time.', de: 'Wenn ich eine Woche krank bin, bekommen neun Leute ihr Geld nicht rechtzeitig.' },
+                evidence: { en: 'own practice, confirmed by an expert', de: 'eigene Praxis, durch Fachperson bestätigt' },
+                icon: profileAdmin, ring: '#BD6E6E', line: 'solid',
+              },
+              {
+                name: { en: 'Yusuf Amini', de: 'Yusuf Amini' },
+                role: { en: 'Participant · online ticket', de: 'TN · Online-Ticket' },
+                quote: { en: 'I get no feedback. I upload everything and just have to wait.', de: 'Ich bekomme keine Rückmeldung – ich lade alles hoch und muss einfach warten.' },
+                evidence: { en: 'constructed from documents and practice', de: 'aus Dokumenten und Praxis konstruiert' },
+                icon: profileYusuf, ring: '#346280', line: 'dashed',
+              },
+              {
+                name: { en: 'Aesha Demir', de: 'Aesha Demir' },
+                role: { en: 'Participant · Abo-Karte', de: 'TN · Abo-Karte' },
+                quote: { en: 'I wait until the money is in my account.', de: 'Ich warte, bis das Geld auf dem Konto ist.' },
+                evidence: { en: 'observed case, to be confirmed', de: 'beobachteter Fall, noch zu bestätigen' },
+                icon: profileAesha, ring: '#346280', line: 'dashed',
+              },
+              {
+                name: { en: 'Sylvia Weber', de: 'Sylvia Weber' },
+                role: { en: 'Participant · car', de: 'TN · PKW' },
+                quote: { en: 'I have to sign something and make a special trip for it.', de: 'Ich muss etwas unterschreiben und dafür extra kommen.' },
+                evidence: { en: 'observed case, to be confirmed', de: 'beobachteter Fall, noch zu bestätigen' },
+                icon: profileSylvia, ring: '#346280', line: 'dashed',
+              },
+              {
+                name: { en: 'Dr. Brandt', de: 'Dr. Brandt' },
+                role: { en: 'Lecturer', de: 'Dozent' },
+                quote: { en: 'Which Tuesday three weeks ago? I honestly can’t tell you any more.', de: 'Welcher Dienstag vor drei Wochen? Das kann ich Ihnen ehrlich nicht mehr sagen.' },
+                evidence: { en: 'constructed, not validated', de: 'konstruiert, nicht validiert' },
+                icon: profileLecturer, ring: '#408B8B', line: 'dashed',
+              },
+              {
+                name: { en: 'The Approvers', de: 'Die Genehmigenden' },
+                role: { en: 'Approval / finance', de: 'Genehmiger / Finanzer' },
+                quote: { en: 'It’s really tedious that I have to look for every document on a separate platform …', de: 'Es ist wirklich mühsam, dass ich jedes Dokument auf einer eigenen Plattform suchen muss …' },
+                evidence: { en: 'interview quote, the rest constructed', de: 'Interviewzitat, der Rest konstruiert' },
+                icon: profileApprovers, ring: '#425F0B', line: 'dotted',
+              },
+              {
+                name: { en: 'Finance & Compliance', de: 'Finanzen & Compliance' },
+                role: { en: 'AWO Finance / EKN', de: 'AWO Finanzen / EKN' },
+                quote: { en: 'I think one of the biggest problems is the back and forth between different people because of missing documents or queries …', de: 'Ich glaube, eines der größten Probleme ist das Hin und Her zwischen verschiedenen Leuten wegen fehlender Unterlagen oder Rückfragen …' },
+                evidence: { en: 'interview quote, the rest a hypothesis', de: 'Interviewzitat, der Rest Hypothese' },
+                icon: profileFinance, ring: '#2E400C', line: 'dotted',
+              },
             ],
           },
         ],
@@ -494,11 +541,11 @@ export const projectData = {
             },
             open: { en: 'The app does not yet learn when a claim is paid.', de: 'Die App erfährt noch nicht, wann ein Antrag ausgezahlt ist.' },
             figures: [
-              before(trackerBefore, {
+              before(trackerBefore, { en: 'Excel tracker', de: 'Excel-Tracker' }, {
                 en: 'The old Excel tracker: a dense sheet with colour-coded cells, names blurred',
                 de: 'Der alte Excel-Tracker: eine dichte Tabelle mit farbig markierten Zellen, Namen unkenntlich',
               }),
-              after(trackerAfter, {
+              after(trackerAfter, { en: 'overview in the app', de: 'Übersicht in der App' }, {
                 en: 'Overview in the app: one row per participant, with each document marked as present or missing',
                 de: 'Übersicht in der App: eine Zeile pro Person, jeder Beleg als vorhanden oder fehlend markiert',
               }),
@@ -512,13 +559,13 @@ export const projectData = {
             },
             open: { en: 'A medical certificate that arrives late is still entered by hand.', de: 'Eine spät eingereichte Krankschreibung wird weiterhin von Hand nachgetragen.' },
             figures: [
-              before(attendanceBefore, {
+              before(attendanceBefore, { en: 'weekly list on paper', de: 'Wochenliste auf Papier' }, {
                 en: 'Photo of a paper attendance list with ticks, crosses and handwritten corrections, names blurred',
                 de: 'Foto einer Anwesenheitsliste auf Papier mit Häkchen, Kreuzen und handschriftlichen Korrekturen, Namen unkenntlich',
               }),
-              after(attendanceAfter, {
-                en: 'Attendance month in the app: one mark per half-day and the monthly total for each person',
-                de: 'Anwesenheitsmonat in der App: ein Zeichen pro halbem Tag und die Monatssumme pro Person',
+              after(attendanceAfter, { en: 'weekly list in the app', de: 'Wochenliste in der App' }, {
+                en: 'Weekly attendance list in the app: ten invented people, one mark per half-day, excused and absent days marked with a letter',
+                de: 'Wochenliste in der App: zehn erfundene Personen, ein Zeichen pro halbem Tag, entschuldigte und abgemeldete Tage mit Buchstaben',
               }),
             ],
           },
@@ -530,11 +577,11 @@ export const projectData = {
             },
             open: { en: 'It is still signed on paper.', de: 'Unterschrieben wird weiterhin auf Papier.' },
             figures: [
-              before(formBefore, {
+              before(formBefore, { en: 'form filled in by pen', de: 'Formular von Hand' }, {
                 en: 'Photo of the printed reimbursement form with empty lines to fill in by pen, personal details blurred',
                 de: 'Foto des gedruckten Abrechnungsformulars mit leeren Zeilen zum Ausfüllen, persönliche Angaben unkenntlich',
               }),
-              after(formAfter, {
+              after(formAfter, { en: 'form filled in by the app', de: 'Formular aus der App' }, {
                 en: 'The same form generated by the app, with an invented person, the ticket price, the attendance deduction and the total filled in',
                 de: 'Dasselbe Formular aus der App, ausgefüllt mit erfundener Person, Ticketpreis, Abzug für Anwesenheit und Gesamtbetrag',
               }),
@@ -543,18 +590,18 @@ export const projectData = {
           {
             title: { en: 'The submission', de: 'Die Einreichung' },
             text: {
-              en: 'None of the six survey respondents used the shared cloud folder; they sent e-mails or paper. Now there is one way in, and the status of the claim is visible.',
-              de: 'Niemand der sechs Befragten nutzte den gemeinsamen Cloud-Ordner; sie schickten E-Mails oder Papier. Jetzt gibt es einen Weg, und der Status des Antrags ist sichtbar.',
+              en: 'None of the six survey respondents used the shared cloud folder; they sent e-mails or paper. Now the app asks for exactly the documents the ticket needs and counts how many are still missing.',
+              de: 'Niemand der sechs Befragten nutzte den gemeinsamen Cloud-Ordner; sie schickten E-Mails oder Papier. Jetzt fragt die App genau die Belege ab, die zum Ticket gehören, und zählt, wie viele noch fehlen.',
             },
             open: { en: 'Confirmation after submitting is only partly built.', de: 'Die Bestätigung nach dem Einreichen ist nur teilweise umgesetzt.' },
             figures: [
-              before(submissionBefore, {
+              before(submissionBefore, { en: 'upload to the cloud folder', de: 'Upload in den Cloud-Ordner' }, {
                 en: 'The shared cloud folder with a generic upload menu and no claim status',
                 de: 'Der gemeinsame Cloud-Ordner mit allgemeinem Upload-Menü und ohne Antragsstatus',
               }),
-              after(submissionAfter, {
-                en: 'Participant view in the app: 63.00 euros on the way, the steps from submitted to paid, and the attendance of the month',
-                de: 'Ansicht für Teilnehmende in der App: 63,00 Euro unterwegs, die Schritte von eingereicht bis ausgezahlt und die Anwesenheit des Monats',
+              after(submissionAfter, { en: 'upload in the app', de: 'Upload in der App' }, {
+                en: 'Upload step in the app: one button each for the ticket photo and the bank statement, and a send button that says 0 of 2 complete',
+                de: 'Upload-Schritt in der App: je ein Knopf für Ticket-Foto und Kontoauszug und ein Absenden-Knopf mit dem Stand 0 von 2 vollständig',
               }),
             ],
           },
@@ -626,9 +673,8 @@ export const projectData = {
         ],
       },
       {
-        type: 'fold',
-        label: { en: 'Open the wireframes and the design system', de: 'Wireframes und Designsystem öffnen' },
-        blocks: [{ type: 'figures', figures: [FIGMA_WIREFRAMES, FIGMA_DESIGN_SYSTEM] }],
+        type: 'figures',
+        figures: [FIGMA_WIREFRAMES, FIGMA_DESIGN_SYSTEM],
       },
     ],
 
@@ -658,10 +704,6 @@ export const projectData = {
       {
         type: 'columns',
         title: { en: 'What the automated tests enforce', de: 'Was die automatisierten Tests absichern' },
-        text: {
-          en: 'The web version and the desktop app come from one code base with 1,975 automated tests. The number matters less than what makes the build fail.',
-          de: 'Web-Version und Desktop-App entstehen aus einer Codebasis mit 1.975 automatisierten Tests. Wichtiger als die Zahl ist, was den Build scheitern lässt.',
-        },
         columns: [
           {
             title: { en: 'Rules and requirements', de: 'Regeln und Anforderungen' },
@@ -675,31 +717,6 @@ export const projectData = {
             items: [
               { en: 'A participant who asks for another person’s record is refused below the interface; access is denied by default.', de: 'Fragt eine teilnehmende Person fremde Datensätze ab, wird das unterhalb der Oberfläche abgelehnt; Zugriff ist standardmäßig gesperrt.' },
               { en: 'Participant data stays local. Scans look for stray hostnames in the bundle and for real names in the code.', de: 'Teilnehmendendaten bleiben lokal. Scans suchen nach fremden Hostnamen im Bundle und nach echten Namen im Code.' },
-            ],
-          },
-        ],
-      },
-      {
-        type: 'fold',
-        label: { en: 'See which boundaries are enforced by tests', de: 'Zeigen, welche Grenzen Tests erzwingen' },
-        blocks: [
-          {
-            type: 'figures',
-            figures: [
-              still({
-                src: architectureGuarantees,
-                scrollX: true,
-                title: { en: 'Enforced, or only a convention?', de: 'Erzwungen oder nur Konvention?' },
-                description: {
-                  en: 'Four of five boundaries fail the build when crossed. One still relies on discipline, and the table says so.',
-                  de: 'Vier von fünf Grenzen lassen den Build scheitern, wenn sie verletzt werden. Eine beruht weiter auf Disziplin, und die Tabelle sagt das auch (Beschriftung auf Englisch).',
-                },
-                alt: {
-                  en: 'Engineering enforcement table: rules, storage, server and shared code are enforced by tests; the screens layer is a convention only',
-                  de: 'Engineering-Tabelle: Regeln, Speicher, Server und gemeinsamer Code sind durch Tests abgesichert; die Oberflächen-Schicht ist nur Konvention',
-                },
-                caption: { en: 'Engineering enforcement table, web version', de: 'Engineering-Tabelle, Web-Version' },
-              }),
             ],
           },
         ],
@@ -776,13 +793,6 @@ export const projectData = {
         items: [
           { label: { en: 'Tech stack', de: 'Tech-Stack' }, value: TECH_STACK },
           { label: { en: 'AI assistance', de: 'KI-Unterstützung' }, value: AI_ASSISTANCE },
-          {
-            label: { en: 'Image credit', de: 'Bildnachweis' },
-            value: {
-              en: 'The illustration on this project’s card was generated with Google Gemini. The app screens on this page are real.',
-              de: 'Die Illustration auf der Projektkarte wurde mit Google Gemini generiert. Die App-Oberflächen auf dieser Seite sind echt.',
-            },
-          },
         ],
       },
       { type: 'skills', title: { en: 'All skills used', de: 'Alle eingesetzten Fähigkeiten' } },
@@ -980,7 +990,7 @@ export const projectData = {
     { tag: 'React', evidence: 'prototype tech stack + solution: working role-based application', status: 'evidenced' },
     { tag: 'TypeScript', evidence: 'prototype tech stack: shared calculation rules and state logic', status: 'evidenced' },
     { tag: 'Node.js / Fastify', evidence: 'prototype tech stack and architecture figure: implemented server target', status: 'evidenced' },
-    { tag: 'Automated Testing (Vitest)', evidence: 'prototype: 1,975 tests in the code base behind the web version and the desktop app, and what they enforce', status: 'evidenced' },
+    { tag: 'Automated Testing (Vitest)', evidence: 'prototype: what the automated tests enforce; appendix: evidence chain, 1,975 tests', status: 'evidenced' },
     { tag: 'Privacy by Design', evidence: 'prototype: fictional public demo data, access controls, bundle scans, institute-controlled storage; results: pseudonymous local evaluation log', status: 'evidenced' },
   ],
 };
