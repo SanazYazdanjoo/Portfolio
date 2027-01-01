@@ -722,7 +722,7 @@ export default {
    ],
    "challenge": "I ran this process myself, one day a week, for more than a year. I treated what I knew as hypotheses to test, not as evidence. The research showed a structural failure: nine actors passed on the same information by hand, and participants saw neither the calculation nor the status of their claim.",
    "solution": "Each decision starts with a finding and ends in a screen. What is not solved yet is named next to it.",
-   "design": "An actor looks the same in the process map and in the app. The lane colours of the map became the role colours of the interface. Layout was settled in wireframes before any styling.",
+   "design": "The layout was settled in wireframes before any styling. Colour and states came after that, in one design system.",
    "results": "The desktop app is tested with real data and goes into daily use in January 2027. Colleagues liked it when I showed it, but a formal usability test has not run yet. I therefore claim no effect on time, errors or adoption.",
    "verbatims": [
     {
@@ -814,7 +814,7 @@ export default {
      ]
     },
     {
-     "section": "The research colours became the interface",
+     "section": "Structure first, colour last",
      "blocks": []
     },
     {
